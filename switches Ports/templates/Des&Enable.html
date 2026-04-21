@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>E-Ports & Description</title>
+  <link rel="icon" href="{{ url_for('static', filename='01.png') }}" type="image/png" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 40px 20px;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .form-wrapper {
+      background: #ffffff;
+      padding: 30px 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 40px;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+    select, input[type="text"], input[type="submit"], button {
+      padding: 10px 16px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: border-color 0.3s ease;
+    }
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: #9e242c;
+      box-shadow: 0 0 8px rgba(52, 152, 219, 0.6);
+    }
+    input[type="submit"], button[type="submit"] {
+      background-color: #9e242c;
+      border: none;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    input[type="submit"]:hover, button[type="submit"]:hover {
+      background-color: #8c1e26;
+      transform: scale(1.05);
+    }
+    .error {
+      color: #e74c3c;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .success {
+      color: #27ae60;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <a href="http://{{ request.host.split(':')[0] }}:8000" style="margin-bottom: 20px;">
+    <img src="{{ url_for('static', filename='02.png') }}" alt="Dashboard" style="height: 80px; display: block;">
+  </a>
+
+  <h1>Enabling Ports and Description</h1>
+  <div class="form-wrapper">
+    <form method="POST" autocomplete="off" novalidate id="mainForm">
+      <!-- CITY -->
+      <select id="citySelect" name="city" required>
+        <option value="" disabled {% if not selected_city %}selected{% endif %}>-- Select City --</option>
+        {% for city in cities %}
+          <option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>{{ city }}</option>
+        {% endfor %}
+      </select>
+      <!-- AREA -->
+      <select id="areaSelect" name="area" required>
+        <option value="" disabled {% if not selected_area %}selected{% endif %}>-- Select Area --</option>
+        {% if selected_city %}
+          {% for area in switches[selected_city] %}
+            <option value="{{ area }}" {% if area == selected_area %}selected{% endif %}>{{ area }}</option>
+          {% endfor %}
+        {% endif %}
+      </select>
+      <!-- SWITCH -->
+      <select id="switchSelect" name="switch" required>
+        <option value="" disabled {% if not selected_switch %}selected{% endif %}>-- Select Switch --</option>
+        {% if selected_city and selected_area %}
+          {% for name in switches[selected_city][selected_area] %}
+            <option value="{{ name }}" {% if name == selected_switch %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        {% endif %}
+      </select>
+      <!-- Run button appears if ports not scanned yet -->
+      {% if not ports %}
+        <button type="submit" name="action" value="run">Run</button>
+      {% endif %}
+      <!-- Ports and description appears after scan -->
+      {% if ports %}
+        <select name="port" required>
+          <option value="" disabled selected>-- Select Port --</option>
+          {% for p in ports %}
+            <option value="{{ p }}">{{ p }}</option>
+          {% endfor %}
+        </select>
+        <input type="text" name="description" placeholder="Enter Description" required>
+        <button type="submit" name="action" value="apply">Apply</button>
+      {% endif %}
+    </form>
+    {% if error %}
+      <p class="error">Error: {{ error }}</p>
+    {% endif %}
+    {% if success %}
+      <p class="success">{{ success }}</p>
+    {% endif %}
+  </div>
+  <!-- JSON switches for JS -->
+  <script id="switchData" type="application/json">
+    {{ switches | tojson }}
+  </script>
+  <script>
+    const switchMap = JSON.parse(document.getElementById('switchData').textContent);
+    const citySelect = document.getElementById('citySelect');
+    const areaSelect = document.getElementById('areaSelect');
+    const switchSelect = document.getElementById('switchSelect');
+    citySelect.addEventListener('change', function () {
+      const selectedCity = citySelect.value;
+      areaSelect.innerHTML = '<option value="" disabled selected>-- Select Area --</option>';
+      switchSelect.innerHTML = '<option value="" disabled selected>-- Select Switch --</option>';
+      if (switchMap[selectedCity]) {
+        for (const area in switchMap[selectedCity]) {
+          const option = document.createElement('option');
+          option.value = area;
+          option.text = area;
+          areaSelect.appendChild(option);
+        }
+      }
+    });
+    areaSelect.addEventListener('change', function () {
+      const selectedCity = citySelect.value;
+      const selectedArea = areaSelect.value;
+      switchSelect.innerHTML = '<option value="" disabled selected>-- Select Switch --</option>';
+      if (switchMap[selectedCity] && switchMap[selectedCity][selectedArea]) {
+        for (const sw in switchMap[selectedCity][selectedArea]) {
+          const option = document.createElement('option');
+          option.value = sw;
+          option.text = sw;
+          switchSelect.appendChild(option);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

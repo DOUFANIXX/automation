@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Switches Ports</title>
+  <link rel="icon" href="{{ url_for('static', filename='01.png') }}" type="image/png" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 40px 20px;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .form-wrapper {
+      background: #ffffff;
+      padding: 30px 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 40px;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+    select, input[type="submit"] {
+      padding: 10px 16px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: border-color 0.3s ease;
+    }
+    select { min-width: 180px; }
+    select:focus {
+      outline: none;
+      border-color: #9e242c;
+      box-shadow: 0 0 8px rgba(52, 152, 219, 0.6);
+    }
+    input[type="submit"] {
+      background-color: #9e242c;
+      border: none;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    input[type="submit"]:hover {
+      background-color: #8c1e26;
+      transform: scale(1.05);
+    }
+    .error {
+      color: #e74c3c;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      max-width: 900px;
+      border-collapse: collapse;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+    th {
+      background-color: #9e242c;
+      color: white;
+      font-weight: 700;
+    }
+    tbody tr:hover { background-color: #f0f8ff; }
+  </style>
+</head>
+
+<body>
+  <a href="http://{{ request.host.split(':')[0] }}:8000" style="margin-bottom: 20px;">
+    <img src="{{ url_for('static', filename='02.png') }}" alt="Dashboard" style="height: 80px; display: block;">
+  </a>
+
+  <h1>Ultra Switches Ports</h1>
+  <div class="form-wrapper">
+    <form method="POST" autocomplete="off" novalidate>
+      <!-- CITY select -->
+      <select id="citySelect" name="city" required>
+        <option value="" disabled {% if not selected_city %}selected{% endif %}>-- Select City --</option>
+        {% for city in cities %}
+          <option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>{{ city }}</option>
+        {% endfor %}
+      </select>
+      <!-- AREA select -->
+      <select id="areaSelect" name="area" required>
+        <option value="" disabled {% if not selected_area %}selected{% endif %}>-- Select Area --</option>
+        {% if selected_city %}
+          {% for area in switches[selected_city] %}
+            <option value="{{ area }}" {% if area == selected_area %}selected{% endif %}>{{ area }}</option>
+          {% endfor %}
+        {% endif %}
+      </select>
+      <!-- SWITCH select -->
+      <select id="switchSelect" name="switch" required>
+        <option value="" disabled {% if not selected_switch %}selected{% endif %}>-- Select Switch --</option>
+        {% if selected_city and selected_area %}
+          {% for name in switches[selected_city][selected_area] %}
+            <option value="{{ name }}" {% if name == selected_switch %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        {% endif %}
+      </select>
+      <input type="submit" value="Run" />
+    </form>
+    {% if error %}
+      <p class="error">Error: {{ error }}</p>
+    {% endif %}
+  </div>
+  <!-- Results Table -->
+  {% if results %}
+    <table>
+      <thead>
+        <tr>
+          <th>Port</th>
+          <th>Status</th>
+          <th>Speed (Mbps)</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+          <tr>
+            <td>{{ r.port }}</td>
+            <td>{{ r.status }}</td>
+            <td>{{ r.speed }}</td>
+            <td>{{ r.description }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+  <!-- JS for dynamic city->area->switch population -->
+  <script id="switchData" type="application/json">
+    {{ switches | tojson }}
+  </script>
+  <script>
+    const switchMap = JSON.parse(document.getElementById('switchData').textContent);
+    const citySelect = document.getElementById('citySelect');
+    const areaSelect = document.getElementById('areaSelect');
+    const switchSelect = document.getElementById('switchSelect');
+    const submitBtn = document.querySelector('input[type="submit"]');
+
+    function updateAreaOptions() {
+      const selectedCity = citySelect.value;
+      const cityAreas = switchMap[selectedCity] ? Object.keys(switchMap[selectedCity]) : [];
+      areaSelect.innerHTML = '<option value="" disabled selected>-- Select Area --</option>';
+      cityAreas.forEach(area => {
+        const option = document.createElement('option');
+        option.value = area;
+        option.text = area;
+        areaSelect.appendChild(option);
+      });
+      areaSelect.value = "";
+      updateSwitchOptions();
+    }
+    function updateSwitchOptions() {
+      const selectedCity = citySelect.value;
+      const selectedArea = areaSelect.value;
+      const areaSwitches = (switchMap[selectedCity] && switchMap[selectedCity][selectedArea]) || {};
+      switchSelect.innerHTML = '<option value="" disabled selected>-- Select Switch --</option>';
+      for (const sw in areaSwitches) {
+        const option = document.createElement('option');
+        option.value = sw;
+        option.text = sw;
+        switchSelect.appendChild(option);
+      }
+      switchSelect.value = "";
+      updateSubmitState();
+    }
+    function updateSubmitState() {
+      submitBtn.disabled = !citySelect.value || !areaSelect.value || !switchSelect.value;
+    }
+    citySelect.addEventListener('change', updateAreaOptions);
+    areaSelect.addEventListener('change', updateSwitchOptions);
+    switchSelect.addEventListener('change', updateSubmitState);
+    updateSubmitState();
+  </script>
+</body>
+</html>

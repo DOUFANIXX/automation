@@ -1,0 +1,4242 @@
+[
+  {
+    "mac": "bc:a9:93:dc:20:f9",
+    "username": "9401951",
+    "ip": "10.111.27.81",
+    "rssi": "-45/-54",
+    "sector": "IONTEL-ALZUHUR-S2",
+    "sector_ip": "10.51.4.98",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:42.736412"
+  },
+  {
+    "mac": "bc:e6:7c:73:52:13",
+    "username": "9401434",
+    "ip": "10.111.25.208",
+    "rssi": "-52/-54",
+    "sector": "IONTEL-ALZUHUR-S2",
+    "sector_ip": "10.51.4.98",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:42.747334"
+  },
+  {
+    "mac": "bc:e6:7c:73:58:31",
+    "username": "9401463",
+    "ip": "10.111.26.66",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-ALZUHUR-S2",
+    "sector_ip": "10.51.4.98",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:42.760276"
+  },
+  {
+    "mac": "58:c1:7a:bb:0b:a7",
+    "username": "9401919",
+    "ip": "10.111.28.85",
+    "rssi": "-48/-54",
+    "sector": "IONTEL-ALZUHUR-S2",
+    "sector_ip": "10.51.4.98",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:42.775022"
+  },
+  {
+    "mac": "bc:a9:93:dc:1a:6f",
+    "username": "9401965",
+    "ip": "10.113.18.194",
+    "rssi": "-48/-53",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:42.696745"
+  },
+  {
+    "mac": "58:c1:7a:4c:3f:31",
+    "username": "9400419",
+    "ip": "10.113.20.3",
+    "rssi": "-62/-54",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.705812"
+  },
+  {
+    "mac": "58:c1:7a:4c:19:f3",
+    "username": "9400819",
+    "ip": "10.113.17.7",
+    "rssi": "-55/-55",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.717867"
+  },
+  {
+    "mac": "bc:e6:7c:72:be:8d",
+    "username": "9400816",
+    "ip": "10.113.23.16",
+    "rssi": "-48/-55",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:49:42.730840"
+  },
+  {
+    "mac": "58:c1:7a:4d:9e:65",
+    "username": "9400182",
+    "ip": "10.113.20.89",
+    "rssi": "-59/-56",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.744146"
+  },
+  {
+    "mac": "58:c1:7a:50:22:ed",
+    "username": "9400523",
+    "ip": "10.113.18.149",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.755226"
+  },
+  {
+    "mac": "58:c1:7a:4c:3d:fb",
+    "username": "9400322",
+    "ip": "10.113.19.113",
+    "rssi": "-59/-55",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.771331"
+  },
+  {
+    "mac": "58:c1:7a:ba:d8:9d",
+    "username": "9401845",
+    "ip": "10.113.20.164",
+    "rssi": "-51/-53",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:42.791973"
+  },
+  {
+    "mac": "bc:a9:93:dc:2c:b3",
+    "username": "9402042",
+    "ip": "10.113.21.22",
+    "rssi": "-56/-66",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:42.815932"
+  },
+  {
+    "mac": "00:04:56:e6:9c:25",
+    "username": "9400943",
+    "ip": "10.113.22.205",
+    "rssi": "-58/-54",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.839936"
+  },
+  {
+    "mac": "58:c1:7a:50:82:4f",
+    "username": "9400968",
+    "ip": "10.113.20.25",
+    "rssi": "-62/-56",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.850292"
+  },
+  {
+    "mac": "bc:e6:7c:73:55:8b",
+    "username": "9401810",
+    "ip": "10.113.23.44",
+    "rssi": "-58/-55",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:42.862514"
+  },
+  {
+    "mac": "58:c1:7a:51:02:03",
+    "username": "9401802",
+    "ip": "10.113.22.197",
+    "rssi": "-59/-53",
+    "sector": "IONTEL-ARADA-S2",
+    "sector_ip": "10.51.12.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.872079"
+  },
+  {
+    "mac": "58:c1:7a:50:1e:5d",
+    "username": "9400520",
+    "ip": "10.111.13.133",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-DREIBI-S3",
+    "sector_ip": "10.51.4.35",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.033981"
+  },
+  {
+    "mac": "58:c1:7a:50:84:fd",
+    "username": "9400314",
+    "ip": "10.110.2.94",
+    "rssi": "-51/-55",
+    "sector": "IONTEL-DREIBI-S3",
+    "sector_ip": "10.51.4.35",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.047565"
+  },
+  {
+    "mac": "58:c1:7a:4c:0e:c1",
+    "username": "9400487",
+    "ip": "10.110.4.88",
+    "rssi": "-35/-53",
+    "sector": "IONTEL-DREIBI-S3",
+    "sector_ip": "10.51.4.35",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.057838"
+  },
+  {
+    "mac": "58:c1:7a:b9:ea:4d",
+    "username": "9401492",
+    "ip": "10.111.15.1",
+    "rssi": "-36/-50",
+    "sector": "IONTEL-DREIBI-S3",
+    "sector_ip": "10.51.4.35",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.073252"
+  },
+  {
+    "mac": "58:c1:7a:50:7d:dd",
+    "username": "9400695",
+    "ip": "10.111.15.68",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-DREIBI-S3",
+    "sector_ip": "10.51.4.35",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.096921"
+  },
+  {
+    "mac": "bc:e6:7c:73:4c:e9",
+    "username": "9401750",
+    "ip": "10.110.4.165",
+    "rssi": "-38/-56",
+    "sector": "IONTEL-DREIBI-S3",
+    "sector_ip": "10.51.4.35",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:49:43.107663"
+  },
+  {
+    "mac": "58:c1:7a:b9:83:7f",
+    "username": "9401618",
+    "ip": "10.111.13.95",
+    "rssi": "-49/-53",
+    "sector": "IONTEL-DREIBI-S3",
+    "sector_ip": "10.51.4.35",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.122475"
+  },
+  {
+    "mac": "58:c1:7a:4d:9f:e3",
+    "username": "9400005",
+    "ip": "10.111.14.242",
+    "rssi": "-52/-54",
+    "sector": "IONTEL-DREIBI-S3",
+    "sector_ip": "10.51.4.35",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.132107"
+  },
+  {
+    "mac": "58:c1:7a:4c:3d:5b",
+    "username": "9400112",
+    "ip": "10.112.2.145",
+    "rssi": "-56/-54",
+    "sector": "IONTEL-AINZARA-S1",
+    "sector_ip": "10.51.8.1",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.694742"
+  },
+  {
+    "mac": "58:c1:7a:50:24:41",
+    "username": "9400844",
+    "ip": "10.112.2.202",
+    "rssi": "-46/-54",
+    "sector": "IONTEL-AINZARA-S1",
+    "sector_ip": "10.51.8.1",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.703531"
+  },
+  {
+    "mac": "58:c1:7a:50:22:e1",
+    "username": "9401035",
+    "ip": "10.112.4.171",
+    "rssi": "-54/-54",
+    "sector": "IONTEL-AINZARA-S1",
+    "sector_ip": "10.51.8.1",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.713193"
+  },
+  {
+    "mac": "58:c1:7a:4c:10:73",
+    "username": "9400491",
+    "ip": "10.112.6.26",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-AINZARA-S1",
+    "sector_ip": "10.51.8.1",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.724024"
+  },
+  {
+    "mac": "58:c1:7a:ba:ce:4b",
+    "username": "9401535",
+    "ip": "10.112.1.119",
+    "rssi": "-56/-53",
+    "sector": "IONTEL-AINZARA-S1",
+    "sector_ip": "10.51.8.1",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:42.739526"
+  },
+  {
+    "mac": "58:c1:7a:4d:9d:81",
+    "username": "9400046",
+    "ip": "10.112.7.188",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-AINZARA-S1",
+    "sector_ip": "10.51.8.1",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.750084"
+  },
+  {
+    "mac": "58:c1:7a:ba:e1:f7",
+    "username": "9401754",
+    "ip": "10.112.2.161",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-AINZARA-S1",
+    "sector_ip": "10.51.8.1",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:42.764203"
+  },
+  {
+    "mac": "58:c1:7a:4d:9d:11",
+    "username": "9400432",
+    "ip": "10.112.5.205",
+    "rssi": "-60/-54",
+    "sector": "IONTEL-AINZARA-S1",
+    "sector_ip": "10.51.8.1",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.783464"
+  },
+  {
+    "mac": "58:c1:7a:46:0a:2b",
+    "username": "9402132",
+    "ip": "10.112.7.35",
+    "rssi": "-43/-54",
+    "sector": "IONTEL-AINZARA-S1",
+    "sector_ip": "10.51.8.1",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:42.795436"
+  },
+  {
+    "mac": "58:c1:7a:4c:3e:3f",
+    "username": "9400292",
+    "ip": "10.112.25.56",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.069635"
+  },
+  {
+    "mac": "58:c1:7a:41:74:67",
+    "username": "9400301",
+    "ip": "10.112.27.250",
+    "rssi": "-47/-57",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.090791"
+  },
+  {
+    "mac": "00:04:56:6f:5a:01",
+    "username": "9402087",
+    "ip": "10.112.28.151",
+    "rssi": "-59/-55",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:43.102871"
+  },
+  {
+    "mac": "00:04:56:65:04:3d",
+    "username": "9401064",
+    "ip": "10.112.29.129",
+    "rssi": "-66/-54",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:43.115276"
+  },
+  {
+    "mac": "58:c1:7a:b9:8e:39",
+    "username": "9401301",
+    "ip": "10.112.26.64",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.126894"
+  },
+  {
+    "mac": "58:c1:7a:4c:10:17",
+    "username": "9400466",
+    "ip": "10.112.27.99",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.143741"
+  },
+  {
+    "mac": "58:c1:7a:ba:c6:2b",
+    "username": "9401586",
+    "ip": "10.112.26.41",
+    "rssi": "-45/-54",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.165024"
+  },
+  {
+    "mac": "58:c1:7a:4c:b5:41",
+    "username": "9400190",
+    "ip": "10.112.27.109",
+    "rssi": "-60/-54",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.186213"
+  },
+  {
+    "mac": "58:c1:7a:b9:80:1b",
+    "username": "9401500",
+    "ip": "10.112.27.54",
+    "rssi": "-41/-55",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.197989"
+  },
+  {
+    "mac": "58:c1:7a:4c:40:1f",
+    "username": "9400380",
+    "ip": "10.112.28.228",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-ALHANI-S2",
+    "sector_ip": "10.51.8.98",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.207513"
+  },
+  {
+    "mac": "bc:a9:93:dc:16:71",
+    "username": "9401993",
+    "ip": "10.111.38.157",
+    "rssi": "-47/-54",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.485654"
+  },
+  {
+    "mac": "bc:a9:93:dc:2c:df",
+    "username": "9402001",
+    "ip": "10.111.39.54",
+    "rssi": "-51/-54",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.492552"
+  },
+  {
+    "mac": "58:c1:7a:49:80:ad",
+    "username": "9400311",
+    "ip": "10.111.37.237",
+    "rssi": "-36/-50",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.502433"
+  },
+  {
+    "mac": "58:c1:7a:4c:b1:bf",
+    "username": "9400246",
+    "ip": "10.111.35.241",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.511893"
+  },
+  {
+    "mac": "00:04:56:64:12:eb",
+    "username": "9400203",
+    "ip": "10.111.35.203",
+    "rssi": "-58/-53",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:43.528759"
+  },
+  {
+    "mac": "bc:a9:93:dc:14:c5",
+    "username": "9402027",
+    "ip": "10.111.39.43",
+    "rssi": "-38/-54",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.538163"
+  },
+  {
+    "mac": "00:04:56:6f:ec:35",
+    "username": "9400264",
+    "ip": "10.111.38.5",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:43.545384"
+  },
+  {
+    "mac": "58:c1:7a:50:28:e9",
+    "username": "9401181",
+    "ip": "10.111.33.42",
+    "rssi": "-57/-55",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.551644"
+  },
+  {
+    "mac": "58:c1:7a:ba:c2:df",
+    "username": "9401688",
+    "ip": "10.111.32.188",
+    "rssi": "-74/-56",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.558469"
+  },
+  {
+    "mac": "58:c1:7a:50:7c:23",
+    "username": "9400554",
+    "ip": "10.111.37.7",
+    "rssi": "-46/-55",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.566360"
+  },
+  {
+    "mac": "58:c1:7a:bb:58:97",
+    "username": "9402096",
+    "ip": "10.111.39.63",
+    "rssi": "-39/-54",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.573267"
+  },
+  {
+    "mac": "58:c1:7a:50:80:0d",
+    "username": "9400609",
+    "ip": "10.111.34.201",
+    "rssi": "-60/-54",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.583123"
+  },
+  {
+    "mac": "58:c1:7a:50:80:bb",
+    "username": "9400937",
+    "ip": "10.111.37.12",
+    "rssi": "-48/-55",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:43.592682"
+  },
+  {
+    "mac": "58:c1:7a:ba:c2:ef",
+    "username": "9401673",
+    "ip": "10.111.37.45",
+    "rssi": "-47/-54",
+    "sector": "IONTEL-ALSRAAJ-S1",
+    "sector_ip": "10.51.4.129",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:43.600035"
+  },
+  {
+    "mac": "bc:e6:7c:73:4f:f3",
+    "username": "9401432",
+    "ip": "10.112.14.117",
+    "rssi": "-46/-63",
+    "sector": "IONTEL-AIRPORT-RD-S2",
+    "sector_ip": "10.51.8.34",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:54.799932"
+  },
+  {
+    "mac": "58:c1:7a:b9:13:69",
+    "username": "9401136",
+    "ip": "10.112.9.244",
+    "rssi": "-64/-63",
+    "sector": "IONTEL-AIRPORT-RD-S2",
+    "sector_ip": "10.51.8.34",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.813515"
+  },
+  {
+    "mac": "58:c1:7a:ba:cd:47",
+    "username": "9401385",
+    "ip": "10.112.8.101",
+    "rssi": "-63/-53",
+    "sector": "IONTEL-AIRPORT-RD-S2",
+    "sector_ip": "10.51.8.34",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.956799"
+  },
+  {
+    "mac": "58:c1:7a:50:ec:49",
+    "username": "9401722",
+    "ip": "10.112.13.213",
+    "rssi": "-57/-64",
+    "sector": "IONTEL-AIRPORT-RD-S2",
+    "sector_ip": "10.51.8.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.968411"
+  },
+  {
+    "mac": "bc:e6:7c:73:57:cb",
+    "username": "9401373",
+    "ip": "10.112.15.51",
+    "rssi": "-60/-53",
+    "sector": "IONTEL-AIRPORT-RD-S2",
+    "sector_ip": "10.51.8.34",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:54.979692"
+  },
+  {
+    "mac": "58:c1:7a:50:27:3d",
+    "username": "9401202",
+    "ip": "10.112.15.121",
+    "rssi": "-64/-55",
+    "sector": "IONTEL-AIRPORT-RD-S2",
+    "sector_ip": "10.51.8.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.992123"
+  },
+  {
+    "mac": "58:c1:7a:b8:8e:47",
+    "username": "9401285",
+    "ip": "10.112.8.231",
+    "rssi": "-50/-53",
+    "sector": "IONTEL-AIRPORT-RD-S2",
+    "sector_ip": "10.51.8.34",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:55.030687"
+  },
+  {
+    "mac": "58:c1:7a:bc:96:dd",
+    "username": "9400236",
+    "ip": "10.111.39.96",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:52.600943"
+  },
+  {
+    "mac": "bc:e6:7c:73:5a:3f",
+    "username": "9401323",
+    "ip": "10.111.39.13",
+    "rssi": "-59/-54",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:52.609369"
+  },
+  {
+    "mac": "58:c1:7a:b9:91:4f",
+    "username": "9401245",
+    "ip": "10.111.36.78",
+    "rssi": "-50/-54",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:52.619087"
+  },
+  {
+    "mac": "bc:e6:7c:70:f1:57",
+    "username": "9401457",
+    "ip": "10.111.33.251",
+    "rssi": "-50/-73",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:52.625746"
+  },
+  {
+    "mac": "bc:e6:7c:70:ed:bd",
+    "username": "9400931",
+    "ip": "10.111.38.125",
+    "rssi": "-60/-59",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:52.632239"
+  },
+  {
+    "mac": "58:c1:7a:50:79:0b",
+    "username": "9401152",
+    "ip": "10.111.35.173",
+    "rssi": "-57/-58",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:52.638689"
+  },
+  {
+    "mac": "bc:e6:7c:70:f1:f3",
+    "username": "9401692",
+    "ip": "10.111.38.187",
+    "rssi": "-51/-55",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:52.644344"
+  },
+  {
+    "mac": "58:c1:7a:46:2f:a3",
+    "username": "9401503",
+    "ip": "10.111.37.39",
+    "rssi": "-56/-53",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:52.649965"
+  },
+  {
+    "mac": "58:c1:7a:4c:14:d9",
+    "username": "9400770",
+    "ip": "10.111.33.232",
+    "rssi": "-51/-53",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:52.660927"
+  },
+  {
+    "mac": "58:c1:7a:4b:09:4d",
+    "username": "9402045",
+    "ip": "10.111.33.249",
+    "rssi": "-49/-54",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:52.678145"
+  },
+  {
+    "mac": "58:c1:7a:50:7a:17",
+    "username": "9400893",
+    "ip": "10.111.34.32",
+    "rssi": "-48/-55",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:52.687508"
+  },
+  {
+    "mac": "00:04:56:e3:a5:85",
+    "username": "9400447",
+    "ip": "10.111.38.78",
+    "rssi": "-52/-54",
+    "sector": "IONTEL-ALSRAAJ-S2",
+    "sector_ip": "10.51.4.130",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:52.693407"
+  },
+  {
+    "mac": "bc:a9:93:dc:16:37",
+    "username": "9401945",
+    "ip": "10.111.0.124",
+    "rssi": "-59/-55",
+    "sector": "IONTEL-JANZOUR-S1",
+    "sector_ip": "10.51.4.1",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.167680"
+  },
+  {
+    "mac": "bc:a9:93:dc:c2:6b",
+    "username": "9402145",
+    "ip": "10.111.6.9",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-JANZOUR-S1",
+    "sector_ip": "10.51.4.1",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.173402"
+  },
+  {
+    "mac": "bc:a9:93:dc:c2:4d",
+    "username": "9402178",
+    "ip": "10.111.1.254",
+    "rssi": "-52/-55",
+    "sector": "IONTEL-JANZOUR-S1",
+    "sector_ip": "10.51.4.1",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.179716"
+  },
+  {
+    "mac": "bc:a9:93:dc:ac:b1",
+    "username": "9402174",
+    "ip": "10.111.4.57",
+    "rssi": "-50/-54",
+    "sector": "IONTEL-JANZOUR-S1",
+    "sector_ip": "10.51.4.1",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.185137"
+  },
+  {
+    "mac": "bc:a9:93:dc:ac:81",
+    "username": "9402176",
+    "ip": "10.111.6.184",
+    "rssi": "-53/-55",
+    "sector": "IONTEL-JANZOUR-S1",
+    "sector_ip": "10.51.4.1",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.190856"
+  },
+  {
+    "mac": "58:c1:7a:ba:d4:e1",
+    "username": "9401648",
+    "ip": "10.111.0.127",
+    "rssi": "-48/-53",
+    "sector": "IONTEL-JANZOUR-S1",
+    "sector_ip": "10.51.4.1",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.196753"
+  },
+  {
+    "mac": "58:c1:7a:b8:cd:d7",
+    "username": "9401081",
+    "ip": "10.110.8.206",
+    "rssi": "-55/-59",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.783373"
+  },
+  {
+    "mac": "00:04:56:64:ff:89",
+    "username": "9401767",
+    "ip": "10.110.15.124",
+    "rssi": "-53/-68",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:54.803860"
+  },
+  {
+    "mac": "58:c1:7a:4d:40:7f",
+    "username": "9400133",
+    "ip": "10.110.13.190",
+    "rssi": "-46/-66",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.816015"
+  },
+  {
+    "mac": "58:c1:7a:4c:3d:4d",
+    "username": "9400331",
+    "ip": "10.110.10.236",
+    "rssi": "-61/-56",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.960371"
+  },
+  {
+    "mac": "58:c1:7a:b8:8d:91",
+    "username": "9401626",
+    "ip": "10.110.11.65",
+    "rssi": "-43/-53",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.971830"
+  },
+  {
+    "mac": "bc:e6:7c:70:ff:7b",
+    "username": "9401335",
+    "ip": "10.110.11.11",
+    "rssi": "-53/-52",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:54.986703"
+  },
+  {
+    "mac": "bc:e6:7c:70:fe:27",
+    "username": "9401479",
+    "ip": "10.110.12.154",
+    "rssi": "-54/-54",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:55.024482"
+  },
+  {
+    "mac": "58:c1:7a:bc:76:19",
+    "username": "9401516",
+    "ip": "10.110.11.83",
+    "rssi": "-59/-56",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:55.039104"
+  },
+  {
+    "mac": "58:c1:7a:4c:0e:5b",
+    "username": "9400019",
+    "ip": "10.110.10.48",
+    "rssi": "-71/-60",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:55.186789"
+  },
+  {
+    "mac": "00:04:56:65:03:f7",
+    "username": "9401768",
+    "ip": "10.110.14.122",
+    "rssi": "-58/-56",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:55.196546"
+  },
+  {
+    "mac": "bc:e6:7c:73:57:51",
+    "username": "9400718",
+    "ip": "10.110.12.50",
+    "rssi": "-62/-54",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:49:55.204755"
+  },
+  {
+    "mac": "bc:e6:7c:75:c9:95",
+    "username": "9401771",
+    "ip": "10.110.12.249",
+    "rssi": "-50/-55",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:49:55.215348"
+  },
+  {
+    "mac": "00:04:56:64:fc:77",
+    "username": "9400199",
+    "ip": "10.110.10.217",
+    "rssi": "-47/-56",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:55.228946"
+  },
+  {
+    "mac": "58:c1:7a:50:77:2d",
+    "username": "9400634",
+    "ip": "10.110.14.93",
+    "rssi": "-58/-71",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:55.237826"
+  },
+  {
+    "mac": "00:04:56:e3:8f:dd",
+    "username": "9401190",
+    "ip": "10.110.10.45",
+    "rssi": "-65/-54",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:55.246293"
+  },
+  {
+    "mac": "58:c1:7a:50:81:33",
+    "username": "9400591",
+    "ip": "10.110.14.217",
+    "rssi": "-68/-52",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:55.254840"
+  },
+  {
+    "mac": "58:c1:7a:50:7d:1d",
+    "username": "9400901",
+    "ip": "10.110.13.209",
+    "rssi": "-62/-54",
+    "sector": "IONTEL-ALHADBA-S2",
+    "sector_ip": "10.51.0.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:55.262824"
+  },
+  {
+    "mac": "58:c1:7a:ba:c9:4d",
+    "username": "9400534",
+    "ip": "10.111.20.240",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.635699"
+  },
+  {
+    "mac": "58:c1:7a:4c:b7:95",
+    "username": "9400067",
+    "ip": "10.111.20.230",
+    "rssi": "-62/-57",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.650486"
+  },
+  {
+    "mac": "58:c1:7a:4b:09:3f",
+    "username": "9400260",
+    "ip": "10.111.20.213",
+    "rssi": "-54/-54",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.665114"
+  },
+  {
+    "mac": "58:c1:7a:b8:ad:6b",
+    "username": "9401260",
+    "ip": "10.111.19.239",
+    "rssi": "-57/-59",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.673755"
+  },
+  {
+    "mac": "58:c1:7a:b9:2d:15",
+    "username": "9401070",
+    "ip": "10.111.22.160",
+    "rssi": "-36/-54",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.682234"
+  },
+  {
+    "mac": "58:c1:7a:50:1f:3f",
+    "username": "9401163",
+    "ip": "10.111.20.196",
+    "rssi": "-71/-64",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.694201"
+  },
+  {
+    "mac": "58:c1:7a:4c:3c:23",
+    "username": "9400089",
+    "ip": "10.111.20.139",
+    "rssi": "-68/-61",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.703934"
+  },
+  {
+    "mac": "bc:a9:93:dc:22:27",
+    "username": "9402078",
+    "ip": "10.111.23.116",
+    "rssi": "-50/-53",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.718226"
+  },
+  {
+    "mac": "58:c1:7a:50:23:e7",
+    "username": "9400741",
+    "ip": "10.111.20.13",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.739679"
+  },
+  {
+    "mac": "58:c1:7a:4c:42:c1",
+    "username": "9400076",
+    "ip": "10.111.23.78",
+    "rssi": "-63/-55",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.787272"
+  },
+  {
+    "mac": "58:c1:7a:4c:14:f7",
+    "username": "9400498",
+    "ip": "10.111.16.226",
+    "rssi": "-48/-54",
+    "sector": "IONTEL-ALMAARI-S1",
+    "sector_ip": "10.51.4.65",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.805802"
+  },
+  {
+    "mac": "58:c1:7a:4c:41:99",
+    "username": "9400109",
+    "ip": "10.111.19.156",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.505984"
+  },
+  {
+    "mac": "58:c1:7a:b8:d0:91",
+    "username": "9401077",
+    "ip": "10.111.22.47",
+    "rssi": "-60/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.521443"
+  },
+  {
+    "mac": "58:c1:7a:4d:40:cb",
+    "username": "9400271",
+    "ip": "10.111.18.247",
+    "rssi": "-48/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.527756"
+  },
+  {
+    "mac": "58:c1:7a:ba:c6:6d",
+    "username": "9401603",
+    "ip": "10.111.16.117",
+    "rssi": "-43/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.534469"
+  },
+  {
+    "mac": "00:04:56:62:c3:0d",
+    "username": "9401898",
+    "ip": "10.111.23.87",
+    "rssi": "-61/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:54.540273"
+  },
+  {
+    "mac": "58:c1:7a:b8:a0:e7",
+    "username": "9401640",
+    "ip": "10.111.21.211",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.547750"
+  },
+  {
+    "mac": "bc:a9:93:dc:bf:2f",
+    "username": "9401775",
+    "ip": "10.111.22.201",
+    "rssi": "-53/-56",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.556396"
+  },
+  {
+    "mac": "58:c1:7a:50:7b:ed",
+    "username": "9400711",
+    "ip": "10.111.18.21",
+    "rssi": "-52/-55",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.563240"
+  },
+  {
+    "mac": "58:c1:7a:4c:d9:15",
+    "username": "9400006",
+    "ip": "10.111.23.234",
+    "rssi": "-61/-55",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.569253"
+  },
+  {
+    "mac": "58:c1:7a:4d:42:e3",
+    "username": "9400361",
+    "ip": "10.111.19.169",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.575649"
+  },
+  {
+    "mac": "00:04:56:65:01:cb",
+    "username": "9400243",
+    "ip": "10.111.18.151",
+    "rssi": "-61/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:54.582553"
+  },
+  {
+    "mac": "58:c1:7a:b9:25:f5",
+    "username": "9401145",
+    "ip": "10.111.23.210",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.588641"
+  },
+  {
+    "mac": "58:c1:7a:bb:08:1d",
+    "username": "9401902",
+    "ip": "10.111.22.111",
+    "rssi": "-52/-55",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.594208"
+  },
+  {
+    "mac": "58:c1:7a:b8:b0:a3",
+    "username": "9401278",
+    "ip": "10.111.21.187",
+    "rssi": "-64/-55",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.600521"
+  },
+  {
+    "mac": "58:c1:7a:ba:ca:2b",
+    "username": "9401687",
+    "ip": "10.111.21.168",
+    "rssi": "-48/-53",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.607348"
+  },
+  {
+    "mac": "58:c1:7a:50:25:c9",
+    "username": "9400832",
+    "ip": "10.111.18.141",
+    "rssi": "-58/-53",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:49:54.615738"
+  },
+  {
+    "mac": "00:04:56:65:03:21",
+    "username": "9400471",
+    "ip": "10.111.20.129",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:49:54.622427"
+  },
+  {
+    "mac": "58:c1:7a:b9:d4:91",
+    "username": "9401582",
+    "ip": "10.111.17.121",
+    "rssi": "-45/-54",
+    "sector": "IONTEL-ALMARRI-S3",
+    "sector_ip": "10.51.4.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:49:54.629963"
+  },
+  {
+    "mac": "58:c1:7a:b9:31:f9",
+    "username": "9401115",
+    "ip": "10.110.23.183",
+    "rssi": "-54/-56",
+    "sector": "IONTEL-TAJOURA1-S2",
+    "sector_ip": "10.51.0.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:02.938336"
+  },
+  {
+    "mac": "58:c1:7a:50:26:b9",
+    "username": "9401032",
+    "ip": "10.110.17.11",
+    "rssi": "-68/-62",
+    "sector": "IONTEL-TAJOURA1-S2",
+    "sector_ip": "10.51.0.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:02.946129"
+  },
+  {
+    "mac": "bc:a9:93:db:21:cb",
+    "username": "9401895",
+    "ip": "10.112.35.250",
+    "rssi": "-58/-55",
+    "sector": "IONTEL-SALAHELDEIN-S1",
+    "sector_ip": "10.51.8.129",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:03.893210"
+  },
+  {
+    "mac": "58:c1:7a:b9:b9:29",
+    "username": "9401299",
+    "ip": "10.112.38.210",
+    "rssi": "-56/-66",
+    "sector": "IONTEL-SALAHELDEIN-S1",
+    "sector_ip": "10.51.8.129",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:03.901666"
+  },
+  {
+    "mac": "bc:e6:7c:73:59:4d",
+    "username": "9401315",
+    "ip": "10.112.38.124",
+    "rssi": "-55/-57",
+    "sector": "IONTEL-SALAHELDEIN-S1",
+    "sector_ip": "10.51.8.129",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:03.909588"
+  },
+  {
+    "mac": "58:c1:7a:ba:cc:93",
+    "username": "9401587",
+    "ip": "10.112.32.172",
+    "rssi": "-55/-55",
+    "sector": "IONTEL-SALAHELDEIN-S1",
+    "sector_ip": "10.51.8.129",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:03.917365"
+  },
+  {
+    "mac": "58:c1:7a:4d:9d:2f",
+    "username": "9401069",
+    "ip": "10.112.32.254",
+    "rssi": "-58/-58",
+    "sector": "IONTEL-SALAHELDEIN-S1",
+    "sector_ip": "10.51.8.129",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:03.924068"
+  },
+  {
+    "mac": "58:c1:7a:50:21:eb",
+    "username": "9400842",
+    "ip": "10.112.39.107",
+    "rssi": "-59/-56",
+    "sector": "IONTEL-SALAHELDEIN-S1",
+    "sector_ip": "10.51.8.129",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:03.932025"
+  },
+  {
+    "mac": "58:c1:7a:b9:2d:3d",
+    "username": "9401093",
+    "ip": "10.111.39.18",
+    "rssi": "-63/-64",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:04.677308"
+  },
+  {
+    "mac": "58:c1:7a:41:82:d5",
+    "username": "9401979",
+    "ip": "10.111.39.94",
+    "rssi": "-60/-55",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:50:04.687354"
+  },
+  {
+    "mac": "00:04:56:64:fc:b1",
+    "username": "9401620",
+    "ip": "10.111.39.85",
+    "rssi": "-49/-55",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:04.706377"
+  },
+  {
+    "mac": "58:c1:7a:50:28:fb",
+    "username": "9400747",
+    "ip": "10.111.36.179",
+    "rssi": "-58/-54",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:04.720191"
+  },
+  {
+    "mac": "58:c1:7a:4c:42:67",
+    "username": "9400353",
+    "ip": "10.111.36.30",
+    "rssi": "-56/-54",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:04.728359"
+  },
+  {
+    "mac": "58:c1:7a:50:7a:3d",
+    "username": "9400563",
+    "ip": "10.111.39.23",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:04.735324"
+  },
+  {
+    "mac": "bc:e6:7c:73:57:ef",
+    "username": "9401489",
+    "ip": "10.111.36.186",
+    "rssi": "-47/-54",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:04.742309"
+  },
+  {
+    "mac": "58:c1:7a:4d:41:61",
+    "username": "9400219",
+    "ip": "10.111.37.68",
+    "rssi": "-64/-54",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:04.751010"
+  },
+  {
+    "mac": "58:c1:7a:4c:77:eb",
+    "username": "9400776",
+    "ip": "10.111.39.221",
+    "rssi": "-44/-54",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:04.759561"
+  },
+  {
+    "mac": "bc:e6:7c:73:52:67",
+    "username": "9401322",
+    "ip": "10.111.32.151",
+    "rssi": "-53/-53",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:04.766210"
+  },
+  {
+    "mac": "bc:a9:93:db:73:11",
+    "username": "9401927",
+    "ip": "10.111.36.148",
+    "rssi": "-52/-54",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:04.772788"
+  },
+  {
+    "mac": "bc:e6:7c:73:5a:71",
+    "username": "9401402",
+    "ip": "10.111.39.17",
+    "rssi": "-50/-54",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:04.780256"
+  },
+  {
+    "mac": "58:c1:7a:52:55:2d",
+    "username": "9401088",
+    "ip": "10.111.37.194",
+    "rssi": "-49/-54",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:04.787246"
+  },
+  {
+    "mac": "bc:a9:93:dc:2c:8d",
+    "username": "9401995",
+    "ip": "10.111.33.104",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:04.795359"
+  },
+  {
+    "mac": "00:04:56:6f:e4:37",
+    "username": "9402097",
+    "ip": "10.111.35.15",
+    "rssi": "-40/-55",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:04.802817"
+  },
+  {
+    "mac": "58:c1:7a:ba:9e:df",
+    "username": "9401718",
+    "ip": "10.111.37.8",
+    "rssi": "-37/-53",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:04.811020"
+  },
+  {
+    "mac": "58:c1:7a:50:1e:57",
+    "username": "9400521",
+    "ip": "10.111.34.151",
+    "rssi": "-45/-55",
+    "sector": "IONTEL-ALSRAAJ-S3",
+    "sector_ip": "10.51.4.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:04.817802"
+  },
+  {
+    "mac": "58:c1:7a:4c:b2:af",
+    "username": "9400059",
+    "ip": "10.112.27.127",
+    "rssi": "-60/-57",
+    "sector": "IONTEL-ALHANI-S3",
+    "sector_ip": "10.51.8.99",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.302559"
+  },
+  {
+    "mac": "58:c1:7a:bf:26:d5",
+    "username": "9401287",
+    "ip": "10.112.27.80",
+    "rssi": "-58/-54",
+    "sector": "IONTEL-ALHANI-S3",
+    "sector_ip": "10.51.8.99",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:05.311478"
+  },
+  {
+    "mac": "58:c1:7a:4d:9e:53",
+    "username": "9400160",
+    "ip": "10.112.31.114",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-ALHANI-S3",
+    "sector_ip": "10.51.8.99",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.319379"
+  },
+  {
+    "mac": "58:c1:7a:50:24:81",
+    "username": "9400991",
+    "ip": "10.112.26.167",
+    "rssi": "-43/-55",
+    "sector": "IONTEL-ALHANI-S3",
+    "sector_ip": "10.51.8.99",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.327455"
+  },
+  {
+    "mac": "bc:a9:93:db:60:25",
+    "username": "9401924",
+    "ip": "10.112.26.76",
+    "rssi": "-48/-55",
+    "sector": "IONTEL-ALHANI-S3",
+    "sector_ip": "10.51.8.99",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:05.335181"
+  },
+  {
+    "mac": "bc:e6:7c:73:55:9d",
+    "username": "9401411",
+    "ip": "10.112.25.171",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-ALHANI-S3",
+    "sector_ip": "10.51.8.99",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:05.341871"
+  },
+  {
+    "mac": "58:c1:7a:bb:58:77",
+    "username": "9402089",
+    "ip": "10.112.30.15",
+    "rssi": "-55/-55",
+    "sector": "IONTEL-ALHANI-S3",
+    "sector_ip": "10.51.8.99",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:05.349320"
+  },
+  {
+    "mac": "58:c1:7a:50:27:37",
+    "username": "9401183",
+    "ip": "10.112.30.206",
+    "rssi": "-45/-55",
+    "sector": "IONTEL-ALHANI-S3",
+    "sector_ip": "10.51.8.99",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.356514"
+  },
+  {
+    "mac": "00:04:56:ef:0e:01",
+    "username": "9401763",
+    "ip": "10.112.26.187",
+    "rssi": "-61/-56",
+    "sector": "IONTEL-ALHANI-S3",
+    "sector_ip": "10.51.8.99",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.364040"
+  },
+  {
+    "mac": "58:c1:7a:4b:e5:93",
+    "username": "9401747",
+    "ip": "10.112.12.237",
+    "rssi": "-45/-54",
+    "sector": "IONTEL-AIRPORT-RD-S4",
+    "sector_ip": "10.51.8.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.779680"
+  },
+  {
+    "mac": "58:c1:7a:42:eb:09",
+    "username": "9401403",
+    "ip": "10.112.8.206",
+    "rssi": "-58/-55",
+    "sector": "IONTEL-AIRPORT-RD-S4",
+    "sector_ip": "10.51.8.36",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.788093"
+  },
+  {
+    "mac": "58:c1:7a:4c:10:4d",
+    "username": "9400570",
+    "ip": "10.112.13.155",
+    "rssi": "-61/-53",
+    "sector": "IONTEL-AIRPORT-RD-S4",
+    "sector_ip": "10.51.8.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.796316"
+  },
+  {
+    "mac": "58:c1:7a:50:23:81",
+    "username": "9400774",
+    "ip": "10.112.15.16",
+    "rssi": "-59/-54",
+    "sector": "IONTEL-AIRPORT-RD-S4",
+    "sector_ip": "10.51.8.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.804051"
+  },
+  {
+    "mac": "58:c1:7a:42:8b:79",
+    "username": "9401760",
+    "ip": "10.112.11.85",
+    "rssi": "-64/-55",
+    "sector": "IONTEL-AIRPORT-RD-S4",
+    "sector_ip": "10.51.8.36",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:50:05.812398"
+  },
+  {
+    "mac": "00:04:56:2d:cc:32",
+    "username": "9401372",
+    "ip": "10.112.36.219",
+    "rssi": "-60/-61",
+    "sector": "IONTEL-SALAHELDEIN-S3",
+    "sector_ip": "10.51.8.131",
+    "sm_type": "5 GHz Force 300-25 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:12.150144"
+  },
+  {
+    "mac": "00:04:56:2f:a2:f2",
+    "username": "9401280",
+    "ip": "10.112.39.97",
+    "rssi": "-50/-70",
+    "sector": "IONTEL-SALAHELDEIN-S3",
+    "sector_ip": "10.51.8.131",
+    "sm_type": "5 GHz Force 300-25 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:12.158450"
+  },
+  {
+    "mac": "58:c1:7a:4c:3c:21",
+    "username": "9400427",
+    "ip": "10.112.36.198",
+    "rssi": "-47/-53",
+    "sector": "IONTEL-SALAHELDEIN-S3",
+    "sector_ip": "10.51.8.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:12.166881"
+  },
+  {
+    "mac": "58:c1:7a:50:7c:1d",
+    "username": "9400677",
+    "ip": "10.112.38.80",
+    "rssi": "-60/-57",
+    "sector": "IONTEL-SALAHELDEIN-S3",
+    "sector_ip": "10.51.8.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:12.174594"
+  },
+  {
+    "mac": "bc:e6:7c:73:5d:4d",
+    "username": "9401317",
+    "ip": "10.112.35.138",
+    "rssi": "-59/-54",
+    "sector": "IONTEL-SALAHELDEIN-S3",
+    "sector_ip": "10.51.8.131",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:12.182843"
+  },
+  {
+    "mac": "bc:e6:7c:73:5b:c1",
+    "username": "9401356",
+    "ip": "10.112.32.222",
+    "rssi": "-51/-54",
+    "sector": "IONTEL-SALAHELDEIN-S3",
+    "sector_ip": "10.51.8.131",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:12.190695"
+  },
+  {
+    "mac": "58:c1:7a:4c:d9:41",
+    "username": "9400042",
+    "ip": "10.112.39.249",
+    "rssi": "-63/-55",
+    "sector": "IONTEL-SALAHELDEIN-S3",
+    "sector_ip": "10.51.8.131",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:12.198175"
+  },
+  {
+    "mac": "58:c1:7a:ba:c8:3d",
+    "username": "9401597",
+    "ip": "10.112.13.209",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-AIRPORT-RD-S1",
+    "sector_ip": "10.51.8.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:13.081390"
+  },
+  {
+    "mac": "58:c1:7a:43:fd:87",
+    "username": "9400130",
+    "ip": "10.112.8.160",
+    "rssi": "-59/-56",
+    "sector": "IONTEL-AIRPORT-RD-S1",
+    "sector_ip": "10.51.8.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:13.090828"
+  },
+  {
+    "mac": "58:c1:7a:4c:15:77",
+    "username": "9401173",
+    "ip": "10.112.8.222",
+    "rssi": "-62/-55",
+    "sector": "IONTEL-AIRPORT-RD-S1",
+    "sector_ip": "10.51.8.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:13.097999"
+  },
+  {
+    "mac": "58:c1:7a:4c:20:9b",
+    "username": "9400771",
+    "ip": "10.111.8.185",
+    "rssi": "-64/-54",
+    "sector": "IONTEL-DREIBI-S2",
+    "sector_ip": "10.51.4.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:13.924598"
+  },
+  {
+    "mac": "58:c1:7a:4c:42:93",
+    "username": "9400078",
+    "ip": "10.110.6.215",
+    "rssi": "-67/-55",
+    "sector": "IONTEL-DREIBI-S2",
+    "sector_ip": "10.51.4.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:13.931919"
+  },
+  {
+    "mac": "58:c1:7a:4d:9e:e7",
+    "username": "9400054",
+    "ip": "10.110.2.197",
+    "rssi": "-54/-57",
+    "sector": "IONTEL-DREIBI-S2",
+    "sector_ip": "10.51.4.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:13.938731"
+  },
+  {
+    "mac": "58:c1:7a:50:84:f1",
+    "username": "9400295",
+    "ip": "10.110.5.85",
+    "rssi": "-64/-55",
+    "sector": "IONTEL-DREIBI-S2",
+    "sector_ip": "10.51.4.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:14.065206"
+  },
+  {
+    "mac": "00:04:56:e3:b6:f5",
+    "username": "9401393",
+    "ip": "10.110.5.46",
+    "rssi": "-61/-53",
+    "sector": "IONTEL-DREIBI-S2",
+    "sector_ip": "10.51.4.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:14.072834"
+  },
+  {
+    "mac": "58:c1:7a:50:7e:f7",
+    "username": "9400569",
+    "ip": "10.111.10.71",
+    "rssi": "-35/-48",
+    "sector": "IONTEL-DREIBI-S2",
+    "sector_ip": "10.51.4.34",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:14.079920"
+  },
+  {
+    "mac": "58:c1:7a:4c:10:5d",
+    "username": "9400493",
+    "ip": "10.111.14.212",
+    "rssi": "-63/-56",
+    "sector": "IONTEL-DREIBI-S4",
+    "sector_ip": "10.51.4.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:14.853971"
+  },
+  {
+    "mac": "58:c1:7a:4b:08:7d",
+    "username": "9400750",
+    "ip": "10.111.15.191",
+    "rssi": "-72/-57",
+    "sector": "IONTEL-DREIBI-S4",
+    "sector_ip": "10.51.4.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:14.861687"
+  },
+  {
+    "mac": "58:c1:7a:b8:9a:27",
+    "username": "9401275",
+    "ip": "10.110.6.81",
+    "rssi": "-65/-64",
+    "sector": "IONTEL-DREIBI-S4",
+    "sector_ip": "10.51.4.36",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:14.869280"
+  },
+  {
+    "mac": "00:04:56:2d:c8:a2",
+    "username": "9400232",
+    "ip": "10.111.9.154",
+    "rssi": "-64/-58",
+    "sector": "IONTEL-DREIBI-S4",
+    "sector_ip": "10.51.4.36",
+    "sm_type": "5 GHz Force 300-25 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:14.877331"
+  },
+  {
+    "mac": "00:04:56:2a:e8:e2",
+    "username": "9400060",
+    "ip": "10.111.11.148",
+    "rssi": "-63/-57",
+    "sector": "IONTEL-DREIBI-S4",
+    "sector_ip": "10.51.4.36",
+    "sm_type": "5 GHz Force 300-25 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:14.885565"
+  },
+  {
+    "mac": "00:04:56:6f:59:f5",
+    "username": "9401732",
+    "ip": "10.110.1.77",
+    "rssi": "-59/-55",
+    "sector": "IONTEL-DREIBI-S4",
+    "sector_ip": "10.51.4.36",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:14.892753"
+  },
+  {
+    "mac": "58:c1:7a:ba:ce:1d",
+    "username": "9401554",
+    "ip": "10.110.3.185",
+    "rssi": "-69/-54",
+    "sector": "IONTEL-DREIBI-S4",
+    "sector_ip": "10.51.4.36",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:14.900103"
+  },
+  {
+    "mac": "58:c1:7a:b9:74:2f",
+    "username": "9401576",
+    "ip": "10.110.7.80",
+    "rssi": "-45/-54",
+    "sector": "IONTEL-DREIBI-S4",
+    "sector_ip": "10.51.4.36",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:14.909256"
+  },
+  {
+    "mac": "bc:a9:93:dc:27:f3",
+    "username": "9402061",
+    "ip": "10.111.10.117",
+    "rssi": "-46/-55",
+    "sector": "IONTEL-DREIBI-S4",
+    "sector_ip": "10.51.4.36",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:14.916220"
+  },
+  {
+    "mac": "bc:a9:93:db:1f:d1",
+    "username": "9401901",
+    "ip": "10.112.21.3",
+    "rssi": "-45/-54",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:15.674748"
+  },
+  {
+    "mac": "58:c1:7a:50:1e:33",
+    "username": "9400510",
+    "ip": "10.112.23.79",
+    "rssi": "-58/-53",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:15.681498"
+  },
+  {
+    "mac": "58:c1:7a:49:63:6d",
+    "username": "9400343",
+    "ip": "10.112.23.250",
+    "rssi": "-49/-52",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:15.688271"
+  },
+  {
+    "mac": "58:c1:7a:4c:23:1f",
+    "username": "9400650",
+    "ip": "10.112.18.67",
+    "rssi": "-48/-54",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:15.694897"
+  },
+  {
+    "mac": "58:c1:7a:4c:40:b7",
+    "username": "9400254",
+    "ip": "10.112.23.43",
+    "rssi": "-46/-53",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:15.701619"
+  },
+  {
+    "mac": "bc:e6:7c:70:fc:c7",
+    "username": "9401418",
+    "ip": "10.112.21.248",
+    "rssi": "-54/-53",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:15.708843"
+  },
+  {
+    "mac": "bc:a9:93:dc:2b:c7",
+    "username": "9402059",
+    "ip": "10.112.22.170",
+    "rssi": "-42/-52",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:15.717139"
+  },
+  {
+    "mac": "58:c1:7a:b9:bf:05",
+    "username": "9401336",
+    "ip": "10.112.17.104",
+    "rssi": "-44/-55",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:15.725392"
+  },
+  {
+    "mac": "58:c1:7a:4d:46:8b",
+    "username": "9401357",
+    "ip": "10.112.22.106",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:15.742874"
+  },
+  {
+    "mac": "bc:e6:7c:73:55:87",
+    "username": "9400037",
+    "ip": "10.112.22.230",
+    "rssi": "-58/-60",
+    "sector": "IONTEL-BENASHOOR-S2",
+    "sector_ip": "10.51.8.66",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:15.765982"
+  },
+  {
+    "mac": "58:c1:7a:53:d8:4f",
+    "username": "9401677",
+    "ip": "10.111.29.42",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-ALZUHUR-S3",
+    "sector_ip": "10.51.4.99",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:22.133588"
+  },
+  {
+    "mac": "58:c1:7a:50:7b:85",
+    "username": "9400533",
+    "ip": "10.111.25.100",
+    "rssi": "-57/-60",
+    "sector": "IONTEL-ALZUHUR-S3",
+    "sector_ip": "10.51.4.99",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:22.142849"
+  },
+  {
+    "mac": "58:c1:7a:50:79:05",
+    "username": "9400717",
+    "ip": "10.111.30.53",
+    "rssi": "-56/-54",
+    "sector": "IONTEL-ALZUHUR-S3",
+    "sector_ip": "10.51.4.99",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:22.151940"
+  },
+  {
+    "mac": "bc:e6:7c:73:5b:c7",
+    "username": "9402079",
+    "ip": "10.111.27.249",
+    "rssi": "-75/-56",
+    "sector": "IONTEL-ALZUHUR-S3",
+    "sector_ip": "10.51.4.99",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:22.160287"
+  },
+  {
+    "mac": "58:c1:7a:4c:0e:73",
+    "username": "9401390",
+    "ip": "10.111.26.117",
+    "rssi": "-49/-55",
+    "sector": "IONTEL-ALZUHUR-S3",
+    "sector_ip": "10.51.4.99",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:22.168326"
+  },
+  {
+    "mac": "58:c1:7a:50:83:81",
+    "username": "9400613",
+    "ip": "10.111.30.47",
+    "rssi": "-39/-66",
+    "sector": "IONTEL-ALZUHUR-S3",
+    "sector_ip": "10.51.4.99",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:22.175635"
+  },
+  {
+    "mac": "58:c1:7a:50:77:79",
+    "username": "9400574",
+    "ip": "10.112.28.44",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:23.338899"
+  },
+  {
+    "mac": "58:c1:7a:ba:d4:53",
+    "username": "9401645",
+    "ip": "10.112.28.47",
+    "rssi": "-52/-53",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:23.346833"
+  },
+  {
+    "mac": "58:c1:7a:4c:81:fd",
+    "username": "9401716",
+    "ip": "10.112.31.229",
+    "rssi": "-69/-60",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:23.357577"
+  },
+  {
+    "mac": "bc:e6:7c:70:ee:2f",
+    "username": "9400955",
+    "ip": "10.112.29.10",
+    "rssi": "-61/-54",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:23.366310"
+  },
+  {
+    "mac": "58:c1:7a:be:78:85",
+    "username": "9401594",
+    "ip": "10.112.31.166",
+    "rssi": "-52/-55",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:23.375380"
+  },
+  {
+    "mac": "58:c1:7a:4b:09:39",
+    "username": "9400293",
+    "ip": "10.112.27.177",
+    "rssi": "-50/-53",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:23.383754"
+  },
+  {
+    "mac": "58:c1:7a:b9:1b:49",
+    "username": "9401736",
+    "ip": "10.112.29.253",
+    "rssi": "-56/-54",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:23.393650"
+  },
+  {
+    "mac": "00:04:56:6f:4b:ff",
+    "username": "9400355",
+    "ip": "10.112.30.57",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:23.402206"
+  },
+  {
+    "mac": "58:c1:7a:50:77:9b",
+    "username": "9400628",
+    "ip": "10.112.30.122",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:23.410807"
+  },
+  {
+    "mac": "58:c1:7a:50:27:cf",
+    "username": "9400849",
+    "ip": "10.112.30.210",
+    "rssi": "-55/-55",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:23.417719"
+  },
+  {
+    "mac": "00:04:56:62:c5:37",
+    "username": "9401769",
+    "ip": "10.112.24.160",
+    "rssi": "-60/-55",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:23.424548"
+  },
+  {
+    "mac": "58:c1:7a:4a:00:53",
+    "username": "9400489",
+    "ip": "10.112.24.245",
+    "rssi": "-32/-51",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:50:23.430885"
+  },
+  {
+    "mac": "bc:a9:93:db:6a:85",
+    "username": "9401926",
+    "ip": "10.112.31.29",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:23.437231"
+  },
+  {
+    "mac": "58:c1:7a:b8:98:27",
+    "username": "9401226",
+    "ip": "10.112.26.223",
+    "rssi": "-59/-55",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:23.445370"
+  },
+  {
+    "mac": "58:c1:7a:42:80:85",
+    "username": "9401294",
+    "ip": "10.112.24.234",
+    "rssi": "-52/-68",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:50:23.453558"
+  },
+  {
+    "mac": "58:c1:7a:b8:9b:47",
+    "username": "9401259",
+    "ip": "10.112.25.154",
+    "rssi": "-67/-58",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:23.460132"
+  },
+  {
+    "mac": "58:c1:7a:50:21:23",
+    "username": "9401180",
+    "ip": "10.112.30.117",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:23.466339"
+  },
+  {
+    "mac": "bc:e6:7c:70:fd:59",
+    "username": "9401437",
+    "ip": "10.112.26.191",
+    "rssi": "-47/-54",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:23.472544"
+  },
+  {
+    "mac": "58:c1:7a:50:24:f3",
+    "username": "9401015",
+    "ip": "10.112.28.41",
+    "rssi": "-58/-54",
+    "sector": "IONTEL-ALHANI-S4",
+    "sector_ip": "10.51.8.100",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:23.479052"
+  },
+  {
+    "mac": "58:c1:7a:b8:ac:e7",
+    "username": "9401272",
+    "ip": "10.112.24.147",
+    "rssi": "-52/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:24.424813"
+  },
+  {
+    "mac": "58:c1:7a:4c:b8:4f",
+    "username": "9400309",
+    "ip": "10.112.25.90",
+    "rssi": "-55/-56",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.433011"
+  },
+  {
+    "mac": "bc:e6:7c:73:57:79",
+    "username": "9401337",
+    "ip": "10.112.31.41",
+    "rssi": "-49/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:24.441236"
+  },
+  {
+    "mac": "58:c1:7a:4d:46:79",
+    "username": "9400144",
+    "ip": "10.112.30.72",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.448790"
+  },
+  {
+    "mac": "58:c1:7a:4d:9c:f3",
+    "username": "9400142",
+    "ip": "10.112.28.218",
+    "rssi": "-53/-53",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.455958"
+  },
+  {
+    "mac": "58:c1:7a:4c:d6:43",
+    "username": "9400180",
+    "ip": "10.112.24.196",
+    "rssi": "-48/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.465776"
+  },
+  {
+    "mac": "bc:e6:7c:73:37:f2",
+    "username": "9402103",
+    "ip": "10.112.29.254",
+    "rssi": "-46/-55",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:50:24.473265"
+  },
+  {
+    "mac": "58:c1:7a:ba:c9:71",
+    "username": "9401585",
+    "ip": "10.112.24.197",
+    "rssi": "-45/-53",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:24.480721"
+  },
+  {
+    "mac": "58:c1:7a:4c:3f:e3",
+    "username": "9400417",
+    "ip": "10.112.28.116",
+    "rssi": "-58/-55",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.488221"
+  },
+  {
+    "mac": "bc:a9:93:dc:16:83",
+    "username": "9401987",
+    "ip": "10.112.24.104",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:24.495401"
+  },
+  {
+    "mac": "58:c1:7a:4d:9d:93",
+    "username": "9400047",
+    "ip": "10.112.31.80",
+    "rssi": "-52/-55",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.502784"
+  },
+  {
+    "mac": "58:c1:7a:b8:b7:37",
+    "username": "9401942",
+    "ip": "10.112.25.177",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:24.509822"
+  },
+  {
+    "mac": "58:c1:7a:b8:a7:51",
+    "username": "9401247",
+    "ip": "10.112.25.103",
+    "rssi": "-49/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:24.516537"
+  },
+  {
+    "mac": "58:c1:7a:4c:10:93",
+    "username": "9400030",
+    "ip": "10.112.30.31",
+    "rssi": "-50/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.524671"
+  },
+  {
+    "mac": "58:c1:7a:4d:a5:d9",
+    "username": "9400120",
+    "ip": "10.112.31.64",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.532283"
+  },
+  {
+    "mac": "58:c1:7a:ba:d8:85",
+    "username": "9401615",
+    "ip": "10.112.30.194",
+    "rssi": "-56/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:24.539606"
+  },
+  {
+    "mac": "00:04:56:24:26:50",
+    "username": "9402109",
+    "ip": "10.112.31.32",
+    "rssi": "-63/-65",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 300-16 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:24.546118"
+  },
+  {
+    "mac": "58:c1:7a:50:20:91",
+    "username": "9400756",
+    "ip": "10.112.30.78",
+    "rssi": "-46/-54",
+    "sector": "IONTEL-ALHANI-S1",
+    "sector_ip": "10.51.8.97",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.553622"
+  },
+  {
+    "mac": "58:c1:7a:50:82:77",
+    "username": "9400949",
+    "ip": "10.113.20.10",
+    "rssi": "-54/-54",
+    "sector": "IONTEL-ARADA-S1",
+    "sector_ip": "10.51.12.65",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.567687"
+  },
+  {
+    "mac": "bc:a9:93:db:6c:73",
+    "username": "9401933",
+    "ip": "10.113.23.208",
+    "rssi": "-41/-56",
+    "sector": "IONTEL-ARADA-S1",
+    "sector_ip": "10.51.12.65",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:24.586689"
+  },
+  {
+    "mac": "58:c1:7a:49:fa:f3",
+    "username": "9400253",
+    "ip": "10.113.20.185",
+    "rssi": "-67/-57",
+    "sector": "IONTEL-ARADA-S1",
+    "sector_ip": "10.51.12.65",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:50:24.597863"
+  },
+  {
+    "mac": "00:04:56:61:43:4b",
+    "username": "9400227",
+    "ip": "10.113.18.179",
+    "rssi": "-54/-54",
+    "sector": "IONTEL-ARADA-S1",
+    "sector_ip": "10.51.12.65",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:24.607233"
+  },
+  {
+    "mac": "58:c1:7a:52:51:17",
+    "username": "9401220",
+    "ip": "10.113.20.107",
+    "rssi": "-63/-58",
+    "sector": "IONTEL-ARADA-S4",
+    "sector_ip": "10.51.12.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:30.997477"
+  },
+  {
+    "mac": "58:c1:7a:4d:9c:fb",
+    "username": "9400228",
+    "ip": "10.113.22.109",
+    "rssi": "-65/-56",
+    "sector": "IONTEL-ARADA-S4",
+    "sector_ip": "10.51.12.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:31.006184"
+  },
+  {
+    "mac": "58:c1:7a:4c:b5:3d",
+    "username": "9400081",
+    "ip": "10.113.19.42",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-ARADA-S4",
+    "sector_ip": "10.51.12.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:31.014168"
+  },
+  {
+    "mac": "58:c1:7a:4c:3c:17",
+    "username": "9400404",
+    "ip": "10.113.16.136",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ARADA-S4",
+    "sector_ip": "10.51.12.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:31.020733"
+  },
+  {
+    "mac": "58:c1:7a:4d:9c:fd",
+    "username": "9400170",
+    "ip": "10.113.19.131",
+    "rssi": "-62/-53",
+    "sector": "IONTEL-ARADA-S4",
+    "sector_ip": "10.51.12.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:31.027873"
+  },
+  {
+    "mac": "00:04:56:e3:03:a9",
+    "username": "9401973",
+    "ip": "10.113.23.135",
+    "rssi": "-44/-55",
+    "sector": "IONTEL-ARADA-S4",
+    "sector_ip": "10.51.12.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:31.034736"
+  },
+  {
+    "mac": "bc:e6:7c:70:fc:93",
+    "username": "9401459",
+    "ip": "10.113.21.13",
+    "rssi": "-59/-53",
+    "sector": "IONTEL-ARADA-S4",
+    "sector_ip": "10.51.12.68",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:31.041255"
+  },
+  {
+    "mac": "58:c1:7a:4c:23:a1",
+    "username": "9400779",
+    "ip": "10.113.17.227",
+    "rssi": "-52/-54",
+    "sector": "IONTEL-ARADA-S4",
+    "sector_ip": "10.51.12.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:31.047727"
+  },
+  {
+    "mac": "58:c1:7a:4c:14:e9",
+    "username": "9400783",
+    "ip": "10.110.19.215",
+    "rssi": "-61/-53",
+    "sector": "IONTEL-TAJOURA1-S4",
+    "sector_ip": "10.51.0.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:32.427508"
+  },
+  {
+    "mac": "58:c1:7a:bc:57:a7",
+    "username": "9401605",
+    "ip": "10.112.37.125",
+    "rssi": "-47/-52",
+    "sector": "IONTEL-SALAHELDEIN-S4",
+    "sector_ip": "10.51.8.132",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:33.670559"
+  },
+  {
+    "mac": "bc:a9:93:db:72:ef",
+    "username": "9401937",
+    "ip": "10.112.36.169",
+    "rssi": "-59/-67",
+    "sector": "IONTEL-SALAHELDEIN-S4",
+    "sector_ip": "10.51.8.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:33.678138"
+  },
+  {
+    "mac": "bc:a9:93:dc:17:81",
+    "username": "9402021",
+    "ip": "10.112.37.233",
+    "rssi": "-50/-53",
+    "sector": "IONTEL-SALAHELDEIN-S2",
+    "sector_ip": "10.51.8.130",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:34.042284"
+  },
+  {
+    "mac": "58:c1:7a:ba:cb:ed",
+    "username": "9401504",
+    "ip": "10.112.36.82",
+    "rssi": "-58/-53",
+    "sector": "IONTEL-SALAHELDEIN-S2",
+    "sector_ip": "10.51.8.130",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:34.051567"
+  },
+  {
+    "mac": "58:c1:7a:50:7a:dd",
+    "username": "9400716",
+    "ip": "10.112.6.69",
+    "rssi": "-49/-55",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.083073"
+  },
+  {
+    "mac": "58:c1:7a:4c:42:c5",
+    "username": "9400451",
+    "ip": "10.112.6.216",
+    "rssi": "-52/-54",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.093868"
+  },
+  {
+    "mac": "58:c1:7a:50:7e:35",
+    "username": "9400610",
+    "ip": "10.112.3.215",
+    "rssi": "-61/-54",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.104994"
+  },
+  {
+    "mac": "58:c1:7a:4d:9d:33",
+    "username": "9400443",
+    "ip": "10.112.6.83",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.117795"
+  },
+  {
+    "mac": "58:c1:7a:46:b8:17",
+    "username": "9400941",
+    "ip": "10.112.6.55",
+    "rssi": "-60/-53",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.127849"
+  },
+  {
+    "mac": "bc:a9:93:db:5f:c7",
+    "username": "9401962",
+    "ip": "10.112.7.166",
+    "rssi": "-52/-61",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:42.140792"
+  },
+  {
+    "mac": "58:c1:7a:4d:9e:63",
+    "username": "9400181",
+    "ip": "10.112.0.229",
+    "rssi": "-63/-58",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.153268"
+  },
+  {
+    "mac": "58:c1:7a:ba:cd:cf",
+    "username": "9401451",
+    "ip": "10.112.7.170",
+    "rssi": "-52/-54",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:42.170327"
+  },
+  {
+    "mac": "58:c1:7a:50:7f:97",
+    "username": "9400940",
+    "ip": "10.112.5.194",
+    "rssi": "-61/-56",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.181457"
+  },
+  {
+    "mac": "58:c1:7a:4c:3e:df",
+    "username": "9400358",
+    "ip": "10.112.6.63",
+    "rssi": "-61/-57",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.191137"
+  },
+  {
+    "mac": "58:c1:7a:42:82:1f",
+    "username": "9401033",
+    "ip": "10.112.5.239",
+    "rssi": "-60/-55",
+    "sector": "IONTEL-AINZARA-S4",
+    "sector_ip": "10.51.8.4",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.201938"
+  },
+  {
+    "mac": "bc:e6:7c:75:44:e7",
+    "username": "9400551",
+    "ip": "10.112.18.110",
+    "rssi": "-43/-55",
+    "sector": "IONTEL-BENASHOOR-S4",
+    "sector_ip": "10.51.8.68",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:50:41.820516"
+  },
+  {
+    "mac": "58:c1:7a:50:7b:13",
+    "username": "9400927",
+    "ip": "10.112.18.190",
+    "rssi": "-58/-63",
+    "sector": "IONTEL-BENASHOOR-S4",
+    "sector_ip": "10.51.8.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:41.827230"
+  },
+  {
+    "mac": "58:c1:7a:4c:1f:19",
+    "username": "9400809",
+    "ip": "10.112.22.69",
+    "rssi": "-51/-54",
+    "sector": "IONTEL-BENASHOOR-S4",
+    "sector_ip": "10.51.8.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:41.834024"
+  },
+  {
+    "mac": "58:c1:7a:4c:3e:f5",
+    "username": "9402101",
+    "ip": "10.112.19.178",
+    "rssi": "-53/-55",
+    "sector": "IONTEL-BENASHOOR-S4",
+    "sector_ip": "10.51.8.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:41.840542"
+  },
+  {
+    "mac": "00:04:56:24:28:e7",
+    "username": "9401548",
+    "ip": "10.112.22.15",
+    "rssi": "-38/-54",
+    "sector": "IONTEL-BENASHOOR-S4",
+    "sector_ip": "10.51.8.68",
+    "sm_type": "5 GHz Force 300-16 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:41.847227"
+  },
+  {
+    "mac": "58:c1:7a:bc:57:89",
+    "username": "9401711",
+    "ip": "10.112.18.85",
+    "rssi": "-45/-54",
+    "sector": "IONTEL-BENASHOOR-S4",
+    "sector_ip": "10.51.8.68",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:41.853562"
+  },
+  {
+    "mac": "58:c1:7a:ba:e0:f7",
+    "username": "9401627",
+    "ip": "10.112.21.153",
+    "rssi": "-40/-54",
+    "sector": "IONTEL-BENASHOOR-S4",
+    "sector_ip": "10.51.8.68",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:41.860402"
+  },
+  {
+    "mac": "58:c1:7a:50:81:7f",
+    "username": "9400958",
+    "ip": "10.112.23.221",
+    "rssi": "-58/-54",
+    "sector": "IONTEL-BENASHOOR-S4",
+    "sector_ip": "10.51.8.68",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:41.866760"
+  },
+  {
+    "mac": "bc:e6:7c:73:52:bf",
+    "username": "9401444",
+    "ip": "10.112.22.50",
+    "rssi": "-58/-63",
+    "sector": "IONTEL-BENASHOOR-S4",
+    "sector_ip": "10.51.8.68",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:41.872773"
+  },
+  {
+    "mac": "58:c1:7a:b8:8f:17",
+    "username": "9401233",
+    "ip": "10.111.7.134",
+    "rssi": "-66/-59",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:42.833952"
+  },
+  {
+    "mac": "58:c1:7a:4b:08:9d",
+    "username": "9400318",
+    "ip": "10.111.1.127",
+    "rssi": "-56/-72",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.841225"
+  },
+  {
+    "mac": "58:c1:7a:50:7a:09",
+    "username": "9400902",
+    "ip": "10.111.3.186",
+    "rssi": "-47/-53",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.849285"
+  },
+  {
+    "mac": "58:c1:7a:50:25:39",
+    "username": "9400863",
+    "ip": "10.111.2.1",
+    "rssi": "-54/-54",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.857984"
+  },
+  {
+    "mac": "58:c1:7a:50:7b:97",
+    "username": "9400919",
+    "ip": "10.111.4.179",
+    "rssi": "-54/-54",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.867198"
+  },
+  {
+    "mac": "58:c1:7a:50:81:7d",
+    "username": "9400957",
+    "ip": "10.111.1.234",
+    "rssi": "-60/-70",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.873982"
+  },
+  {
+    "mac": "00:04:56:60:87:bd",
+    "username": "9401740",
+    "ip": "10.111.5.27",
+    "rssi": "-65/-59",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:42.881090"
+  },
+  {
+    "mac": "58:c1:7a:4c:3e:99",
+    "username": "9400259",
+    "ip": "10.111.7.67",
+    "rssi": "-56/-53",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.887405"
+  },
+  {
+    "mac": "58:c1:7a:4b:f2:8b",
+    "username": "9400026",
+    "ip": "10.111.1.138",
+    "rssi": "-61/-54",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:42.894205"
+  },
+  {
+    "mac": "58:c1:7a:b8:c7:53",
+    "username": "9401135",
+    "ip": "10.111.5.163",
+    "rssi": "-61/-55",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:42.900537"
+  },
+  {
+    "mac": "bc:a9:93:dc:1b:b1",
+    "username": "9401975",
+    "ip": "10.111.7.164",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:42.909354"
+  },
+  {
+    "mac": "58:c1:7a:b8:ac:19",
+    "username": "9401265",
+    "ip": "10.111.7.80",
+    "rssi": "-64/-58",
+    "sector": "IONTEL-JANZOUR-S2",
+    "sector_ip": "10.51.4.2",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:42.924917"
+  },
+  {
+    "mac": "58:c1:7a:bb:09:fb",
+    "username": "9401525",
+    "ip": "10.111.28.89",
+    "rssi": "-58/-54",
+    "sector": "IONTEL-ALZUHUR-S4",
+    "sector_ip": "10.51.4.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:43.695834"
+  },
+  {
+    "mac": "58:c1:7a:b9:4e:a1",
+    "username": "9401868",
+    "ip": "10.111.30.110",
+    "rssi": "-58/-54",
+    "sector": "IONTEL-ALZUHUR-S4",
+    "sector_ip": "10.51.4.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:43.702254"
+  },
+  {
+    "mac": "58:c1:7a:ba:cf:83",
+    "username": "9401477",
+    "ip": "10.111.25.155",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-ALZUHUR-S4",
+    "sector_ip": "10.51.4.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:43.709125"
+  },
+  {
+    "mac": "bc:a9:93:db:60:1d",
+    "username": "9401920",
+    "ip": "10.111.31.106",
+    "rssi": "-49/-53",
+    "sector": "IONTEL-ALZUHUR-S4",
+    "sector_ip": "10.51.4.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:43.715583"
+  },
+  {
+    "mac": "58:c1:7a:ba:8d:71",
+    "username": "9401705",
+    "ip": "10.111.27.79",
+    "rssi": "-46/-53",
+    "sector": "IONTEL-ALZUHUR-S4",
+    "sector_ip": "10.51.4.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:43.721908"
+  },
+  {
+    "mac": "58:c1:7a:b9:6d:d1",
+    "username": "9401573",
+    "ip": "10.111.30.207",
+    "rssi": "-42/-55",
+    "sector": "IONTEL-ALZUHUR-S4",
+    "sector_ip": "10.51.4.100",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:43.728288"
+  },
+  {
+    "mac": "bc:a9:93:db:4c:bf",
+    "username": "9401907",
+    "ip": "10.112.13.142",
+    "rssi": "-44/-54",
+    "sector": "IONTEL-AIRPORT-RD-S3",
+    "sector_ip": "10.51.8.35",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:48.344167"
+  },
+  {
+    "mac": "bc:e6:7c:76:e3:b9",
+    "username": "9401799",
+    "ip": "10.112.11.74",
+    "rssi": "-54/-62",
+    "sector": "IONTEL-AIRPORT-RD-S3",
+    "sector_ip": "10.51.8.35",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:50:48.353451"
+  },
+  {
+    "mac": "00:04:56:6f:fa:f1",
+    "username": "9401224",
+    "ip": "10.112.12.206",
+    "rssi": "-55/-55",
+    "sector": "IONTEL-AIRPORT-RD-S3",
+    "sector_ip": "10.51.8.35",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:48.361975"
+  },
+  {
+    "mac": "58:c1:7a:52:29:53",
+    "username": "9401197",
+    "ip": "10.112.3.203",
+    "rssi": "-60/-55",
+    "sector": "IONTEL-AINZARA-S2",
+    "sector_ip": "10.51.8.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:50.657841"
+  },
+  {
+    "mac": "58:c1:7a:ba:c7:f3",
+    "username": "9401528",
+    "ip": "10.112.7.0",
+    "rssi": "-49/-54",
+    "sector": "IONTEL-AINZARA-S2",
+    "sector_ip": "10.51.8.2",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:50.664709"
+  },
+  {
+    "mac": "bc:e6:7c:72:ba:ca",
+    "username": "9401756",
+    "ip": "10.112.5.57",
+    "rssi": "-41/-54",
+    "sector": "IONTEL-AINZARA-S2",
+    "sector_ip": "10.51.8.2",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:50:50.672497"
+  },
+  {
+    "mac": "58:c1:7a:50:77:11",
+    "username": "9401207",
+    "ip": "10.112.5.52",
+    "rssi": "-49/-54",
+    "sector": "IONTEL-AINZARA-S2",
+    "sector_ip": "10.51.8.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:50.680565"
+  },
+  {
+    "mac": "58:c1:7a:4c:1f:35",
+    "username": "9401031",
+    "ip": "10.112.7.4",
+    "rssi": "-56/-54",
+    "sector": "IONTEL-AINZARA-S2",
+    "sector_ip": "10.51.8.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:50.688490"
+  },
+  {
+    "mac": "58:c1:7a:50:21:2f",
+    "username": "9401175",
+    "ip": "10.112.3.97",
+    "rssi": "-63/-55",
+    "sector": "IONTEL-AINZARA-S2",
+    "sector_ip": "10.51.8.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:50.696010"
+  },
+  {
+    "mac": "00:04:56:e3:5f:fb",
+    "username": "9400174",
+    "ip": "10.112.7.122",
+    "rssi": "-50/-56",
+    "sector": "IONTEL-AINZARA-S2",
+    "sector_ip": "10.51.8.2",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:50.702715"
+  },
+  {
+    "mac": "bc:e6:7c:70:fc:97",
+    "username": "9401422",
+    "ip": "10.112.3.114",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-AINZARA-S2",
+    "sector_ip": "10.51.8.2",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:50.711886"
+  },
+  {
+    "mac": "bc:a9:93:dc:16:f7",
+    "username": "9401959",
+    "ip": "10.112.3.205",
+    "rssi": "-66/-58",
+    "sector": "IONTEL-AINZARA-S2",
+    "sector_ip": "10.51.8.2",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:50.719433"
+  },
+  {
+    "mac": "58:c1:7a:50:77:a9",
+    "username": "9400664",
+    "ip": "10.113.23.179",
+    "rssi": "-59/-56",
+    "sector": "IONTEL-ARADA-S3",
+    "sector_ip": "10.51.12.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:51.067399"
+  },
+  {
+    "mac": "58:c1:7a:4c:b1:bd",
+    "username": "9400113",
+    "ip": "10.113.21.193",
+    "rssi": "-64/-55",
+    "sector": "IONTEL-ARADA-S3",
+    "sector_ip": "10.51.12.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:51.074211"
+  },
+  {
+    "mac": "58:c1:7a:4d:44:69",
+    "username": "9400249",
+    "ip": "10.113.17.254",
+    "rssi": "-65/-55",
+    "sector": "IONTEL-ARADA-S3",
+    "sector_ip": "10.51.12.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:51.082486"
+  },
+  {
+    "mac": "58:c1:7a:ba:ce:6f",
+    "username": "9401593",
+    "ip": "10.113.21.138",
+    "rssi": "-59/-54",
+    "sector": "IONTEL-ARADA-S3",
+    "sector_ip": "10.51.12.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:51.089117"
+  },
+  {
+    "mac": "58:c1:7a:4c:b5:35",
+    "username": "9400244",
+    "ip": "10.113.17.160",
+    "rssi": "-57/-55",
+    "sector": "IONTEL-ARADA-S3",
+    "sector_ip": "10.51.12.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:51.096222"
+  },
+  {
+    "mac": "58:c1:7a:50:25:01",
+    "username": "9400854",
+    "ip": "10.113.23.46",
+    "rssi": "-62/-56",
+    "sector": "IONTEL-ARADA-S3",
+    "sector_ip": "10.51.12.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:51.103492"
+  },
+  {
+    "mac": "58:c1:7a:b9:89:65",
+    "username": "9401632",
+    "ip": "10.110.13.82",
+    "rssi": "-54/-53",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:51.911326"
+  },
+  {
+    "mac": "58:c1:7a:50:20:c5",
+    "username": "9400754",
+    "ip": "10.110.14.160",
+    "rssi": "-72/-59",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:51.920876"
+  },
+  {
+    "mac": "58:c1:7a:50:79:33",
+    "username": "9400631",
+    "ip": "10.110.13.149",
+    "rssi": "-65/-56",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:51.930986"
+  },
+  {
+    "mac": "58:c1:7a:50:79:11",
+    "username": "9400629",
+    "ip": "10.110.11.189",
+    "rssi": "-51/-53",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:51.941070"
+  },
+  {
+    "mac": "58:c1:7a:ba:cf:5b",
+    "username": "9401074",
+    "ip": "10.110.15.131",
+    "rssi": "-59/-53",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:51.970354"
+  },
+  {
+    "mac": "58:c1:7a:4c:13:d5",
+    "username": "9401052",
+    "ip": "10.110.13.7",
+    "rssi": "-63/-54",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:51.979693"
+  },
+  {
+    "mac": "58:c1:7a:b9:d6:bb",
+    "username": "9401565",
+    "ip": "10.110.10.152",
+    "rssi": "-39/-55",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:51.989210"
+  },
+  {
+    "mac": "bc:a9:93:dc:be:f3",
+    "username": "9402168",
+    "ip": "10.110.13.236",
+    "rssi": "-44/-54",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:51.999729"
+  },
+  {
+    "mac": "58:c1:7a:b8:61:cd",
+    "username": "9401139",
+    "ip": "10.110.12.160",
+    "rssi": "-51/-54",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:52.008726"
+  },
+  {
+    "mac": "00:04:56:64:12:8f",
+    "username": "9400723",
+    "ip": "10.110.13.58",
+    "rssi": "-51/-53",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:52.018485"
+  },
+  {
+    "mac": "58:c1:7a:50:1e:5b",
+    "username": "9400530",
+    "ip": "10.110.11.186",
+    "rssi": "-66/-55",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.028086"
+  },
+  {
+    "mac": "58:c1:7a:50:27:43",
+    "username": "9401158",
+    "ip": "10.110.15.26",
+    "rssi": "-62/-65",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.036257"
+  },
+  {
+    "mac": "bc:e6:7c:71:00:c3",
+    "username": "9401464",
+    "ip": "10.110.13.66",
+    "rssi": "-52/-66",
+    "sector": "IONTEL-ALHADBA-S4",
+    "sector_ip": "10.51.0.36",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:52.046256"
+  },
+  {
+    "mac": "bc:e6:7c:73:54:a7",
+    "username": "9401412",
+    "ip": "10.111.5.16",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-JANZOUR-S3",
+    "sector_ip": "10.51.4.3",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:52.536349"
+  },
+  {
+    "mac": "58:c1:7a:4c:21:83",
+    "username": "9400751",
+    "ip": "10.111.7.40",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-JANZOUR-S3",
+    "sector_ip": "10.51.4.3",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.543829"
+  },
+  {
+    "mac": "00:04:56:f7:6d:2b",
+    "username": "9401060",
+    "ip": "10.111.7.155",
+    "rssi": "-58/-55",
+    "sector": "IONTEL-JANZOUR-S3",
+    "sector_ip": "10.51.4.3",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.668134"
+  },
+  {
+    "mac": "00:04:56:f7:73:6b",
+    "username": "9401046",
+    "ip": "10.111.4.6",
+    "rssi": "-58/-55",
+    "sector": "IONTEL-JANZOUR-S3",
+    "sector_ip": "10.51.4.3",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.677760"
+  },
+  {
+    "mac": "58:c1:7a:4b:09:43",
+    "username": "9400297",
+    "ip": "10.111.7.200",
+    "rssi": "-73/-60",
+    "sector": "IONTEL-JANZOUR-S3",
+    "sector_ip": "10.51.4.3",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.685306"
+  },
+  {
+    "mac": "58:c1:7a:4c:3f:65",
+    "username": "9401556",
+    "ip": "10.110.13.28",
+    "rssi": "-49/-55",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.724528"
+  },
+  {
+    "mac": "58:c1:7a:50:22:dd",
+    "username": "9400514",
+    "ip": "10.110.15.194",
+    "rssi": "-46/-52",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.734202"
+  },
+  {
+    "mac": "58:c1:7a:4c:3f:03",
+    "username": "9400103",
+    "ip": "10.110.8.216",
+    "rssi": "-52/-53",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.745438"
+  },
+  {
+    "mac": "58:c1:7a:50:1e:65",
+    "username": "9400525",
+    "ip": "10.110.15.54",
+    "rssi": "-47/-56",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.761476"
+  },
+  {
+    "mac": "58:c1:7a:50:24:75",
+    "username": "9400992",
+    "ip": "10.110.14.228",
+    "rssi": "-42/-54",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.771253"
+  },
+  {
+    "mac": "bc:a9:93:db:26:f1",
+    "username": "9401887",
+    "ip": "10.110.9.190",
+    "rssi": "-48/-54",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:52.786212"
+  },
+  {
+    "mac": "58:c1:7a:b9:79:55",
+    "username": "9401161",
+    "ip": "10.110.15.95",
+    "rssi": "-39/-55",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:52.793823"
+  },
+  {
+    "mac": "58:c1:7a:ba:c6:b5",
+    "username": "9401642",
+    "ip": "10.110.11.181",
+    "rssi": "-41/-55",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:52.812098"
+  },
+  {
+    "mac": "58:c1:7a:50:80:11",
+    "username": "9400598",
+    "ip": "10.110.11.113",
+    "rssi": "-56/-53",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.822179"
+  },
+  {
+    "mac": "58:c1:7a:4c:41:89",
+    "username": "9400075",
+    "ip": "10.110.11.48",
+    "rssi": "-61/-56",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:52.829747"
+  },
+  {
+    "mac": "58:c1:7a:ba:cf:51",
+    "username": "9401126",
+    "ip": "10.110.15.217",
+    "rssi": "-48/-54",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:52.838614"
+  },
+  {
+    "mac": "bc:a9:93:dc:ac:9f",
+    "username": "9402166",
+    "ip": "10.110.9.165",
+    "rssi": "-58/-54",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:52.853115"
+  },
+  {
+    "mac": "bc:a9:93:db:4c:87",
+    "username": "9401823",
+    "ip": "10.110.13.0",
+    "rssi": "-54/-56",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:52.861402"
+  },
+  {
+    "mac": "00:04:56:54:bc:0d",
+    "username": "9401521",
+    "ip": "10.110.10.117",
+    "rssi": "-43/-54",
+    "sector": "IONTEL-ALHADBA-S1",
+    "sector_ip": "10.51.0.33",
+    "sm_type": "5 GHz Force 300-13L Radio",
+    "timestamp": "2026-04-02T13:50:52.868026"
+  },
+  {
+    "mac": "58:c1:7a:b9:d9:43",
+    "username": "9401704",
+    "ip": "10.110.11.212",
+    "rssi": "-35/-65",
+    "sector": "IONTEL-ALHADBA-S3",
+    "sector_ip": "10.51.0.35",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:58.206161"
+  },
+  {
+    "mac": "58:c1:7a:50:78:cf",
+    "username": "9400899",
+    "ip": "10.110.15.76",
+    "rssi": "-51/-55",
+    "sector": "IONTEL-ALHADBA-S3",
+    "sector_ip": "10.51.0.35",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:58.215040"
+  },
+  {
+    "mac": "58:c1:7a:b8:61:fd",
+    "username": "9401030",
+    "ip": "10.110.10.108",
+    "rssi": "-59/-54",
+    "sector": "IONTEL-ALHADBA-S3",
+    "sector_ip": "10.51.0.35",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:58.223504"
+  },
+  {
+    "mac": "58:c1:7a:4c:b7:9d",
+    "username": "9400085",
+    "ip": "10.110.14.66",
+    "rssi": "-59/-67",
+    "sector": "IONTEL-ALHADBA-S3",
+    "sector_ip": "10.51.0.35",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:58.232368"
+  },
+  {
+    "mac": "bc:e6:7c:70:fc:f3",
+    "username": "9400738",
+    "ip": "10.110.9.53",
+    "rssi": "-51/-59",
+    "sector": "IONTEL-ALHADBA-S3",
+    "sector_ip": "10.51.0.35",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:58.240322"
+  },
+  {
+    "mac": "58:c1:7a:4d:9e:49",
+    "username": "9400045",
+    "ip": "10.110.9.200",
+    "rssi": "-40/-53",
+    "sector": "IONTEL-ALHADBA-S3",
+    "sector_ip": "10.51.0.35",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:58.248066"
+  },
+  {
+    "mac": "58:c1:7a:b9:ec:c5",
+    "username": "9401480",
+    "ip": "10.110.14.102",
+    "rssi": "-47/-54",
+    "sector": "IONTEL-ALHADBA-S3",
+    "sector_ip": "10.51.0.35",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:58.255670"
+  },
+  {
+    "mac": "bc:a9:93:dc:14:5f",
+    "username": "9402032",
+    "ip": "10.110.10.89",
+    "rssi": "-61/-54",
+    "sector": "IONTEL-ALHADBA-S3",
+    "sector_ip": "10.51.0.35",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:58.264086"
+  },
+  {
+    "mac": "58:c1:7a:50:1e:61",
+    "username": "9401005",
+    "ip": "10.110.15.74",
+    "rssi": "-57/-55",
+    "sector": "IONTEL-ALHADBA-S3",
+    "sector_ip": "10.51.0.35",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:58.273946"
+  },
+  {
+    "mac": "bc:e6:7c:74:15:e4",
+    "username": "9402135",
+    "ip": "10.111.35.33",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:50:59.515419"
+  },
+  {
+    "mac": "bc:e6:7c:70:84:51",
+    "username": "9401059",
+    "ip": "10.111.34.2",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:50:59.525699"
+  },
+  {
+    "mac": "bc:a9:93:db:4c:95",
+    "username": "9401874",
+    "ip": "10.111.32.149",
+    "rssi": "-59/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.539903"
+  },
+  {
+    "mac": "00:04:56:2f:a9:46",
+    "username": "9400242",
+    "ip": "10.111.34.33",
+    "rssi": "-60/-57",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 300-25 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:59.548740"
+  },
+  {
+    "mac": "58:c1:7a:ba:d2:67",
+    "username": "9401652",
+    "ip": "10.111.34.220",
+    "rssi": "-70/-62",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.557228"
+  },
+  {
+    "mac": "58:c1:7a:4c:20:4b",
+    "username": "9401043",
+    "ip": "10.111.39.236",
+    "rssi": "-55/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:59.566065"
+  },
+  {
+    "mac": "58:c1:7a:bb:0d:47",
+    "username": "9401569",
+    "ip": "10.111.38.81",
+    "rssi": "-55/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.572842"
+  },
+  {
+    "mac": "bc:e6:7c:70:fd:2d",
+    "username": "9401330",
+    "ip": "10.111.33.55",
+    "rssi": "-59/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:50:59.579792"
+  },
+  {
+    "mac": "58:c1:7a:bb:e7:0f",
+    "username": "9402093",
+    "ip": "10.111.37.116",
+    "rssi": "-51/-54",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.586524"
+  },
+  {
+    "mac": "58:c1:7a:b9:24:c7",
+    "username": "9401139",
+    "ip": "10.111.37.135",
+    "rssi": "-61/-54",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.593167"
+  },
+  {
+    "mac": "bc:a9:93:db:4c:b5",
+    "username": "9401915",
+    "ip": "10.111.38.10",
+    "rssi": "-65/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.599634"
+  },
+  {
+    "mac": "bc:a9:93:dc:21:cf",
+    "username": "9402070",
+    "ip": "10.111.32.253",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.606002"
+  },
+  {
+    "mac": "58:c1:7a:46:08:71",
+    "username": "9400721",
+    "ip": "10.111.34.154",
+    "rssi": "-67/-56",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:59.612396"
+  },
+  {
+    "mac": "58:c1:7a:b8:5f:91",
+    "username": "9401824",
+    "ip": "10.111.38.230",
+    "rssi": "-59/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.618591"
+  },
+  {
+    "mac": "58:c1:7a:b9:2d:1b",
+    "username": "9401075",
+    "ip": "10.111.32.198",
+    "rssi": "-61/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.624818"
+  },
+  {
+    "mac": "00:04:56:6f:58:97",
+    "username": "9400240",
+    "ip": "10.111.37.169",
+    "rssi": "-59/-54",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:50:59.631393"
+  },
+  {
+    "mac": "58:c1:7a:4c:42:37",
+    "username": "9400202",
+    "ip": "10.111.35.253",
+    "rssi": "-72/-60",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:59.637691"
+  },
+  {
+    "mac": "58:c1:7a:b9:d3:f5",
+    "username": "9401693",
+    "ip": "10.111.39.180",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.643569"
+  },
+  {
+    "mac": "58:c1:7a:b9:1f:87",
+    "username": "9401708",
+    "ip": "10.111.37.136",
+    "rssi": "-45/-56",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.649720"
+  },
+  {
+    "mac": "58:c1:7a:50:25:1f",
+    "username": "9401021",
+    "ip": "10.111.39.219",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:50:59.656197"
+  },
+  {
+    "mac": "bc:a9:93:db:6f:b7",
+    "username": "9402124",
+    "ip": "10.111.36.177",
+    "rssi": "-27/-49",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.662197"
+  },
+  {
+    "mac": "bc:a9:93:dc:14:b9",
+    "username": "9402056",
+    "ip": "10.111.39.81",
+    "rssi": "-55/-56",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.668871"
+  },
+  {
+    "mac": "58:c1:7a:ba:c4:b9",
+    "username": "9401611",
+    "ip": "10.111.33.175",
+    "rssi": "-43/-55",
+    "sector": "IONTEL-ALSRAAJ-S4",
+    "sector_ip": "10.51.4.132",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:50:59.674811"
+  },
+  {
+    "mac": "00:04:56:6f:d2:4d",
+    "username": "9401717",
+    "ip": "10.111.9.182",
+    "rssi": "-34/-71",
+    "sector": "IONTEL-DREIBI-S1",
+    "sector_ip": "10.51.4.33",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:51:05.080828"
+  },
+  {
+    "mac": "bc:a9:93:dc:28:4f",
+    "username": "9402011",
+    "ip": "10.110.3.152",
+    "rssi": "-52/-54",
+    "sector": "IONTEL-DREIBI-S1",
+    "sector_ip": "10.51.4.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:05.090769"
+  },
+  {
+    "mac": "bc:e6:7c:73:5b:db",
+    "username": "9401545",
+    "ip": "10.110.7.143",
+    "rssi": "-48/-54",
+    "sector": "IONTEL-DREIBI-S1",
+    "sector_ip": "10.51.4.33",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:51:05.098778"
+  },
+  {
+    "mac": "58:c1:7a:4c:42:bf",
+    "username": "9400356",
+    "ip": "10.111.13.117",
+    "rssi": "-60/-54",
+    "sector": "IONTEL-DREIBI-S1",
+    "sector_ip": "10.51.4.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:05.106017"
+  },
+  {
+    "mac": "bc:a9:93:dc:15:0f",
+    "username": "9401967",
+    "ip": "10.111.9.207",
+    "rssi": "-55/-54",
+    "sector": "IONTEL-DREIBI-S1",
+    "sector_ip": "10.51.4.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:05.113778"
+  },
+  {
+    "mac": "58:c1:7a:4b:f0:85",
+    "username": "9400012",
+    "ip": "10.111.14.97",
+    "rssi": "-45/-66",
+    "sector": "IONTEL-DREIBI-S1",
+    "sector_ip": "10.51.4.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:05.120770"
+  },
+  {
+    "mac": "58:c1:7a:b9:88:9f",
+    "username": "9401625",
+    "ip": "10.111.13.129",
+    "rssi": "-51/-56",
+    "sector": "IONTEL-DREIBI-S1",
+    "sector_ip": "10.51.4.33",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:05.127041"
+  },
+  {
+    "mac": "58:c1:7a:50:7a:1b",
+    "username": "9400548",
+    "ip": "10.111.14.70",
+    "rssi": "-36/-55",
+    "sector": "IONTEL-DREIBI-S1",
+    "sector_ip": "10.51.4.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:05.133271"
+  },
+  {
+    "mac": "58:c1:7a:4c:41:9f",
+    "username": "9400320",
+    "ip": "10.111.13.41",
+    "rssi": "-57/-54",
+    "sector": "IONTEL-DREIBI-S1",
+    "sector_ip": "10.51.4.33",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:05.140329"
+  },
+  {
+    "mac": "58:c1:7a:b9:2e:15",
+    "username": "9401068",
+    "ip": "10.111.29.6",
+    "rssi": "-40/-50",
+    "sector": "IONTEL-ALZUHUR-S1",
+    "sector_ip": "10.51.4.97",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:00.474958"
+  },
+  {
+    "mac": "bc:a9:93:db:4a:f9",
+    "username": "9401872",
+    "ip": "10.112.21.58",
+    "rssi": "-65/-64",
+    "sector": "IONTEL-BENASHOOR-S1",
+    "sector_ip": "10.51.8.65",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:01.853902"
+  },
+  {
+    "mac": "58:c1:7a:b8:a8:6b",
+    "username": "9400603",
+    "ip": "10.112.22.177",
+    "rssi": "-41/-55",
+    "sector": "IONTEL-BENASHOOR-S1",
+    "sector_ip": "10.51.8.65",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:01.862498"
+  },
+  {
+    "mac": "bc:e6:7c:73:5a:7b",
+    "username": "9401527",
+    "ip": "10.112.17.105",
+    "rssi": "-61/-63",
+    "sector": "IONTEL-BENASHOOR-S1",
+    "sector_ip": "10.51.8.65",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:51:01.870753"
+  },
+  {
+    "mac": "58:c1:7a:b9:17:d7",
+    "username": "9400001",
+    "ip": "10.112.23.233",
+    "rssi": "-56/-54",
+    "sector": "IONTEL-BENASHOOR-S1",
+    "sector_ip": "10.51.8.65",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:01.878912"
+  },
+  {
+    "mac": "58:c1:7a:ba:cc:57",
+    "username": "9401541",
+    "ip": "10.112.18.199",
+    "rssi": "-43/-54",
+    "sector": "IONTEL-BENASHOOR-S1",
+    "sector_ip": "10.51.8.65",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:01.887767"
+  },
+  {
+    "mac": "58:c1:7a:b9:25:eb",
+    "username": "9401134",
+    "ip": "10.111.22.248",
+    "rssi": "-56/-44",
+    "sector": "IONTEL-ALMAARI-S2",
+    "sector_ip": "10.51.4.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:01.996380"
+  },
+  {
+    "mac": "58:c1:7a:50:7c:2f",
+    "username": "9400907",
+    "ip": "10.111.23.134",
+    "rssi": "-67/-49",
+    "sector": "IONTEL-ALMAARI-S2",
+    "sector_ip": "10.51.4.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:02.005551"
+  },
+  {
+    "mac": "58:c1:7a:51:c8:01",
+    "username": "9401838",
+    "ip": "10.111.16.155",
+    "rssi": "-62/-47",
+    "sector": "IONTEL-ALMAARI-S2",
+    "sector_ip": "10.51.4.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:02.014621"
+  },
+  {
+    "mac": "bc:a9:93:db:4a:8b",
+    "username": "9402012",
+    "ip": "10.111.16.102",
+    "rssi": "-56/-44",
+    "sector": "IONTEL-ALMAARI-S2",
+    "sector_ip": "10.51.4.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:02.033932"
+  },
+  {
+    "mac": "bc:a9:93:dc:af:93",
+    "username": "9402133",
+    "ip": "10.111.21.190",
+    "rssi": "-58/-44",
+    "sector": "IONTEL-ALMAARI-S2",
+    "sector_ip": "10.51.4.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:02.044955"
+  },
+  {
+    "mac": "58:c1:7a:51:cb:eb",
+    "username": "9401918",
+    "ip": "10.111.16.105",
+    "rssi": "-64/-46",
+    "sector": "IONTEL-ALMAARI-S2",
+    "sector_ip": "10.51.4.66",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:02.052689"
+  },
+  {
+    "mac": "00:04:56:62:cc:61",
+    "username": "9400193",
+    "ip": "10.111.21.162",
+    "rssi": "-57/-56",
+    "sector": "IONTEL-ALMAARI-S2",
+    "sector_ip": "10.51.4.66",
+    "sm_type": "5 GHz Force 190 Radio (ROW/ETSI)",
+    "timestamp": "2026-04-02T13:51:02.060277"
+  },
+  {
+    "mac": "58:c1:7a:ba:d9:9b",
+    "username": "9401644",
+    "ip": "10.111.23.13",
+    "rssi": "-62/-45",
+    "sector": "IONTEL-ALMAARI-S2",
+    "sector_ip": "10.51.4.66",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:02.066869"
+  },
+  {
+    "mac": "58:c1:7a:b8:ad:65",
+    "username": "9401304",
+    "ip": "10.111.22.22",
+    "rssi": "-63/-56",
+    "sector": "IONTEL-ALMAARI-S4",
+    "sector_ip": "10.51.4.68",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:02.622890"
+  },
+  {
+    "mac": "58:c1:7a:ba:ca:a5",
+    "username": "9401522",
+    "ip": "10.110.23.138",
+    "rssi": "-60/-54",
+    "sector": "IONTEL-TAJOURA1-S3",
+    "sector_ip": "10.51.0.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:10.011046"
+  },
+  {
+    "mac": "bc:e6:7c:73:52:75",
+    "username": "9401493",
+    "ip": "10.110.20.193",
+    "rssi": "-57/-56",
+    "sector": "IONTEL-TAJOURA1-S3",
+    "sector_ip": "10.51.0.67",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:51:10.019750"
+  },
+  {
+    "mac": "bc:e6:7c:73:5f:e5",
+    "username": "9401400",
+    "ip": "10.110.22.201",
+    "rssi": "-65/-58",
+    "sector": "IONTEL-TAJOURA1-S3",
+    "sector_ip": "10.51.0.67",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:51:10.028152"
+  },
+  {
+    "mac": "58:c1:7a:4c:3f:29",
+    "username": "9400187",
+    "ip": "10.110.18.242",
+    "rssi": "-58/-54",
+    "sector": "IONTEL-TAJOURA1-S3",
+    "sector_ip": "10.51.0.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:10.035579"
+  },
+  {
+    "mac": "bc:e6:7c:71:04:0b",
+    "username": "9401426",
+    "ip": "10.110.21.62",
+    "rssi": "-60/-56",
+    "sector": "IONTEL-TAJOURA1-S3",
+    "sector_ip": "10.51.0.67",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:51:10.043955"
+  },
+  {
+    "mac": "58:c1:7a:50:77:19",
+    "username": "9400693",
+    "ip": "10.110.21.178",
+    "rssi": "-68/-60",
+    "sector": "IONTEL-TAJOURA1-S3",
+    "sector_ip": "10.51.0.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:10.051413"
+  },
+  {
+    "mac": "58:c1:7a:ba:c6:8d",
+    "username": "9401697",
+    "ip": "10.111.3.119",
+    "rssi": "-54/-55",
+    "sector": "IONTEL-JANZOUR-S4",
+    "sector_ip": "10.51.4.4",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:11.474096"
+  },
+  {
+    "mac": "00:04:56:e7:00:47",
+    "username": "9401785",
+    "ip": "10.111.3.129",
+    "rssi": "-60/-54",
+    "sector": "IONTEL-JANZOUR-S4",
+    "sector_ip": "10.51.4.4",
+    "sm_type": "5G Force 200 (ROW)",
+    "timestamp": "2026-04-02T13:51:11.482128"
+  },
+  {
+    "mac": "58:c1:7a:50:25:43",
+    "username": "9400665",
+    "ip": "10.111.2.118",
+    "rssi": "-64/-51",
+    "sector": "IONTEL-JANZOUR-S4",
+    "sector_ip": "10.51.4.4",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:11.490283"
+  },
+  {
+    "mac": "bc:e6:7c:70:fc:35",
+    "username": "9401475",
+    "ip": "10.112.16.133",
+    "rssi": "-42/-54",
+    "sector": "IONTEL-BENASHOOR-S3",
+    "sector_ip": "10.51.8.67",
+    "sm_type": "5 GHz Force 200L Radio",
+    "timestamp": "2026-04-02T13:51:11.471906"
+  },
+  {
+    "mac": "58:c1:7a:4b:09:27",
+    "username": "9400307",
+    "ip": "10.112.23.71",
+    "rssi": "-37/-53",
+    "sector": "IONTEL-BENASHOOR-S3",
+    "sector_ip": "10.51.8.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:11.480412"
+  },
+  {
+    "mac": "bc:e6:7c:73:0d:2c",
+    "username": "9401210",
+    "ip": "10.112.23.75",
+    "rssi": "-38/-54",
+    "sector": "IONTEL-BENASHOOR-S3",
+    "sector_ip": "10.51.8.67",
+    "sm_type": "5 GHz Force 300-25L Radio",
+    "timestamp": "2026-04-02T13:51:11.488686"
+  },
+  {
+    "mac": "58:c1:7a:b8:b1:4d",
+    "username": "9401255",
+    "ip": "10.112.19.126",
+    "rssi": "-40/-54",
+    "sector": "IONTEL-BENASHOOR-S3",
+    "sector_ip": "10.51.8.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:11.497006"
+  },
+  {
+    "mac": "58:c1:7a:4c:0e:b7",
+    "username": "9400018",
+    "ip": "10.112.23.40",
+    "rssi": "-41/-54",
+    "sector": "IONTEL-BENASHOOR-S3",
+    "sector_ip": "10.51.8.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:11.507999"
+  },
+  {
+    "mac": "58:c1:7a:47:55:47",
+    "username": "9400735",
+    "ip": "10.112.21.164",
+    "rssi": "-54/-53",
+    "sector": "IONTEL-BENASHOOR-S3",
+    "sector_ip": "10.51.8.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:11.519753"
+  },
+  {
+    "mac": "58:c1:7a:50:1f:c7",
+    "username": "9400746",
+    "ip": "10.112.17.136",
+    "rssi": "-53/-54",
+    "sector": "IONTEL-BENASHOOR-S3",
+    "sector_ip": "10.51.8.67",
+    "sm_type": "5 GHz Force 180 (ROW)",
+    "timestamp": "2026-04-02T13:51:11.532354"
+  },
+  {
+    "mac": "58:c1:7a:bb:07:e1",
+    "username": "9402082",
+    "ip": "10.112.20.45",
+    "rssi": "-56/-55",
+    "sector": "IONTEL-BENASHOOR-S3",
+    "sector_ip": "10.51.8.67",
+    "sm_type": "5 GHz Force 200L Radio V2",
+    "timestamp": "2026-04-02T13:51:11.545489"
+  }
+]
