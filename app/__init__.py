@@ -1,0 +1,98 @@
+from __future__ import annotations
+
+import secrets
+from pathlib import Path
+
+from flask import Flask, g, render_template, request, session
+
+from app.db import init_app as init_db_app, init_db
+from app.routes import admin, auth, dashboard, health, inventory, jobs, switches
+from app.services.job_runner import JobManager, SchedulerThread
+from app.services.logging_service import configure_logging
+from app.services.switch_inventory_service import seed_inventory_from_files
+from app.services.user_service import ensure_bootstrap_admin, get_user_by_id
+from app.utils.csrf import csrf_input, ensure_csrf_token, validate_csrf
+from config.settings import build_settings
+
+
+def _ensure_secret_key(instance_path: Path) -> str:
+    secret_path = instance_path / "secret_key.txt"
+    if secret_path.exists():
+        return secret_path.read_text(encoding="utf-8").strip()
+    secret = secrets.token_hex(32)
+    instance_path.mkdir(parents=True, exist_ok=True)
+    secret_path.write_text(secret, encoding="utf-8")
+    return secret
+
+
+def create_app(test_config: dict | None = None) -> Flask:
+    root_path = Path(__file__).resolve().parent.parent
+    app = Flask(__name__, instance_relative_config=False)
+    app.config.update(build_settings(root_path))
+    if test_config:
+        app.config.update(test_config)
+
+    Path(app.config["INSTANCE_PATH"]).mkdir(parents=True, exist_ok=True)
+    Path(app.config["LOG_DIR"]).mkdir(parents=True, exist_ok=True)
+
+    if not app.config["SECRET_KEY"]:
+        app.config["SECRET_KEY"] = _ensure_secret_key(Path(app.config["INSTANCE_PATH"]))
+
+    configure_logging(app)
+    init_db_app(app)
+
+    with app.app_context():
+        init_db()
+        seed_inventory_from_files(app)
+        ensure_bootstrap_admin(app)
+
+    @app.before_request
+    def load_current_user():
+        ensure_csrf_token()
+        user_id = session.get("user_id")
+        g.user = get_user_by_id(user_id)
+        request.environ["current_user_id"] = g.user["id"] if g.user else None
+        request.environ["job_manager"] = app.extensions["job_manager"]
+        if request.method == "POST" and request.endpoint not in {"health.healthcheck"}:
+            validate_csrf()
+
+    @app.context_processor
+    def inject_globals():
+        return {
+            "csrf_input": csrf_input,
+            "current_user": g.get("user"),
+        }
+
+    @app.errorhandler(400)
+    def bad_request(error):
+        return render_template("error.html", title="Bad Request", message=str(error)), 400
+
+    @app.errorhandler(403)
+    def forbidden(error):
+        return render_template("error.html", title="Forbidden", message=str(error)), 403
+
+    @app.errorhandler(404)
+    def not_found(error):
+        return render_template("error.html", title="Not Found", message=str(error)), 404
+
+    @app.errorhandler(500)
+    def server_error(error):
+        return render_template("error.html", title="Server Error", message="An internal error occurred."), 500
+
+    app.register_blueprint(auth.bp)
+    app.register_blueprint(dashboard.bp)
+    app.register_blueprint(inventory.bp)
+    app.register_blueprint(switches.bp)
+    app.register_blueprint(admin.bp)
+    app.register_blueprint(jobs.bp)
+    app.register_blueprint(health.bp)
+
+    job_manager = JobManager(app)
+    app.extensions["job_manager"] = job_manager
+
+    if not app.config["TESTING"]:
+        scheduler = SchedulerThread(app, job_manager)
+        scheduler.start()
+        app.extensions["scheduler"] = scheduler
+
+    return app

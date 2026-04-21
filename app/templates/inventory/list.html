@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ vendor.title() }} Inventory | {{ config.APP_NAME }}{% endblock %}
+{% block page_title %}{{ vendor.title() }} Subscriber Inventory{% endblock %}
+
+{% block content %}
+<section class="card page-panel">
+  <div class="section-header">
+    <div>
+      <div class="section-title">{{ total }} tracked devices</div>
+      <div class="muted">Last successful scan: {{ latest_run.finished_at if latest_run else 'Never' }}</div>
+    </div>
+    {% if current_user.role in ['operator', 'admin'] %}
+    <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor=vendor) }}">
+      {{ csrf_input() }}
+      <button class="button button-primary" type="submit">Run {{ vendor.title() }} Scan</button>
+    </form>
+    {% endif %}
+  </div>
+
+  <form method="get" class="filters-row">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search MAC, username, IP, or sector">
+    <select name="sector">
+      <option value="">All sectors</option>
+      {% for item in sectors %}
+      <option value="{{ item }}" {% if item == selected_sector %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+    <select name="device_type">
+      <option value="">All device types</option>
+      {% for item in device_types %}
+      <option value="{{ item }}" {% if item == selected_device_type %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+    <button class="button button-secondary" type="submit">Apply Filters</button>
+  </form>
+
+  {% if devices %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>MAC</th>
+          <th>Username</th>
+          <th>IP</th>
+          <th>RSSI</th>
+          <th>Device Type</th>
+          <th>Firmware</th>
+          <th>Sector</th>
+          <th>Source</th>
+          <th>Last Seen</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for device in devices %}
+        <tr>
+          <td>{{ device.mac }}</td>
+          <td>{{ device.username or '-' }}</td>
+          <td>{% if device.ip %}<a href="http://{{ device.ip }}" target="_blank">{{ device.ip }}</a>{% else %}-{% endif %}</td>
+          <td>{{ device.rssi or '-' }}</td>
+          <td>{{ device.device_type or '-' }}</td>
+          <td>{{ device.firmware or '-' }}</td>
+          <td>{{ device.sector_name or '-' }}</td>
+          <td>{% if device.source_ip %}<a href="http://{{ device.source_ip }}" target="_blank">{{ device.source_ip }}</a>{% else %}-{% endif %}</td>
+          <td>{{ device.last_seen_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="section-title">No inventory records found</div>
+    <p class="muted">Adjust filters or run a fresh scan to populate this view.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

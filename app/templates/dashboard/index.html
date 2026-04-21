@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | {{ config.APP_NAME }}{% endblock %}
+{% block page_title %}Operations Dashboard{% endblock %}
+
+{% block content %}
+<section class="grid cards-grid">
+  {% for card in cards %}
+  <article class="card summary-card">
+    <div class="card-header">
+      <span class="card-title">{{ card.label }}</span>
+      <span class="status-badge status-{{ card.status }}">{{ card.status }}</span>
+    </div>
+    <div class="metric">{{ card.value }}</div>
+    <p class="muted">{{ card.detail }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="grid two-column">
+  <article class="card">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Quick Actions</div>
+        <div class="muted">Run scans without blocking the UI.</div>
+      </div>
+    </div>
+    {% if current_user.role in ['operator', 'admin'] %}
+    <div class="button-row">
+      <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor='cambium') }}">
+        {{ csrf_input() }}
+        <button class="button button-primary" type="submit">Run Cambium Scan</button>
+      </form>
+      <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor='ubiquiti') }}">
+        {{ csrf_input() }}
+        <button class="button button-primary" type="submit">Run Ubiquiti Scan</button>
+      </form>
+    </div>
+    {% else %}
+    <p class="muted">Manual scan controls are limited to operator and admin roles.</p>
+    {% endif %}
+  </article>
+
+  <article class="card">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Operational Links</div>
+        <div class="muted">Most-used inspection and write workflows.</div>
+      </div>
+    </div>
+    <div class="list-links">
+      <a href="{{ url_for('switches.inspect', inventory_type='ultra') }}">Ultra switch inspection</a>
+      <a href="{{ url_for('switches.inspect', inventory_type='ht') }}">HT switch inspection</a>
+      {% if current_user.role in ['operator', 'admin'] %}
+      <a href="{{ url_for('switches.change') }}">Port description and enable workflow</a>
+      {% endif %}
+      {% if current_user.role == 'admin' %}
+      <a href="{{ url_for('admin.switches') }}">Switch inventory administration</a>
+      {% endif %}
+    </div>
+  </article>
+</section>
+
+<section class="grid two-column">
+  <article class="card">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Recent Jobs</div>
+        <div class="muted">Latest manual and scheduled activity.</div>
+      </div>
+      <a class="text-link" href="{{ url_for('jobs.list_jobs') }}">View all</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table compact-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Vendor</th>
+            <th>Status</th>
+            <th>Trigger</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in recent_jobs %}
+          <tr>
+            <td>#{{ job.id }}</td>
+            <td>{{ job.vendor or '-' }}</td>
+            <td><span class="status-badge status-{{ job.status }}">{{ job.status }}</span></td>
+            <td>{{ job.trigger_source }}</td>
+            <td>{{ job.created_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Audit Trail</div>
+        <div class="muted">Recent authenticated actions.</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table compact-table">
+        <thead>
+          <tr>
+            <th>Actor</th>
+            <th>Action</th>
+            <th>Resource</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for event in recent_audit_events %}
+          <tr>
+            <td>{{ event.actor_username }}</td>
+            <td>{{ event.action }}</td>
+            <td>{{ event.resource_type }}</td>
+            <td>{{ event.created_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

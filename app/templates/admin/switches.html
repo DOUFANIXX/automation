@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Switch Inventory Admin | {{ config.APP_NAME }}{% endblock %}
+{% block page_title %}Switch Inventory Administration{% endblock %}
+
+{% block content %}
+<section class="grid two-column">
+  <article class="card page-panel">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Add switch record</div>
+        <div class="muted">Tracked inventory used by inspection and change workflows.</div>
+      </div>
+    </div>
+    <form method="post" class="stack">
+      {{ csrf_input() }}
+      <input type="hidden" name="action" value="add">
+      <label class="field">
+        <span>Inventory Type</span>
+        <select name="inventory_type" required>
+          <option value="ultra">Ultra</option>
+          <option value="ht">HT</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>City</span>
+        <input type="text" name="city" placeholder="Tripoli">
+      </label>
+      <label class="field">
+        <span>Area</span>
+        <input type="text" name="area" placeholder="Almarri">
+      </label>
+      <label class="field">
+        <span>Site</span>
+        <input type="text" name="site" placeholder="HT MALL">
+      </label>
+      <label class="field">
+        <span>Switch Name</span>
+        <input type="text" name="name" required>
+      </label>
+      <label class="field">
+        <span>IP Address</span>
+        <input type="text" name="ip" required>
+      </label>
+      <label class="field">
+        <span>Notes</span>
+        <input type="text" name="notes">
+      </label>
+      <button class="button button-primary" type="submit">Add Switch</button>
+    </form>
+  </article>
+
+  <article class="card page-panel">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Current records</div>
+        <div class="muted">{{ records|length }} tracked switch entries.</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table compact-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Name</th>
+            <th>IP</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in records %}
+          <tr>
+            <td>{{ record.inventory_type }}</td>
+            <td>{{ record.city or record.site or '-' }}{% if record.area %} / {{ record.area }}{% endif %}</td>
+            <td>{{ record.name }}</td>
+            <td>{{ record.ip }}</td>
+            <td>
+              <form method="post">
+                {{ csrf_input() }}
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="switch_id" value="{{ record.id }}">
+                <button class="button button-danger button-small" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Port Change Workflow | {{ config.APP_NAME }}{% endblock %}
+{% block page_title %}Port Description and Enable Workflow{% endblock %}
+
+{% block content %}
+<section class="card page-panel">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Controlled port changes</div>
+      <div class="muted">Use a two-step review flow before sending switch configuration commands.</div>
+    </div>
+  </div>
+
+  <form method="get" class="filters-row">
+    <select name="inventory_type">
+      <option value="ultra" {% if inventory_type == 'ultra' %}selected{% endif %}>Ultra inventory</option>
+      <option value="ht" {% if inventory_type == 'ht' %}selected{% endif %}>HT inventory</option>
+    </select>
+    <button class="button button-secondary" type="submit">Switch Inventory</button>
+  </form>
+
+  <form method="post" class="stack">
+    {{ csrf_input() }}
+    <input type="hidden" name="inventory_type" value="{{ inventory_type }}">
+    <label class="field">
+      <span>Switch</span>
+      <select name="switch_id" required>
+        <option value="">Select a switch</option>
+        {% if inventory_type == 'ultra' %}
+          {% for city, areas in grouped.items() %}
+            {% for area, switches in areas.items() %}
+              <optgroup label="{{ city }} / {{ area }}">
+                {% for switch in switches %}
+                <option value="{{ switch.id }}" {% if selected_record and selected_record.id == switch.id %}selected{% endif %}>
+                  {{ switch.name }} ({{ switch.ip }})
+                </option>
+                {% endfor %}
+              </optgroup>
+            {% endfor %}
+          {% endfor %}
+        {% else %}
+          {% for site, switches in grouped.items() %}
+            <optgroup label="{{ site }}">
+              {% for switch in switches %}
+              <option value="{{ switch.id }}" {% if selected_record and selected_record.id == switch.id %}selected{% endif %}>
+                {{ switch.name }} ({{ switch.ip }})
+              </option>
+              {% endfor %}
+            </optgroup>
+          {% endfor %}
+        {% endif %}
+      </select>
+    </label>
+    <button class="button button-primary" name="action" value="load" type="submit">Load Available Ports</button>
+  </form>
+</section>
+
+{% if selected_record %}
+<section class="card page-panel">
+  <div class="section-header">
+    <div>
+      <div class="section-title">{{ selected_record.name }}</div>
+      <div class="muted">Target IP {{ selected_record.ip }}</div>
+    </div>
+  </div>
+
+  {% if available_ports %}
+  <form method="post" class="stack">
+    {{ csrf_input() }}
+    <input type="hidden" name="inventory_type" value="{{ inventory_type }}">
+    <input type="hidden" name="switch_id" value="{{ selected_record.id }}">
+    <label class="field">
+      <span>Port</span>
+      <select name="port" required>
+        <option value="">Select an undocumented port</option>
+        {% for port in available_ports %}
+        <option value="{{ port }}">{{ port }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field">
+      <span>Description</span>
+      <input type="text" name="description" placeholder="Customer or location description" required>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" name="enable_port" checked>
+      <span>Enable port with <code>undo shutdown</code></span>
+    </label>
+    <button class="button button-primary" name="action" value="preview" type="submit">Preview Change</button>
+  </form>
+  {% else %}
+  <div class="empty-state">
+    <div class="section-title">No undocumented ports loaded yet</div>
+    <p class="muted">Choose a switch and load available ports to continue.</p>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if pending %}
+<section class="card warning-panel">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Confirm operational change</div>
+      <div class="muted">Review this summary carefully before applying it to the device.</div>
+    </div>
+  </div>
+  <dl class="definition-list">
+    <div><dt>Inventory</dt><dd>{{ pending.inventory_type }}</dd></div>
+    <div><dt>Switch</dt><dd>{{ pending.switch_name }}</dd></div>
+    <div><dt>IP</dt><dd>{{ pending.switch_ip }}</dd></div>
+    <div><dt>Port</dt><dd>{{ pending.port }}</dd></div>
+    <div><dt>Description</dt><dd>{{ pending.description }}</dd></div>
+    <div><dt>Enable Port</dt><dd>{{ 'Yes' if pending.enable_port else 'No' }}</dd></div>
+  </dl>
+  <div class="button-row">
+    <form method="post">
+      {{ csrf_input() }}
+      <input type="hidden" name="inventory_type" value="{{ pending.inventory_type }}">
+      <button class="button button-danger" name="action" value="confirm" type="submit">Confirm and Apply</button>
+    </form>
+    <form method="post">
+      {{ csrf_input() }}
+      <input type="hidden" name="inventory_type" value="{{ pending.inventory_type }}">
+      <button class="button button-secondary" name="action" value="cancel" type="submit">Discard</button>
+    </form>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

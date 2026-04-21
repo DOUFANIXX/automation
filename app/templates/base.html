@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.APP_NAME }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <div class="layout">
+    {% if current_user %}
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">NOC</div>
+        <div>
+          <div class="brand-title">Network Operations</div>
+          <div class="brand-subtitle">Internal Console</div>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <a class="nav-link" href="{{ url_for('dashboard.index') }}">Dashboard</a>
+        <a class="nav-link" href="{{ url_for('inventory.view_inventory', vendor='cambium') }}">Cambium Inventory</a>
+        <a class="nav-link" href="{{ url_for('inventory.view_inventory', vendor='ubiquiti') }}">Ubiquiti Inventory</a>
+        <a class="nav-link" href="{{ url_for('switches.inspect', inventory_type='ultra') }}">Ultra Switch Inspection</a>
+        <a class="nav-link" href="{{ url_for('switches.inspect', inventory_type='ht') }}">HT Switch Inspection</a>
+        {% if current_user.role in ['operator', 'admin'] %}
+        <a class="nav-link" href="{{ url_for('switches.change') }}">Port Change Workflow</a>
+        {% endif %}
+        <a class="nav-link" href="{{ url_for('jobs.list_jobs') }}">Jobs</a>
+        {% if current_user.role == 'admin' %}
+        <a class="nav-link" href="{{ url_for('admin.switches') }}">Switch Inventory Admin</a>
+        {% endif %}
+      </nav>
+    </aside>
+    {% endif %}
+
+    <main class="main">
+      {% if current_user %}
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Internal NOC</div>
+          <h1 class="page-title">{% block page_title %}{{ config.APP_NAME }}{% endblock %}</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="role-badge role-{{ current_user.role }}">{{ current_user.role }}</span>
+          <span class="user-chip">{{ current_user.username }}</span>
+          <form method="post" action="{{ url_for('auth.logout') }}">
+            {{ csrf_input() }}
+            <button class="button button-secondary" type="submit">Sign out</button>
+          </form>
+        </div>
+      </header>
+      {% endif %}
+
+      {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="alerts">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

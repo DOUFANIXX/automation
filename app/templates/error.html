@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | {{ config.APP_NAME }}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="card page-panel">
+  <div class="section-title">{{ title }}</div>
+  <p class="muted">{{ message }}</p>
+</section>
+{% endblock %}
