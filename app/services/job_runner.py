@@ -66,6 +66,15 @@ class JobManager:
             self.running_vendors.discard(vendor)
 
 
+def scan_ready(app, vendor: str) -> bool:
+    targets = load_targets(app.config["SCAN_TARGETS_FILE"]).get(vendor, [])
+    if not targets:
+        return False
+    if vendor == "cambium":
+        return bool(app.config["CAMBIUM_USERNAME"] and app.config["CAMBIUM_PASSWORD"])
+    return bool(app.config["UBIQUITI_USERNAME"] and app.config["UBIQUITI_PASSWORD"])
+
+
 class SchedulerThread(threading.Thread):
     def __init__(self, app, manager: JobManager):
         super().__init__(daemon=True)
@@ -77,9 +86,13 @@ class SchedulerThread(threading.Thread):
         while not self.stop_event.is_set():
             with self.app.app_context():
                 if self.app.config["SCHEDULER_ENABLED"]:
-                    if jobs_service.should_schedule("cambium", self.app.config["CAMBIUM_SCAN_INTERVAL_MINUTES"]):
+                    if scan_ready(self.app, "cambium") and jobs_service.should_schedule(
+                        "cambium", self.app.config["CAMBIUM_SCAN_INTERVAL_MINUTES"]
+                    ):
                         self.manager.enqueue_scan("cambium", None, trigger_source="scheduler")
-                    if jobs_service.should_schedule("ubiquiti", self.app.config["UBIQUITI_SCAN_INTERVAL_MINUTES"]):
+                    if scan_ready(self.app, "ubiquiti") and jobs_service.should_schedule(
+                        "ubiquiti", self.app.config["UBIQUITI_SCAN_INTERVAL_MINUTES"]
+                    ):
                         self.manager.enqueue_scan("ubiquiti", None, trigger_source="scheduler")
             self.stop_event.wait(self.app.config["SCHEDULER_TICK_SECONDS"])
 
