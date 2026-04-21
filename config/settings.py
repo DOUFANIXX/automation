@@ -76,7 +76,9 @@ def build_settings(root_path: Path) -> dict:
         "JOB_MAX_WORKERS": _int("JOB_MAX_WORKERS", 2),
         "STALE_SCAN_THRESHOLD_MINUTES": _int("STALE_SCAN_THRESHOLD_MINUTES", 1440),
         "SESSION_COOKIE_HTTPONLY": True,
-        "SESSION_COOKIE_SAMESITE": "Lax",
-        "PREFERRED_URL_SCHEME": "http",
+        "SESSION_COOKIE_SAMESITE": os.environ.get("SESSION_COOKIE_SAMESITE", "Lax"),
+        "SESSION_COOKIE_SECURE": _bool("SESSION_COOKIE_SECURE", False),
+        "PREFERRED_URL_SCHEME": os.environ.get("PREFERRED_URL_SCHEME", "http"),
+        "TRUST_PROXY": _bool("TRUST_PROXY", False),
         "TESTING": False,
     }

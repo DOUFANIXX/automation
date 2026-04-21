@@ -1,12 +1,17 @@
 .env
+.env.local
 instance/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.venv/
+venv/
 .pytest_cache/
 .coverage
 htmlcov/
+*.sqlite3
+*.log
 dist/
 build/
 .DS_Store

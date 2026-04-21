@@ -29,7 +29,9 @@ The original repository was a collection of disconnected Flask utilities and loc
 1. Create a virtual environment and install dependencies:
 
    ```powershell
-   C:\Users\Mohamed\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -m pip install -r requirements.txt
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install -r requirements.txt
    ```
 
 2. Copy `.env.example` to `.env` and set real credentials:
@@ -41,7 +43,7 @@ The original repository was a collection of disconnected Flask utilities and loc
 3. Start the app:
 
    ```powershell
-   C:\Users\Mohamed\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe run.py
+   python run.py
    ```
 
 4. Open `http://127.0.0.1:8080` unless you changed `HOST`/`PORT`.
@@ -75,7 +77,7 @@ Secrets must never be committed.
 ## Tests
 
 ```powershell
-C:\Users\Mohamed\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -m unittest discover -s tests
+python -m unittest discover -s tests
 ```
 
 ## Production notes

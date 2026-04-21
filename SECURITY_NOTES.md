@@ -14,6 +14,7 @@ Those secrets have been removed from source and replaced with environment-based 
 ## What changed
 
 - Removed hardcoded secrets from application source
+- Moved runtime-sensitive settings into environment-based configuration
 - Removed Flask debug-mode startup pattern
 - Added sign-in gate for the whole app
 - Added role-aware protection:
@@ -27,6 +28,7 @@ Those secrets have been removed from source and replaced with environment-based 
   - switch port change operations
   - sign-in / sign-out activity
 - Added a generated local secret-key fallback stored under `instance/secret_key.txt`
+- Added proxy- and cookie-related environment toggles for production deployments
 
 ## Remaining operational cautions
 
@@ -38,7 +40,8 @@ Those secrets have been removed from source and replaced with environment-based 
 ## Recommended next hardening steps
 
 - Put the app behind the corporate reverse proxy with TLS and IP restrictions
-- Move secrets from `.env` into the organization’s secret manager
+- Set `SESSION_COOKIE_SECURE=true`, `PREFERRED_URL_SCHEME=https`, and `TRUST_PROXY=true` when deployed behind the internal TLS-terminating proxy
+- Move secrets from `.env` into the organization's secret manager
 - Add password rotation workflow and user management UI
 - Add stronger session controls and optional MFA
 - Add structured central log shipping

@@ -4,6 +4,7 @@ import secrets
 from pathlib import Path
 
 from flask import Flask, g, render_template, request, session
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.db import init_app as init_db_app, init_db
 from app.routes import admin, auth, dashboard, health, inventory, jobs, switches
@@ -31,6 +32,9 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.config.update(build_settings(root_path))
     if test_config:
         app.config.update(test_config)
+
+    if app.config["TRUST_PROXY"]:
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_port=1)
 
     Path(app.config["INSTANCE_PATH"]).mkdir(parents=True, exist_ok=True)
     Path(app.config["LOG_DIR"]).mkdir(parents=True, exist_ok=True)
