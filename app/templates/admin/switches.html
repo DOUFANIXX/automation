@@ -7,6 +7,10 @@
 {% block page_subtitle %}<p class="page-subtitle">Maintain the switch records used by inspection and controlled change workflows.</p>{% endblock %}
 
 {% block content %}
+{% if page_feedback %}
+{{ ui.banner(page_feedback.title, page_feedback.message, page_feedback.tone) }}
+{% endif %}
+
 <section class="stats-grid">
   {{ ui.stat_card("Tracked Switches", records|length, "Inventory records available to app workflows.", "info") }}
 </section>
@@ -18,40 +22,48 @@
         <div class="surface__title">Add Switch Record</div>
         <div class="surface__meta">Tracked inventory used by inspection and change workflows.</div>
       </div>
+      {{ ui.badge("Admin Only", "danger") }}
     </div>
     <form method="post" class="stack">
       {{ csrf_input() }}
       <input type="hidden" name="action" value="add">
       <label class="field">
         <span>Inventory Type</span>
-        <select name="inventory_type" required>
-          <option value="ultra">Ultra</option>
-          <option value="ht">HT</option>
+        <select name="inventory_type" required class="{% if form_errors.inventory_type %}input-invalid{% endif %}">
+          <option value="ultra" {% if form_data.inventory_type == 'ultra' %}selected{% endif %}>Ultra</option>
+          <option value="ht" {% if form_data.inventory_type == 'ht' %}selected{% endif %}>HT</option>
         </select>
+        {% if form_errors.inventory_type %}<span class="helper-text helper-text-error">{{ form_errors.inventory_type }}</span>{% endif %}
       </label>
       <label class="field">
         <span>City</span>
-        <input type="text" name="city" placeholder="Tripoli">
+        <input type="text" name="city" placeholder="Tripoli" value="{{ form_data.city }}" class="{% if form_errors.city %}input-invalid{% endif %}">
+        {% if form_errors.city %}<span class="helper-text helper-text-error">{{ form_errors.city }}</span>{% endif %}
       </label>
       <label class="field">
         <span>Area</span>
-        <input type="text" name="area" placeholder="Almarri">
+        <input type="text" name="area" placeholder="Almarri" value="{{ form_data.area }}" class="{% if form_errors.area %}input-invalid{% endif %}">
+        {% if form_errors.area %}<span class="helper-text helper-text-error">{{ form_errors.area }}</span>{% endif %}
       </label>
       <label class="field">
         <span>Site</span>
-        <input type="text" name="site" placeholder="HT MALL">
+        <input type="text" name="site" placeholder="HT MALL" value="{{ form_data.site }}" class="{% if form_errors.site %}input-invalid{% endif %}">
+        {% if form_errors.site %}<span class="helper-text helper-text-error">{{ form_errors.site }}</span>{% endif %}
       </label>
       <label class="field">
         <span>Switch Name</span>
-        <input type="text" name="name" required>
+        <input type="text" name="name" required value="{{ form_data.name }}" class="{% if form_errors.name %}input-invalid{% endif %}">
+        {% if form_errors.name %}<span class="helper-text helper-text-error">{{ form_errors.name }}</span>{% endif %}
       </label>
       <label class="field">
         <span>IP Address</span>
-        <input type="text" name="ip" required>
+        <input type="text" name="ip" required value="{{ form_data.ip }}" class="{% if form_errors.ip %}input-invalid{% endif %}">
+        {% if form_errors.ip %}<span class="helper-text helper-text-error">{{ form_errors.ip }}</span>{% endif %}
       </label>
       <label class="field">
         <span>Notes</span>
-        <input type="text" name="notes">
+        <input type="text" name="notes" value="{{ form_data.notes }}" class="{% if form_errors.notes %}input-invalid{% endif %}">
+        {% if form_errors.notes %}<span class="helper-text helper-text-error">{{ form_errors.notes }}</span>{% endif %}
       </label>
       <button class="button button-primary" type="submit">Add Switch</button>
     </form>

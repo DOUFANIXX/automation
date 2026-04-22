@@ -7,6 +7,10 @@
 {% block page_subtitle %}<p class="page-subtitle">Two-step review flow for controlled description updates and optional port enable actions.</p>{% endblock %}
 
 {% block content %}
+{% if workflow_feedback %}
+{{ ui.banner(workflow_feedback.title, workflow_feedback.message, workflow_feedback.tone) }}
+{% endif %}
+
 <section class="section-grid section-grid--wide">
   <article class="surface">
     <div class="surface__header">
@@ -14,7 +18,7 @@
         <div class="surface__title">Change Scope</div>
         <div class="surface__meta">Select the inventory and load eligible switch ports.</div>
       </div>
-      {{ ui.badge("Safe Workflow", "info") }}
+      {{ ui.badge("Operator/Admin", "warning") }}
     </div>
 
     <form method="get" class="toolbar toolbar--filters">
@@ -30,7 +34,7 @@
       <input type="hidden" name="inventory_type" value="{{ inventory_type }}">
       <label class="field">
         <span>Switch</span>
-        <select name="switch_id" required>
+        <select name="switch_id" required class="{% if form_errors.switch_id %}input-invalid{% endif %}">
           <option value="">Select a switch</option>
           {% if inventory_type == 'ultra' %}
             {% for city, areas in grouped.items() %}
@@ -56,6 +60,7 @@
             {% endfor %}
           {% endif %}
         </select>
+        {% if form_errors.switch_id %}<span class="helper-text helper-text-error">{{ form_errors.switch_id }}</span>{% endif %}
       </label>
       <button class="button button-primary" name="action" value="load" type="submit">Load Available Ports</button>
     </form>
@@ -64,7 +69,7 @@
   <aside class="surface rail-panel">
     <div>
       <div class="surface__title">Operational Safety</div>
-      <div class="surface__meta">This route keeps the existing confirmation gate and audit logging flow intact.</div>
+      <div class="surface__meta">This route re-checks port eligibility at confirmation time and expires previews after {{ pending_context.expires_in_minutes if pending_context else 5 }} minutes.</div>
     </div>
     {% if selected_record %}
     <dl class="definition-list">
@@ -95,21 +100,25 @@
     <input type="hidden" name="switch_id" value="{{ selected_record.id }}">
     <label class="field">
       <span>Port</span>
-      <select name="port" required>
+      <select name="port" required class="{% if form_errors.port %}input-invalid{% endif %}">
         <option value="">Select an undocumented port</option>
         {% for port in available_ports %}
-        <option value="{{ port }}">{{ port }}</option>
+        <option value="{{ port }}" {% if form_data.port == port %}selected{% endif %}>{{ port }}</option>
         {% endfor %}
       </select>
+      {% if form_errors.port %}<span class="helper-text helper-text-error">{{ form_errors.port }}</span>{% endif %}
     </label>
     <label class="field">
       <span>Description</span>
-      <input type="text" name="description" placeholder="Customer or location description" required>
+      <input type="text" name="description" placeholder="Customer or location description" required value="{{ form_data.description }}" class="{% if form_errors.description %}input-invalid{% endif %}">
+      {% if form_errors.description %}<span class="helper-text helper-text-error">{{ form_errors.description }}</span>{% endif %}
+      <span class="helper-text">Use a clear operational label. The workflow rejects unsafe or ambiguous text.</span>
     </label>
     <label class="checkbox-row">
-      <input type="checkbox" name="enable_port" checked>
+      <input type="checkbox" name="enable_port" {% if form_data.enable_port %}checked{% endif %}>
       <span>Enable port with <code>undo shutdown</code></span>
     </label>
+    <span class="helper-text helper-text-warning">Enabling the port increases change risk and will be called out in the preview.</span>
     <button class="button button-primary" name="action" value="preview" type="submit">Preview Change</button>
   </form>
   {% else %}
@@ -130,15 +139,31 @@
   <dl class="definition-list">
     <div><dt>Inventory</dt><dd>{{ pending.inventory_type }}</dd></div>
     <div><dt>Switch</dt><dd>{{ pending.switch_name }}</dd></div>
+    <div><dt>Location</dt><dd>{{ pending.location or '-' }}</dd></div>
     <div><dt>IP</dt><dd>{{ pending.switch_ip }}</dd></div>
     <div><dt>Port</dt><dd>{{ pending.port }}</dd></div>
     <div><dt>Description</dt><dd>{{ pending.description }}</dd></div>
     <div><dt>Enable Port</dt><dd>{{ 'Yes' if pending.enable_port else 'No' }}</dd></div>
+    <div><dt>Risk Level</dt><dd>{{ pending.risk_level }}</dd></div>
+    <div><dt>Previewed At</dt><dd>{{ humanize_timestamp(pending.previewed_at) }}</dd></div>
   </dl>
+  {% if pending_context and pending_context.is_stale %}
+  {{ ui.banner("Preview expired", "This preview is stale and must be regenerated before the change can be applied.", "danger") }}
+  {% endif %}
+  <div class="subsurface">
+    <div class="surface__title">Command Preview</div>
+    <div class="surface__meta">{{ pending.summary }}</div>
+    <pre class="code-block">{{ pending.command_preview | join('\n') }}</pre>
+  </div>
   <div class="toolbar">
     <form method="post">
       {{ csrf_input() }}
       <input type="hidden" name="inventory_type" value="{{ pending.inventory_type }}">
+      <label class="checkbox-row">
+        <input type="checkbox" name="confirm_ack">
+        <span>I reviewed the target, command preview, and risk level for this change.</span>
+      </label>
+      {% if form_errors.confirm_ack %}<span class="helper-text helper-text-error">{{ form_errors.confirm_ack }}</span>{% endif %}
       <button class="button button-danger" name="action" value="confirm" type="submit">Confirm and Apply</button>
     </form>
     <form method="post">

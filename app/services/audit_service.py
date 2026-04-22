@@ -43,7 +43,7 @@ def recent_events(limit: int = 10) -> list[dict]:
         """,
         (limit,),
     ).fetchall()
-    return [dict(row) for row in rows]
+    return [_enrich_event(dict(row)) for row in rows]
 
 
 def list_events(limit: int = 100, query: str = "") -> list[dict]:
@@ -66,9 +66,7 @@ def list_events(limit: int = 100, query: str = "") -> list[dict]:
     params.append(limit)
     rows = get_db().execute(sql, tuple(params)).fetchall()
     events = [dict(row) for row in rows]
-    for event in events:
-        event["details"] = _load_details(event["details_json"])
-    return events
+    return [_enrich_event(event) for event in events]
 
 
 def get_event(event_id: int) -> dict | None:
@@ -82,9 +80,7 @@ def get_event(event_id: int) -> dict | None:
     ).fetchone()
     if row is None:
         return None
-    event = dict(row)
-    event["details"] = _load_details(event["details_json"])
-    return event
+    return _enrich_event(dict(row))
 
 
 def summarize_events() -> dict:
@@ -147,3 +143,40 @@ def _load_details(raw: str | None) -> dict:
         return json.loads(raw)
     except json.JSONDecodeError:
         return {"raw": raw}
+
+
+def _enrich_event(event: dict) -> dict:
+    details = _load_details(event.get("details_json"))
+    event["details"] = details
+    event["outcome"] = _derive_outcome(event.get("action", ""), details)
+    event["summary"] = _build_summary(event, details)
+    event["target_label"] = details.get("switch") or details.get("name") or event.get("resource_id") or "-"
+    return event
+
+
+def _derive_outcome(action: str, details: dict) -> str:
+    if details.get("outcome"):
+        return str(details["outcome"])
+    lowered = action.lower()
+    if any(token in lowered for token in ("failed", "rejected", "denied")):
+        return "failed"
+    if any(token in lowered for token in ("completed", "deleted", "added", "triggered")):
+        return "success"
+    return "info"
+
+
+def _build_summary(event: dict, details: dict) -> str:
+    if details.get("summary"):
+        return str(details["summary"])
+    if event.get("resource_type") == "switch":
+        switch = details.get("switch") or event.get("resource_id") or "switch"
+        port = details.get("port")
+        return f"{switch} {port}".strip()
+    if event.get("resource_type") == "job":
+        vendor = details.get("vendor") or event.get("resource_id") or "job"
+        return f"{vendor} job event"
+    if event.get("resource_type") == "switch_inventory":
+        name = details.get("name") or event.get("resource_id") or "inventory record"
+        ip = details.get("ip")
+        return f"{name} ({ip})" if ip else str(name)
+    return event.get("action", "")

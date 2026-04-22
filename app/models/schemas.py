@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -12,6 +12,11 @@ class SwitchChangeDraft:
     port: str
     description: str
     enable_port: bool
+    location: str = ""
+    previewed_at: str = ""
+    command_preview: list[str] = field(default_factory=list)
+    summary: str = ""
+    risk_level: str = "low"
 
 
 @dataclass

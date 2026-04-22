@@ -25,12 +25,14 @@
     <div class="toolbar">
       <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor='cambium') }}">
         {{ csrf_input() }}
-        <button class="button button-primary" type="submit">Run Cambium Scan</button>
+        <button class="button button-primary" type="submit" {% if not scan_controls.cambium.ready %}disabled{% endif %}>Run Cambium Scan</button>
       </form>
+      <span class="helper-text {% if not scan_controls.cambium.ready %}helper-text-error{% endif %}">{{ scan_controls.cambium.reason }}</span>
       <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor='ubiquiti') }}">
         {{ csrf_input() }}
-        <button class="button button-primary" type="submit">Run Ubiquiti Scan</button>
+        <button class="button button-primary" type="submit" {% if not scan_controls.ubiquiti.ready %}disabled{% endif %}>Run Ubiquiti Scan</button>
       </form>
+      <span class="helper-text {% if not scan_controls.ubiquiti.ready %}helper-text-error{% endif %}">{{ scan_controls.ubiquiti.reason }}</span>
     </div>
     {% else %}
     {{ ui.empty_state("Limited controls", "Manual scan controls are limited to operator and admin roles.") }}
@@ -110,6 +112,7 @@
           <tr>
             <th>Actor</th>
             <th>Action</th>
+            <th>Outcome</th>
             <th>Resource</th>
             <th>Time</th>
           </tr>
@@ -119,6 +122,7 @@
           <tr>
             <td>{{ event.actor_username }}</td>
             <td>{{ event.action }}</td>
+            <td>{{ ui.badge(event.outcome, 'success' if event.outcome in ['success', 'queued'] else ('warning' if event.outcome in ['blocked', 'validation_error', 'discarded', 'info'] else 'danger')) }}</td>
             <td>{{ event.resource_type }}</td>
             <td>{{ humanize_timestamp(event.created_at) }}</td>
           </tr>

@@ -36,9 +36,9 @@
             <th>Timestamp</th>
             <th>Actor</th>
             <th>Action</th>
+            <th>Outcome</th>
             <th>Resource</th>
-            <th>Target</th>
-            <th>IP</th>
+            <th>Summary</th>
             <th></th>
           </tr>
         </thead>
@@ -48,9 +48,9 @@
             <td>{{ humanize_timestamp(event.created_at) }}</td>
             <td>{{ event.actor_username }}</td>
             <td>{{ event.action }}</td>
+            <td>{{ ui.badge(event.outcome, 'success' if event.outcome in ['success', 'queued'] else ('warning' if event.outcome in ['blocked', 'validation_error', 'discarded', 'info'] else 'danger')) }}</td>
             <td>{{ event.resource_type }}</td>
-            <td>{{ event.resource_id or '-' }}</td>
-            <td>{{ event.remote_addr or '-' }}</td>
+            <td>{{ event.summary }}</td>
             <td><a class="text-link" href="{{ url_for('audit.index', q=query, event_id=event.id) }}">View</a></td>
           </tr>
           {% endfor %}
@@ -74,8 +74,10 @@
       <div><dt>Event ID</dt><dd>#{{ selected_event.id }}</dd></div>
       <div><dt>Actor</dt><dd>{{ selected_event.actor_username }}</dd></div>
       <div><dt>Action</dt><dd>{{ selected_event.action }}</dd></div>
+      <div><dt>Outcome</dt><dd>{{ selected_event.outcome }}</dd></div>
       <div><dt>Resource</dt><dd>{{ selected_event.resource_type }}</dd></div>
       <div><dt>Target</dt><dd>{{ selected_event.resource_id or '-' }}</dd></div>
+      <div><dt>Summary</dt><dd>{{ selected_event.summary }}</dd></div>
       <div><dt>Observed At</dt><dd>{{ humanize_timestamp(selected_event.created_at) }}</dd></div>
       <div><dt>Remote IP</dt><dd>{{ selected_event.remote_addr or '-' }}</dd></div>
       <div><dt>Payload</dt><dd>{{ selected_event.details|length }} fields</dd></div>

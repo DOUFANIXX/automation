@@ -9,8 +9,11 @@
   {% if current_user.role in ['operator', 'admin'] %}
   <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor=vendor) }}">
     {{ csrf_input() }}
-    <button class="button button-primary" type="submit">Trigger {{ vendor.title() }} Scan</button>
+    <button class="button button-primary" type="submit" {% if not scan_state.ready %}disabled{% endif %}>Trigger {{ vendor.title() }} Scan</button>
   </form>
+  <span class="helper-text {% if not scan_state.ready %}helper-text-error{% endif %}">{{ scan_state.reason }}</span>
+  {% else %}
+  <span class="helper-text helper-text-warning">Manual scan controls are visible to operators and admins only.</span>
   {% endif %}
 {% endblock %}
 
@@ -22,6 +25,9 @@
 
 {% if not latest_run %}
 {{ ui.banner("No scan history", "This inventory does not have a successful scan yet. Run a manual scan after credentials and targets are configured.", "warning") }}
+{% endif %}
+{% if current_user.role in ['operator', 'admin'] and not scan_state.ready %}
+{{ ui.banner("Manual scan unavailable", scan_state.reason, "warning") }}
 {% endif %}
 
 <section class="surface">

@@ -22,7 +22,7 @@
       <input type="hidden" name="inventory_type" value="{{ inventory_type }}">
       <label class="field">
         <span>Switch</span>
-        <select name="switch_id" required>
+        <select name="switch_id" required class="{% if form_errors.switch_id %}input-invalid{% endif %}">
           <option value="">Select a switch</option>
           {% if inventory_type == 'ultra' %}
             {% for city, areas in grouped.items() %}
@@ -48,6 +48,7 @@
             {% endfor %}
           {% endif %}
         </select>
+        {% if form_errors.switch_id %}<span class="helper-text helper-text-error">{{ form_errors.switch_id }}</span>{% endif %}
       </label>
       <button class="button button-primary" type="submit">Inspect Ports</button>
     </form>

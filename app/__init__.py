@@ -77,7 +77,29 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.errorhandler(403)
     def forbidden(error):
-        return render_template("error.html", title="Forbidden", message=str(error)), 403
+        message = "You do not have permission to access this area."
+        if request.path.startswith("/switches/change"):
+            message = "This workflow requires an operator or admin role."
+        elif request.path.startswith("/admin/"):
+            message = "This area requires an admin role."
+        elif request.path.startswith("/inventory/run/"):
+            message = "Manual scan controls require an operator or admin role."
+        if g.get("user"):
+            try:
+                audit_service.log_event(
+                    "auth.permission_denied",
+                    "route",
+                    request.path,
+                    {
+                        "outcome": "denied",
+                        "summary": message,
+                        "path": request.path,
+                        "method": request.method,
+                    },
+                )
+            except Exception:
+                app.logger.exception("Failed to record permission denial for %s", request.path)
+        return render_template("error.html", title="Forbidden", message=message), 403
 
     @app.errorhandler(404)
     def not_found(error):

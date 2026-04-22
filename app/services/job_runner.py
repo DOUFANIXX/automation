@@ -67,12 +67,35 @@ class JobManager:
 
 
 def scan_ready(app, vendor: str) -> bool:
+    return scan_readiness(app, vendor)["ready"]
+
+
+def scan_readiness(app, vendor: str) -> dict:
     targets = load_targets(app.config["SCAN_TARGETS_FILE"]).get(vendor, [])
-    if not targets:
-        return False
+    running = jobs_service.is_scan_running(vendor)
     if vendor == "cambium":
-        return bool(app.config["CAMBIUM_USERNAME"] and app.config["CAMBIUM_PASSWORD"])
-    return bool(app.config["UBIQUITI_USERNAME"] and app.config["UBIQUITI_PASSWORD"])
+        credentials_configured = bool(app.config["CAMBIUM_USERNAME"] and app.config["CAMBIUM_PASSWORD"])
+    else:
+        credentials_configured = bool(app.config["UBIQUITI_USERNAME"] and app.config["UBIQUITI_PASSWORD"])
+
+    ready = bool(targets) and credentials_configured and not running
+    if running:
+        reason = f"A {vendor} scan is already queued or running."
+    elif not targets:
+        reason = f"No {vendor} scan targets are configured."
+    elif not credentials_configured:
+        reason = f"{vendor.title()} scan credentials are missing from the runtime configuration."
+    else:
+        reason = f"{vendor.title()} manual scan is ready."
+
+    return {
+        "vendor": vendor,
+        "ready": ready,
+        "running": running,
+        "reason": reason,
+        "targets": len(targets),
+        "credentials_configured": credentials_configured,
+    }
 
 
 class SchedulerThread(threading.Thread):
