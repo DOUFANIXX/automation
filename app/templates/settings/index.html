@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}Settings | {{ config.APP_NAME }}{% endblock %}
+{% block page_kicker %}Configuration{% endblock %}
+{% block page_title %}Settings and Control{% endblock %}
+{% block page_subtitle %}<p class="page-subtitle">Read-only runtime, security, and path visibility for the unified console foundation.</p>{% endblock %}
+
+{% block content %}
+<section class="section-grid section-grid--wide">
+  <article class="surface">
+    <div class="surface__header">
+      <div>
+        <div class="surface__title">Runtime and Telemetry</div>
+        <div class="surface__meta">Current app behavior as derived from environment and tracked config.</div>
+      </div>
+    </div>
+    <div class="section-grid">
+      <section class="subsurface">
+        <div class="surface__title">Runtime</div>
+        <dl class="definition-list">
+          {% for item in sections.runtime %}
+          <div><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+          {% endfor %}
+        </dl>
+      </section>
+      <section class="subsurface">
+        <div class="surface__title">Telemetry</div>
+        <dl class="definition-list">
+          {% for item in sections.telemetry %}
+          <div><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+          {% endfor %}
+        </dl>
+      </section>
+    </div>
+  </article>
+
+  <aside class="surface rail-panel">
+    <div class="surface__header">
+      <div>
+        <div class="surface__title">Security Posture</div>
+        <div class="surface__meta">Read-only visibility. Secrets are never rendered.</div>
+      </div>
+    </div>
+    <dl class="definition-list">
+      {% for item in sections.security %}
+      <div><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+      {% endfor %}
+    </dl>
+  </aside>
+</section>
+
+<section class="surface">
+  <div class="surface__header">
+    <div>
+      <div class="surface__title">Filesystem and Config Paths</div>
+      <div class="surface__meta">Tracked references used by the current unified application.</div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table dense-table">
+      <thead>
+        <tr>
+          <th>Label</th>
+          <th>Path</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in sections.paths %}
+        <tr>
+          <td>{{ item.label }}</td>
+          <td><code>{{ item.value }}</code></td>
+          <td>{{ ui.badge('Present' if item.exists else 'Missing', 'success' if item.exists else 'danger') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

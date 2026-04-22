@@ -1,18 +1,25 @@
 {% extends "base.html" %}
+{% import "components/ui.html" as ui %}
 
 {% block title %}Jobs | {{ config.APP_NAME }}{% endblock %}
+{% block page_kicker %}Operations{% endblock %}
 {% block page_title %}Background Jobs{% endblock %}
+{% block page_subtitle %}<p class="page-subtitle">Queued, running, and completed background scan executions.</p>{% endblock %}
 
 {% block content %}
-<section class="card page-panel">
-  <div class="section-header">
+<section class="stats-grid">
+  {{ ui.stat_card("Recent Jobs", jobs|length, "Latest background executions loaded into this view.", "info") }}
+</section>
+
+<section class="surface">
+  <div class="surface__header">
     <div>
-      <div class="section-title">Recent jobs</div>
-      <div class="muted">Queued, running, and completed scan executions.</div>
+      <div class="surface__title">Recent Jobs</div>
+      <div class="surface__meta">Queued, running, and completed scan executions.</div>
     </div>
   </div>
   <div class="table-wrap">
-    <table class="table">
+    <table class="table dense-table">
       <thead>
         <tr>
           <th>ID</th>
@@ -32,11 +39,11 @@
           <td>#{{ job.id }}</td>
           <td>{{ job.job_type }}</td>
           <td>{{ job.vendor or '-' }}</td>
-          <td><span class="status-badge status-{{ job.status }}">{{ job.status }}</span></td>
+          <td>{{ ui.badge(job.status, 'warning' if job.status in ['queued', 'running'] else ('success' if job.status == 'success' else 'danger')) }}</td>
           <td>{{ job.trigger_source }}</td>
-          <td>{{ job.created_at }}</td>
-          <td>{{ job.started_at or '-' }}</td>
-          <td>{{ job.finished_at or '-' }}</td>
+          <td>{{ humanize_timestamp(job.created_at) }}</td>
+          <td>{{ humanize_timestamp(job.started_at) }}</td>
+          <td>{{ humanize_timestamp(job.finished_at) }}</td>
           <td>{{ job.message or '-' }}</td>
         </tr>
         {% endfor %}

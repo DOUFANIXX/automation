@@ -1,2 +1,1 @@
-from . import admin, auth, dashboard, health, inventory, jobs, switches
-
+from . import admin, audit, auth, dashboard, health, inventory, jobs, settings, switches

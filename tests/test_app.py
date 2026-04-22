@@ -27,6 +27,11 @@ class AppFactoryTests(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
+    def _login_as_bootstrap_admin(self):
+        with self.client.session_transaction() as session:
+            session["user_id"] = 1
+            session["role"] = "admin"
+
     def test_healthcheck(self):
         response = self.client.get("/healthz")
         self.assertEqual(response.status_code, 200)
@@ -36,6 +41,18 @@ class AppFactoryTests(unittest.TestCase):
         response = self.client.get("/auth/login")
         self.assertEqual(response.status_code, 200)
         self.assertIn("Network Operations Console", response.get_data(as_text=True))
+
+    def test_audit_page_loads_for_authenticated_user(self):
+        self._login_as_bootstrap_admin()
+        response = self.client.get("/audit/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Audit Log", response.get_data(as_text=True))
+
+    def test_settings_page_loads_for_authenticated_user(self):
+        self._login_as_bootstrap_admin()
+        response = self.client.get("/settings/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Settings and Control", response.get_data(as_text=True))
 
 
 if __name__ == "__main__":

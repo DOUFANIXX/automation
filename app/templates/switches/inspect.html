@@ -1,28 +1,44 @@
 {% extends "base.html" %}
+{% import "components/ui.html" as ui %}
 
 {% block title %}{{ inventory_type|title }} Switch Inspection | {{ config.APP_NAME }}{% endblock %}
+{% block page_kicker %}Switches{% endblock %}
 {% block page_title %}{{ inventory_type|title }} Switch Port Inspection{% endblock %}
+{% block page_subtitle %}<p class="page-subtitle">Read-only Huawei interface inspection across the selected switch inventory.</p>{% endblock %}
 
 {% block content %}
-<section class="card page-panel">
-  <div class="section-header">
-    <div>
-      <div class="section-title">Inspect described ports</div>
-      <div class="muted">Read-only Huawei interface inspection across the selected inventory.</div>
+<section class="section-grid section-grid--wide">
+  <article class="surface">
+    <div class="surface__header">
+      <div>
+        <div class="surface__title">Inspection Target</div>
+        <div class="surface__meta">Select a switch and pull currently described ports.</div>
+      </div>
+      {{ ui.badge(inventory_type|upper, 'info') }}
     </div>
-  </div>
 
-  <form method="post" class="stack" id="inspectForm">
-    {{ csrf_input() }}
-    <input type="hidden" name="inventory_type" value="{{ inventory_type }}">
-    <label class="field">
-      <span>Switch</span>
-      <select name="switch_id" required>
-        <option value="">Select a switch</option>
-        {% if inventory_type == 'ultra' %}
-          {% for city, areas in grouped.items() %}
-            {% for area, switches in areas.items() %}
-              <optgroup label="{{ city }} / {{ area }}">
+    <form method="post" class="stack" id="inspectForm">
+      {{ csrf_input() }}
+      <input type="hidden" name="inventory_type" value="{{ inventory_type }}">
+      <label class="field">
+        <span>Switch</span>
+        <select name="switch_id" required>
+          <option value="">Select a switch</option>
+          {% if inventory_type == 'ultra' %}
+            {% for city, areas in grouped.items() %}
+              {% for area, switches in areas.items() %}
+                <optgroup label="{{ city }} / {{ area }}">
+                  {% for switch in switches %}
+                  <option value="{{ switch.id }}" {% if selected_record and selected_record.id == switch.id %}selected{% endif %}>
+                    {{ switch.name }} ({{ switch.ip }})
+                  </option>
+                  {% endfor %}
+                </optgroup>
+              {% endfor %}
+            {% endfor %}
+          {% else %}
+            {% for site, switches in grouped.items() %}
+              <optgroup label="{{ site }}">
                 {% for switch in switches %}
                 <option value="{{ switch.id }}" {% if selected_record and selected_record.id == switch.id %}selected{% endif %}>
                   {{ switch.name }} ({{ switch.ip }})
@@ -30,37 +46,44 @@
                 {% endfor %}
               </optgroup>
             {% endfor %}
-          {% endfor %}
-        {% else %}
-          {% for site, switches in grouped.items() %}
-            <optgroup label="{{ site }}">
-              {% for switch in switches %}
-              <option value="{{ switch.id }}" {% if selected_record and selected_record.id == switch.id %}selected{% endif %}>
-                {{ switch.name }} ({{ switch.ip }})
-              </option>
-              {% endfor %}
-            </optgroup>
-          {% endfor %}
-        {% endif %}
-      </select>
-    </label>
-    <button class="button button-primary" type="submit">Inspect Ports</button>
-  </form>
+          {% endif %}
+        </select>
+      </label>
+      <button class="button button-primary" type="submit">Inspect Ports</button>
+    </form>
+  </article>
+
+  <aside class="surface rail-panel">
+    <div>
+      <div class="surface__title">Inspection Notes</div>
+      <div class="surface__meta">This workflow does not modify device state.</div>
+    </div>
+    {% if selected_record %}
+    <dl class="definition-list">
+      <div><dt>Name</dt><dd>{{ selected_record.name }}</dd></div>
+      <div><dt>Management IP</dt><dd>{{ selected_record.ip }}</dd></div>
+      <div><dt>Inventory</dt><dd>{{ selected_record.inventory_type }}</dd></div>
+      <div><dt>Context</dt><dd>{{ selected_record.city or selected_record.site or '-' }}{% if selected_record.area %} / {{ selected_record.area }}{% endif %}</dd></div>
+    </dl>
+    {% else %}
+    {{ ui.empty_state("No switch selected", "Choose a switch to populate operational context here.") }}
+    {% endif %}
+  </aside>
 </section>
 
 {% if selected_record %}
-<section class="card page-panel">
-  <div class="section-header">
+<section class="surface">
+  <div class="surface__header">
     <div>
-      <div class="section-title">{{ selected_record.name }}</div>
-      <div class="muted">{{ selected_record.ip }}</div>
+      <div class="surface__title">{{ selected_record.name }}</div>
+      <div class="surface__meta">{{ selected_record.ip }}</div>
     </div>
-    <span class="status-badge status-healthy">{{ inventory_type }}</span>
+    {{ ui.badge(inventory_type|upper, 'success') }}
   </div>
 
   {% if results %}
   <div class="table-wrap">
-    <table class="table">
+    <table class="table dense-table">
       <thead>
         <tr>
           <th>Port</th>
@@ -82,10 +105,7 @@
     </table>
   </div>
   {% else %}
-  <div class="empty-state">
-    <div class="section-title">No described ports found</div>
-    <p class="muted">The switch responded, but no described ports matched the current inspection rules.</p>
-  </div>
+  {{ ui.empty_state("No described ports found", "The switch responded, but no described ports matched the current inspection rules.") }}
   {% endif %}
 </section>
 {% endif %}

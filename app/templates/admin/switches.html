@@ -1,15 +1,22 @@
 {% extends "base.html" %}
+{% import "components/ui.html" as ui %}
 
 {% block title %}Switch Inventory Admin | {{ config.APP_NAME }}{% endblock %}
+{% block page_kicker %}Administration{% endblock %}
 {% block page_title %}Switch Inventory Administration{% endblock %}
+{% block page_subtitle %}<p class="page-subtitle">Maintain the switch records used by inspection and controlled change workflows.</p>{% endblock %}
 
 {% block content %}
-<section class="grid two-column">
-  <article class="card page-panel">
-    <div class="section-header">
+<section class="stats-grid">
+  {{ ui.stat_card("Tracked Switches", records|length, "Inventory records available to app workflows.", "info") }}
+</section>
+
+<section class="section-grid">
+  <article class="surface">
+    <div class="surface__header">
       <div>
-        <div class="section-title">Add switch record</div>
-        <div class="muted">Tracked inventory used by inspection and change workflows.</div>
+        <div class="surface__title">Add Switch Record</div>
+        <div class="surface__meta">Tracked inventory used by inspection and change workflows.</div>
       </div>
     </div>
     <form method="post" class="stack">
@@ -50,15 +57,15 @@
     </form>
   </article>
 
-  <article class="card page-panel">
-    <div class="section-header">
+  <article class="surface">
+    <div class="surface__header">
       <div>
-        <div class="section-title">Current records</div>
-        <div class="muted">{{ records|length }} tracked switch entries.</div>
+        <div class="surface__title">Current Records</div>
+        <div class="surface__meta">{{ records|length }} tracked switch entries.</div>
       </div>
     </div>
     <div class="table-wrap">
-      <table class="table compact-table">
+      <table class="table dense-table">
         <thead>
           <tr>
             <th>Type</th>

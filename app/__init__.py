@@ -7,12 +7,14 @@ from flask import Flask, g, render_template, request, session
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.db import init_app as init_db_app, init_db
-from app.routes import admin, auth, dashboard, health, inventory, jobs, switches
+from app.routes import admin, audit, auth, dashboard, health, inventory, jobs, settings, switches
 from app.services.job_runner import JobManager, SchedulerThread
 from app.services.logging_service import configure_logging
+from app.services.shell_service import build_shell_context
 from app.services.switch_inventory_service import seed_inventory_from_files
 from app.services.user_service import ensure_bootstrap_admin, get_user_by_id
 from app.utils.csrf import csrf_input, ensure_csrf_token, validate_csrf
+from app.utils.helpers import humanize_timestamp
 from config.settings import build_settings
 
 
@@ -65,6 +67,8 @@ def create_app(test_config: dict | None = None) -> Flask:
         return {
             "csrf_input": csrf_input,
             "current_user": g.get("user"),
+            "humanize_timestamp": humanize_timestamp,
+            **build_shell_context(app, g.get("user"), request.endpoint),
         }
 
     @app.errorhandler(400)
@@ -89,6 +93,8 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.register_blueprint(switches.bp)
     app.register_blueprint(admin.bp)
     app.register_blueprint(jobs.bp)
+    app.register_blueprint(audit.bp)
+    app.register_blueprint(settings.bp)
     app.register_blueprint(health.bp)
 
     job_manager = JobManager(app)

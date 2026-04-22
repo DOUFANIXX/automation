@@ -1,0 +1,39 @@
+{% macro badge(label, tone='neutral', meta='') -%}
+<span class="badge badge-{{ tone }}">
+  <span>{{ label }}</span>
+  {% if meta %}<small>{{ meta }}</small>{% endif %}
+</span>
+{%- endmacro %}
+
+{% macro stat_card(title, value, meta='', tone='neutral') -%}
+<article class="surface stat-card">
+  <div class="surface__header">
+    <div class="surface__title">{{ title }}</div>
+    {{ badge(tone|title, tone) }}
+  </div>
+  <div class="stat-card__value">{{ value }}</div>
+  {% if meta %}<div class="surface__meta">{{ meta }}</div>{% endif %}
+</article>
+{%- endmacro %}
+
+{% macro banner(title, message, tone='warning', action_label=None, action_href=None) -%}
+<section class="banner banner-{{ tone }}">
+  <div>
+    <div class="banner__title">{{ title }}</div>
+    <div class="banner__message">{{ message }}</div>
+  </div>
+  {% if action_label and action_href %}
+  <a class="button button-secondary" href="{{ action_href }}">{{ action_label }}</a>
+  {% endif %}
+</section>
+{%- endmacro %}
+
+{% macro empty_state(title, message, action_label=None, action_href=None) -%}
+<section class="empty-state">
+  <div class="empty-state__title">{{ title }}</div>
+  <p>{{ message }}</p>
+  {% if action_label and action_href %}
+  <a class="button button-secondary" href="{{ action_href }}">{{ action_label }}</a>
+  {% endif %}
+</section>
+{%- endmacro %}
