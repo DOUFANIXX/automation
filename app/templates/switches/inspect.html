@@ -7,14 +7,35 @@
 {% block page_subtitle %}<p class="page-subtitle">Read-only Huawei interface inspection across the selected switch inventory.</p>{% endblock %}
 
 {% block content %}
-<section class="section-grid section-grid--wide">
-  <article class="surface">
-    <div class="surface__header">
+<section class="surface">
+  <div class="workflow-stepper">
+    <div class="workflow-step is-active">
+      <div class="workflow-step__index">01</div>
+      <div class="workflow-step__title">Choose target</div>
+      <div class="workflow-step__meta">Select one switch from the active {{ inventory_type|upper }} inventory.</div>
+    </div>
+    <div class="workflow-step is-active">
+      <div class="workflow-step__index">02</div>
+      <div class="workflow-step__title">Inspect described ports</div>
+      <div class="workflow-step__meta">Run a read-only command set against the selected Huawei switch.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="workflow-step__index">03</div>
+      <div class="workflow-step__title">Review output</div>
+      <div class="workflow-step__meta">Use the result set for diagnostics or to prepare a safe follow-up workflow.</div>
+    </div>
+  </div>
+</section>
+
+<section class="hero-grid">
+  <article class="surface hero-panel">
+    <div class="hero-panel__title-row">
       <div>
-        <div class="surface__title">Inspection Target</div>
-        <div class="surface__meta">Select a switch and pull currently described ports.</div>
+        <div class="surface__eyebrow">Read-Only Workflow</div>
+        <div class="surface__title">{{ inventory_type|upper }} inspection target</div>
+        <p class="hero-panel__lead">This workflow is intentionally read only. It is meant for verifying described ports, link state, and switch context before any change request is staged elsewhere.</p>
       </div>
-      {{ ui.badge(inventory_type|upper, 'info') }}
+      {{ ui.badge(inventory_type|upper, 'info', 'inspection mode') }}
     </div>
 
     <form method="post" class="stack" id="inspectForm">
@@ -56,18 +77,23 @@
 
   <aside class="surface rail-panel">
     <div>
-      <div class="surface__title">Inspection Notes</div>
-      <div class="surface__meta">This workflow does not modify device state.</div>
+      <div class="surface__eyebrow">Inspection Notes</div>
+      <div class="surface__title">Operational context</div>
+      <div class="surface__meta">Use this screen for fact-finding. It does not modify switch state and is safe for viewer role sessions.</div>
     </div>
     {% if selected_record %}
+    <div class="signal-stack">
+      {{ ui.signal_chip('Switch', selected_record.name, 'info') }}
+      {{ ui.signal_chip('Management IP', selected_record.ip, 'neutral') }}
+      {{ ui.signal_chip('Inventory', selected_record.inventory_type|upper, 'success') }}
+      {{ ui.signal_chip('Described ports', results|length ~ ' rows', 'info') }}
+    </div>
     <dl class="definition-list">
-      <div><dt>Name</dt><dd>{{ selected_record.name }}</dd></div>
-      <div><dt>Management IP</dt><dd>{{ selected_record.ip }}</dd></div>
-      <div><dt>Inventory</dt><dd>{{ selected_record.inventory_type }}</dd></div>
       <div><dt>Context</dt><dd>{{ selected_record.city or selected_record.site or '-' }}{% if selected_record.area %} / {{ selected_record.area }}{% endif %}</dd></div>
+      <div><dt>Safe Mode</dt><dd>Read-only commands only</dd></div>
     </dl>
     {% else %}
-    {{ ui.empty_state("No switch selected", "Choose a switch to populate operational context here.") }}
+    {{ ui.empty_state("No switch selected", "Choose a switch to populate management context and inspection results.") }}
     {% endif %}
   </aside>
 </section>
@@ -76,10 +102,11 @@
 <section class="surface">
   <div class="surface__header">
     <div>
+      <div class="surface__eyebrow">Inspection Result</div>
       <div class="surface__title">{{ selected_record.name }}</div>
-      <div class="surface__meta">{{ selected_record.ip }}</div>
+      <div class="surface__meta">Target IP {{ selected_record.ip }}{% if selected_record.city or selected_record.site %} | {{ selected_record.city or selected_record.site }}{% if selected_record.area %} / {{ selected_record.area }}{% endif %}{% endif %}</div>
     </div>
-    {{ ui.badge(inventory_type|upper, 'success') }}
+    {{ ui.badge(inventory_type|upper, 'success', results|length ~ ' described ports') }}
   </div>
 
   {% if results %}
@@ -88,18 +115,24 @@
       <thead>
         <tr>
           <th>Port</th>
-          <th>Status</th>
+          <th>Operational State</th>
           <th>Speed</th>
           <th>Description</th>
         </tr>
       </thead>
       <tbody>
         {% for row in results %}
+        {% set status = (row.status or '')|lower %}
         <tr>
-          <td>{{ row.port }}</td>
-          <td>{{ row.status }}</td>
-          <td>{{ row.speed }}</td>
-          <td>{{ row.description }}</td>
+          <td><strong>{{ row.port }}</strong></td>
+          <td>{{ ui.badge(row.status or '-', 'success' if 'up' in status else ('warning' if 'down' in status else 'neutral')) }}</td>
+          <td>{{ row.speed or '-' }}</td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{{ row.description or '-' }}</strong>
+              <span class="table-cell-meta">Described interface returned by the current inspection command set.</span>
+            </div>
+          </td>
         </tr>
         {% endfor %}
       </tbody>

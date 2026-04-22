@@ -7,66 +7,154 @@
 {% block page_subtitle %}<p class="page-subtitle">Shared operational view for subscriber inventory, switch workflows, and job activity.</p>{% endblock %}
 
 {% block content %}
-<section class="stats-grid">
-  {% for card in cards %}
-  {{ ui.stat_card(card.label, card.value, card.detail, card.status) }}
-  {% endfor %}
+<section class="hero-grid">
+  <article class="surface hero-panel">
+    <div class="hero-panel__title-row">
+      <div>
+        <div class="surface__eyebrow">Command Overview</div>
+        <div class="surface__title">Inventory health, operator readiness, and recent activity in one view.</div>
+        <p class="hero-panel__lead">This dashboard is tuned for daily NOC work: freshness signals, background scan readiness, controlled switch access, and the last operator actions that could explain current state.</p>
+      </div>
+      {{ ui.badge(current_user.role, current_user.role, 'active session') }}
+    </div>
+    <div class="hero-panel__metrics">
+      {% for card in cards %}
+      {{ ui.mini_stat(card.label, card.value, card.detail, 'success' if card.status == 'healthy' else 'warning') }}
+      {% endfor %}
+    </div>
+  </article>
+
+  <aside class="surface rail-panel">
+    <div>
+      <div class="surface__eyebrow">Live Signals</div>
+      <div class="surface__title">Operational posture</div>
+      <div class="surface__meta">Current scan readiness, write access, and admin scope for this signed-in role.</div>
+    </div>
+    <div class="signal-stack">
+      {{ ui.signal_chip('Cambium scans', scan_controls.cambium.reason, 'success' if scan_controls.cambium.ready else 'warning') }}
+      {{ ui.signal_chip('Ubiquiti scans', scan_controls.ubiquiti.reason, 'success' if scan_controls.ubiquiti.ready else 'warning') }}
+      {{ ui.signal_chip('Change workflow', 'Enabled' if current_user.role in ['operator', 'admin'] else 'Read only', 'warning' if current_user.role in ['operator', 'admin'] else 'neutral') }}
+      {{ ui.signal_chip('Inventory admin', 'Available' if current_user.role == 'admin' else 'Restricted', 'danger' if current_user.role == 'admin' else 'neutral') }}
+    </div>
+  </aside>
+</section>
+
+<section class="surface">
+  <div class="surface__header">
+    <div>
+      <div class="surface__eyebrow">Execution</div>
+      <div class="surface__title">Quick actions</div>
+      <div class="surface__meta">Scan workflows stay queued in the background so operators can refresh inventory without freezing the UI.</div>
+    </div>
+  </div>
+  <div class="action-grid">
+    <article class="action-tile">
+      <div class="action-tile__header">
+        <div>
+          <div class="action-tile__title">Cambium refresh</div>
+          <div class="action-tile__meta">Queue a subscriber inventory import for the configured Cambium targets.</div>
+        </div>
+        {{ ui.badge('Ready' if scan_controls.cambium.ready else 'Blocked', 'success' if scan_controls.cambium.ready else 'warning') }}
+      </div>
+      <div class="action-tile__footer">
+        {% if current_user.role in ['operator', 'admin'] %}
+        <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor='cambium') }}">
+          {{ csrf_input() }}
+          <button class="button button-primary button-block" type="submit" {% if not scan_controls.cambium.ready %}disabled{% endif %}>Run Cambium Scan</button>
+        </form>
+        {% else %}
+        <span class="helper-text helper-text-warning">Manual scans require operator or admin permissions.</span>
+        {% endif %}
+        <span class="helper-text {% if not scan_controls.cambium.ready %}helper-text-error{% endif %}">{{ scan_controls.cambium.reason }}</span>
+      </div>
+    </article>
+
+    <article class="action-tile">
+      <div class="action-tile__header">
+        <div>
+          <div class="action-tile__title">Ubiquiti refresh</div>
+          <div class="action-tile__meta">Queue a Ubiquiti subscriber refresh while operators continue with inspections and changes.</div>
+        </div>
+        {{ ui.badge('Ready' if scan_controls.ubiquiti.ready else 'Blocked', 'success' if scan_controls.ubiquiti.ready else 'warning') }}
+      </div>
+      <div class="action-tile__footer">
+        {% if current_user.role in ['operator', 'admin'] %}
+        <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor='ubiquiti') }}">
+          {{ csrf_input() }}
+          <button class="button button-primary button-block" type="submit" {% if not scan_controls.ubiquiti.ready %}disabled{% endif %}>Run Ubiquiti Scan</button>
+        </form>
+        {% else %}
+        <span class="helper-text helper-text-warning">Manual scans require operator or admin permissions.</span>
+        {% endif %}
+        <span class="helper-text {% if not scan_controls.ubiquiti.ready %}helper-text-error{% endif %}">{{ scan_controls.ubiquiti.reason }}</span>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section class="section-grid section-grid--wide">
   <article class="surface">
     <div class="surface__header">
       <div>
-        <div class="surface__title">Quick Actions</div>
-        <div class="surface__meta">Run scan workflows without blocking the operator UI.</div>
+        <div class="surface__eyebrow">Navigation</div>
+        <div class="surface__title">Operational surfaces</div>
+        <div class="surface__meta">Fast access to the pages operators touch most during scans, inspections, and controlled changes.</div>
       </div>
     </div>
-    {% if current_user.role in ['operator', 'admin'] %}
-    <div class="toolbar">
-      <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor='cambium') }}">
-        {{ csrf_input() }}
-        <button class="button button-primary" type="submit" {% if not scan_controls.cambium.ready %}disabled{% endif %}>Run Cambium Scan</button>
-      </form>
-      <span class="helper-text {% if not scan_controls.cambium.ready %}helper-text-error{% endif %}">{{ scan_controls.cambium.reason }}</span>
-      <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor='ubiquiti') }}">
-        {{ csrf_input() }}
-        <button class="button button-primary" type="submit" {% if not scan_controls.ubiquiti.ready %}disabled{% endif %}>Run Ubiquiti Scan</button>
-      </form>
-      <span class="helper-text {% if not scan_controls.ubiquiti.ready %}helper-text-error{% endif %}">{{ scan_controls.ubiquiti.reason }}</span>
+    <div class="feature-card-grid">
+      {{ ui.feature_card('Cambium inventory', 'Subscriber rows, refresh state, and searchable imported device context.', 'info', 'Inventory') }}
+      {{ ui.feature_card('Ubiquiti inventory', 'Parallel subscriber surface with the same filtering and freshness signals.', 'info', 'Inventory') }}
+      {{ ui.feature_card('Ultra switch inspection', 'Read-only visibility into described ports and switch state for Ultra inventory.', 'neutral', 'Switches') }}
+      {{ ui.feature_card('HT switch inspection', 'Equivalent inspection flow for HT switches grouped by site.', 'neutral', 'Switches') }}
+      {% if current_user.role in ['operator', 'admin'] %}
+      {{ ui.feature_card('Port change workflow', 'Two-step review and confirm path for descriptions and optional undo shutdown.', 'warning', 'Change control') }}
+      {% endif %}
+      {{ ui.feature_card('Audit and settings', 'Operator traceability plus runtime visibility for deployment and safety posture.', 'neutral', 'Platform') }}
     </div>
-    {% else %}
-    {{ ui.empty_state("Limited controls", "Manual scan controls are limited to operator and admin roles.") }}
-    {% endif %}
+    <div class="list-links" style="margin-top: 16px;">
+      <a href="{{ url_for('inventory.view_inventory', vendor='cambium') }}">Open Cambium inventory</a>
+      <a href="{{ url_for('inventory.view_inventory', vendor='ubiquiti') }}">Open Ubiquiti inventory</a>
+      <a href="{{ url_for('switches.inspect', inventory_type='ultra') }}">Open Ultra switch inspection</a>
+      <a href="{{ url_for('switches.inspect', inventory_type='ht') }}">Open HT switch inspection</a>
+      {% if current_user.role in ['operator', 'admin'] %}
+      <a href="{{ url_for('switches.change') }}">Open port description and enable workflow</a>
+      {% endif %}
+      <a href="{{ url_for('audit.index') }}">Open audit log</a>
+      <a href="{{ url_for('settings.index') }}">Open settings and configuration</a>
+      {% if current_user.role == 'admin' %}
+      <a href="{{ url_for('admin.switches') }}">Open switch inventory administration</a>
+      {% endif %}
+    </div>
   </article>
 
-  <article class="surface">
-    <div class="surface__header">
-      <div>
-        <div class="surface__title">Operational Links</div>
-        <div class="surface__meta">Most-used inspection, jobs, and admin surfaces.</div>
+  <aside class="surface rail-panel">
+    <div>
+      <div class="surface__eyebrow">Operator Notes</div>
+      <div class="surface__title">What this page optimizes for</div>
+      <div class="surface__meta">Fast orientation before troubleshooting on inventory data or touching a switch.</div>
+    </div>
+    <div class="context-list">
+      <div class="context-list__item">
+        <strong>Freshness first</strong>
+        <span>Scan readiness and stale-state pressure stay visible before you trust inventory rows during triage.</span>
+      </div>
+      <div class="context-list__item">
+        <strong>Safe escalation</strong>
+        <span>Write workflows remain permission-gated and route through preview and confirm checkpoints.</span>
+      </div>
+      <div class="context-list__item">
+        <strong>Traceability nearby</strong>
+        <span>Recent jobs and audit activity stay adjacent so you can correlate inventory shifts with operator actions.</span>
       </div>
     </div>
-    <div class="list-links">
-      <a href="{{ url_for('inventory.view_inventory', vendor='cambium') }}">Cambium inventory</a>
-      <a href="{{ url_for('inventory.view_inventory', vendor='ubiquiti') }}">Ubiquiti inventory</a>
-      <a href="{{ url_for('switches.inspect', inventory_type='ultra') }}">Ultra switch inspection</a>
-      <a href="{{ url_for('switches.inspect', inventory_type='ht') }}">HT switch inspection</a>
-      {% if current_user.role in ['operator', 'admin'] %}
-      <a href="{{ url_for('switches.change') }}">Port description and enable workflow</a>
-      {% endif %}
-      <a href="{{ url_for('audit.index') }}">Audit log</a>
-      <a href="{{ url_for('settings.index') }}">Settings and configuration</a>
-      {% if current_user.role == 'admin' %}
-      <a href="{{ url_for('admin.switches') }}">Switch inventory administration</a>
-      {% endif %}
-    </div>
-  </article>
+  </aside>
 </section>
 
 <section class="section-grid">
   <article class="surface">
     <div class="surface__header">
       <div>
+        <div class="surface__eyebrow">Queue Activity</div>
         <div class="surface__title">Recent Jobs</div>
         <div class="surface__meta">Latest manual and scheduled scan activity.</div>
       </div>
@@ -86,8 +174,18 @@
         <tbody>
           {% for job in recent_jobs %}
           <tr>
-            <td>#{{ job.id }}</td>
-            <td>{{ job.vendor or '-' }}</td>
+            <td>
+              <div class="table-cell-stack">
+                <strong>#{{ job.id }}</strong>
+                <span class="table-cell-meta">{{ job.job_type }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="table-cell-stack">
+                <strong>{{ job.vendor or '-' }}</strong>
+                <span class="table-cell-meta">{{ job.message or 'Awaiting completion detail.' }}</span>
+              </div>
+            </td>
             <td>{{ ui.badge(job.status, 'warning' if job.status in ['queued', 'running'] else ('success' if job.status == 'success' else 'danger')) }}</td>
             <td>{{ job.trigger_source }}</td>
             <td>{{ humanize_timestamp(job.created_at) }}</td>
@@ -101,6 +199,7 @@
   <article class="surface">
     <div class="surface__header">
       <div>
+        <div class="surface__eyebrow">Authenticated Activity</div>
         <div class="surface__title">Audit Trail</div>
         <div class="surface__meta">Recent authenticated actions across the console.</div>
       </div>
@@ -121,7 +220,12 @@
           {% for event in recent_audit_events %}
           <tr>
             <td>{{ event.actor_username }}</td>
-            <td>{{ event.action }}</td>
+            <td>
+              <div class="table-cell-stack">
+                <strong>{{ event.action }}</strong>
+                <span class="table-cell-meta">{{ event.summary }}</span>
+              </div>
+            </td>
             <td>{{ ui.badge(event.outcome, 'success' if event.outcome in ['success', 'queued'] else ('warning' if event.outcome in ['blocked', 'validation_error', 'discarded', 'info'] else 'danger')) }}</td>
             <td>{{ event.resource_type }}</td>
             <td>{{ humanize_timestamp(event.created_at) }}</td>

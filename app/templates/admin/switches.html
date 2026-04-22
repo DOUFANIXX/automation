@@ -11,15 +11,56 @@
 {{ ui.banner(page_feedback.title, page_feedback.message, page_feedback.tone) }}
 {% endif %}
 
-<section class="stats-grid">
-  {{ ui.stat_card("Tracked Switches", records|length, "Inventory records available to app workflows.", "info") }}
+{% set ultra_records = records | selectattr('inventory_type', 'equalto', 'ultra') | list %}
+{% set ht_records = records | selectattr('inventory_type', 'equalto', 'ht') | list %}
+
+<section class="hero-grid">
+  <article class="surface hero-panel">
+    <div class="hero-panel__title-row">
+      <div>
+        <div class="surface__eyebrow">Admin Control</div>
+        <div class="surface__title">Switch inventory source of truth</div>
+        <p class="hero-panel__lead">These records drive inspection and controlled change workflows. Keep them precise, current, and deliberately curated so operators are never pointed at the wrong switch.</p>
+      </div>
+      {{ ui.badge("Admin Only", "danger") }}
+    </div>
+    <div class="hero-panel__metrics">
+      {{ ui.mini_stat("Tracked Switches", records|length, "Inventory records available to app workflows.", "info") }}
+      {{ ui.mini_stat("Ultra Records", ultra_records|length, "Grouped by city and area for Ultra inventory.", "success") }}
+      {{ ui.mini_stat("HT Records", ht_records|length, "Grouped by site for HT inventory.", "success") }}
+      {{ ui.mini_stat("Write Scope", "High", "Inventory edits affect downstream inspection and change routing.", "warning") }}
+    </div>
+  </article>
+
+  <aside class="surface rail-panel">
+    <div>
+      <div class="surface__eyebrow">Admin Safety</div>
+      <div class="surface__title">Before editing inventory</div>
+      <div class="surface__meta">Treat these entries as operator-facing routing data. Incorrect names, IPs, or location tags can misdirect real network work.</div>
+    </div>
+    <div class="context-list">
+      <div class="context-list__item">
+        <strong>Ultra requires city and area</strong>
+        <span>Those fields shape how operators discover switches during inspection and change flows.</span>
+      </div>
+      <div class="context-list__item">
+        <strong>HT requires site</strong>
+        <span>HT inventory grouping is site-based, so missing site values damage route clarity.</span>
+      </div>
+      <div class="context-list__item">
+        <strong>Deletes are audited</strong>
+        <span>All add and delete actions remain logged for traceability in the audit view.</span>
+      </div>
+    </div>
+  </aside>
 </section>
 
 <section class="section-grid">
   <article class="surface">
     <div class="surface__header">
       <div>
-        <div class="surface__title">Add Switch Record</div>
+        <div class="surface__eyebrow">Create Record</div>
+        <div class="surface__title">Add switch record</div>
         <div class="surface__meta">Tracked inventory used by inspection and change workflows.</div>
       </div>
       {{ ui.badge("Admin Only", "danger") }}
@@ -72,28 +113,39 @@
   <article class="surface">
     <div class="surface__header">
       <div>
-        <div class="surface__title">Current Records</div>
-        <div class="surface__meta">{{ records|length }} tracked switch entries.</div>
+        <div class="surface__eyebrow">Current Records</div>
+        <div class="surface__title">Tracked switch inventory</div>
+        <div class="surface__meta">{{ records|length }} tracked switch entries available to app workflows.</div>
       </div>
     </div>
     <div class="table-wrap">
-      <table class="table dense-table">
+      <table class="table dense-table status-table">
         <thead>
           <tr>
             <th>Type</th>
             <th>Location</th>
-            <th>Name</th>
-            <th>IP</th>
+            <th>Switch</th>
+            <th>Notes</th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           {% for record in records %}
           <tr>
-            <td>{{ record.inventory_type }}</td>
-            <td>{{ record.city or record.site or '-' }}{% if record.area %} / {{ record.area }}{% endif %}</td>
-            <td>{{ record.name }}</td>
-            <td>{{ record.ip }}</td>
+            <td>{{ ui.badge(record.inventory_type|upper, 'info' if record.inventory_type == 'ultra' else 'success') }}</td>
+            <td>
+              <div class="table-cell-stack">
+                <strong>{{ record.city or record.site or '-' }}{% if record.area %} / {{ record.area }}{% endif %}</strong>
+                <span class="table-cell-meta">{{ 'City/Area grouping' if record.inventory_type == 'ultra' else 'Site grouping' }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="table-cell-stack">
+                <strong>{{ record.name }}</strong>
+                <span class="table-cell-meta">{{ record.ip }}</span>
+              </div>
+            </td>
+            <td>{{ record.notes or '-' }}</td>
             <td>
               <form method="post">
                 {{ csrf_input() }}

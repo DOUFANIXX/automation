@@ -11,16 +11,49 @@
     {{ csrf_input() }}
     <button class="button button-primary" type="submit" {% if not scan_state.ready %}disabled{% endif %}>Trigger {{ vendor.title() }} Scan</button>
   </form>
-  <span class="helper-text {% if not scan_state.ready %}helper-text-error{% endif %}">{{ scan_state.reason }}</span>
   {% else %}
   <span class="helper-text helper-text-warning">Manual scan controls are visible to operators and admins only.</span>
   {% endif %}
 {% endblock %}
 
 {% block content %}
-<section class="stats-grid">
-  {{ ui.stat_card("Tracked Devices", total, "Vendor inventory rows in the current store.", "info") }}
-  {{ ui.stat_card("Last Successful Scan", humanize_timestamp(latest_run.finished_at if latest_run else None), "Latest completed " ~ vendor ~ " import.", "success" if latest_run else "warning") }}
+<section class="hero-grid">
+  <article class="surface hero-panel">
+    <div class="hero-panel__title-row">
+      <div>
+        <div class="surface__eyebrow">Inventory Snapshot</div>
+        <div class="surface__title">{{ vendor.title() }} subscriber visibility</div>
+        <p class="hero-panel__lead">Filter subscriber records, check freshness, and pivot quickly between radio sectors, device models, and management addresses without leaving the main operational surface.</p>
+      </div>
+      {{ ui.badge(vendor, 'info', total ~ ' rows') }}
+    </div>
+    <div class="hero-panel__metrics">
+      {{ ui.mini_stat("Tracked Devices", total, "Vendor inventory rows currently stored.", "info") }}
+      {{ ui.mini_stat("Last Successful Scan", humanize_timestamp(latest_run.finished_at if latest_run else None), "Latest completed " ~ vendor ~ " import.", "success" if latest_run else "warning") }}
+      {{ ui.mini_stat("Distinct Sectors", sectors|length, "Sector values visible in the current dataset.", "neutral") }}
+      {{ ui.mini_stat("Device Types", device_types|length, "Unique device models present in the current view.", "neutral") }}
+    </div>
+  </article>
+
+  <aside class="surface rail-panel">
+    <div>
+      <div class="surface__eyebrow">Refresh Control</div>
+      <div class="surface__title">{{ vendor.title() }} scan posture</div>
+      <div class="surface__meta">Manual scans remain permission-gated and backgrounded to protect the main operator session.</div>
+    </div>
+    <div class="signal-stack">
+      {{ ui.signal_chip('Scan readiness', scan_state.reason, 'success' if scan_state.ready else 'warning') }}
+      {{ ui.signal_chip('Access level', 'Operator+' if current_user.role in ['operator', 'admin'] else 'Viewer only', 'warning' if current_user.role in ['operator', 'admin'] else 'neutral') }}
+      {{ ui.signal_chip('Result set', devices|length ~ ' rows', 'info') }}
+    </div>
+    {% if current_user.role in ['operator', 'admin'] %}
+    <form method="post" action="{{ url_for('inventory.run_manual_scan', vendor=vendor) }}">
+      {{ csrf_input() }}
+      <button class="button button-primary button-block" type="submit" {% if not scan_state.ready %}disabled{% endif %}>Trigger {{ vendor.title() }} Scan</button>
+    </form>
+    {% endif %}
+    <span class="helper-text {% if not scan_state.ready %}helper-text-error{% endif %}">{{ scan_state.reason }}</span>
+  </aside>
 </section>
 
 {% if not latest_run %}
@@ -33,26 +66,43 @@
 <section class="surface">
   <div class="surface__header">
     <div>
-      <div class="surface__title">Subscriber Inventory</div>
-      <div class="surface__meta">Search, filter, and review imported device records.</div>
+      <div class="surface__eyebrow">Search and Filter</div>
+      <div class="surface__title">Subscriber inventory</div>
+      <div class="surface__meta">Search by MAC, username, IP, or sector, then narrow further by sector or device type.</div>
     </div>
   </div>
 
-  <form method="get" class="toolbar toolbar--filters">
-    <input type="search" name="q" value="{{ query }}" placeholder="Search MAC, username, IP, or sector">
-    <select name="sector">
-      <option value="">All sectors</option>
-      {% for item in sectors %}
-      <option value="{{ item }}" {% if item == selected_sector %}selected{% endif %}>{{ item }}</option>
-      {% endfor %}
-    </select>
-    <select name="device_type">
-      <option value="">All device types</option>
-      {% for item in device_types %}
-      <option value="{{ item }}" {% if item == selected_device_type %}selected{% endif %}>{{ item }}</option>
-      {% endfor %}
-    </select>
-    <button class="button button-secondary" type="submit">Apply Filters</button>
+  <form method="get" class="toolbar-card">
+    <div class="toolbar toolbar--filters" style="flex: 1 1 680px;">
+      <input type="search" name="q" value="{{ query }}" placeholder="Search MAC, username, IP, or sector">
+      <select name="sector">
+        <option value="">All sectors</option>
+        {% for item in sectors %}
+        <option value="{{ item }}" {% if item == selected_sector %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+      </select>
+      <select name="device_type">
+        <option value="">All device types</option>
+        {% for item in device_types %}
+        <option value="{{ item }}" {% if item == selected_device_type %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+      </select>
+      <button class="button button-secondary" type="submit">Apply Filters</button>
+    </div>
+    <div class="toolbar-card__meta">
+      <div class="metric-pill">
+        <span class="metric-pill__label">Visible Rows</span>
+        <span class="metric-pill__value">{{ devices|length }}</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-pill__label">Sector Filter</span>
+        <span class="metric-pill__value">{{ selected_sector or 'All sectors' }}</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-pill__label">Device Filter</span>
+        <span class="metric-pill__value">{{ selected_device_type or 'All models' }}</span>
+      </div>
+    </div>
   </form>
 
   {% if devices %}
@@ -60,28 +110,50 @@
     <table class="table dense-table">
       <thead>
         <tr>
-          <th>MAC</th>
-          <th>Username</th>
-          <th>IP</th>
-          <th>RSSI</th>
-          <th>Device Type</th>
-          <th>Firmware</th>
+          <th>Subscriber</th>
+          <th>Management</th>
+          <th>Signal</th>
+          <th>Platform</th>
           <th>Sector</th>
-          <th>Source</th>
           <th>Last Seen</th>
         </tr>
       </thead>
       <tbody>
         {% for device in devices %}
         <tr>
-          <td>{{ device.mac }}</td>
-          <td>{{ device.username or '-' }}</td>
-          <td>{% if device.ip %}<a class="text-link" href="http://{{ device.ip }}" target="_blank">{{ device.ip }}</a>{% else %}-{% endif %}</td>
-          <td>{{ device.rssi or '-' }}</td>
-          <td>{{ device.device_type or '-' }}</td>
-          <td>{{ device.firmware or '-' }}</td>
-          <td>{{ device.sector_name or '-' }}</td>
-          <td>{% if device.source_ip %}<a class="text-link" href="http://{{ device.source_ip }}" target="_blank">{{ device.source_ip }}</a>{% else %}-{% endif %}</td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{{ device.username or device.mac }}</strong>
+              <span class="table-cell-meta">MAC {{ device.mac }}</span>
+            </div>
+          </td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{% if device.ip %}<a class="text-link" href="http://{{ device.ip }}" target="_blank">{{ device.ip }}</a>{% else %}-{% endif %}</strong>
+              <span class="table-cell-meta">
+                {% if device.source_ip %}
+                Source <a class="text-link" href="http://{{ device.source_ip }}" target="_blank">{{ device.source_ip }}</a>
+                {% else %}
+                No source endpoint captured
+                {% endif %}
+              </span>
+            </div>
+          </td>
+          <td>
+            {{ ui.badge(device.rssi or 'N/A', 'success' if device.rssi and device.rssi|int > -65 else ('warning' if device.rssi else 'neutral')) }}
+          </td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{{ device.device_type or '-' }}</strong>
+              <span class="table-cell-meta">{{ device.firmware or 'Firmware unknown' }}</span>
+            </div>
+          </td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{{ device.sector_name or '-' }}</strong>
+              <span class="table-cell-meta">{{ device.sector_ip or 'Sector IP unavailable' }}</span>
+            </div>
+          </td>
           <td>{{ humanize_timestamp(device.last_seen_at) }}</td>
         </tr>
         {% endfor %}

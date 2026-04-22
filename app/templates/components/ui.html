@@ -16,6 +16,29 @@
 </article>
 {%- endmacro %}
 
+{% macro mini_stat(label, value, meta='', tone='neutral') -%}
+<article class="mini-stat mini-stat-{{ tone }}">
+  <div class="mini-stat__label">{{ label }}</div>
+  <div class="mini-stat__value">{{ value }}</div>
+  {% if meta %}<div class="mini-stat__meta">{{ meta }}</div>{% endif %}
+</article>
+{%- endmacro %}
+
+{% macro signal_chip(label, value, tone='neutral') -%}
+<div class="signal-chip signal-chip-{{ tone }}">
+  <span>{{ label }}</span>
+  <strong>{{ value }}</strong>
+</div>
+{%- endmacro %}
+
+{% macro feature_card(title, message, tone='neutral', eyebrow='') -%}
+<article class="feature-card feature-card-{{ tone }}">
+  {% if eyebrow %}<div class="feature-card__eyebrow">{{ eyebrow }}</div>{% endif %}
+  <div class="feature-card__title">{{ title }}</div>
+  <p>{{ message }}</p>
+</article>
+{%- endmacro %}
+
 {% macro banner(title, message, tone='warning', action_label=None, action_href=None) -%}
 <section class="banner banner-{{ tone }}">
   <div>

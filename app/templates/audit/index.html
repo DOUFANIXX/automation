@@ -7,25 +7,63 @@
 {% block page_subtitle %}<p class="page-subtitle">Operational trace of authenticated actions, job triggers, and switch changes.</p>{% endblock %}
 
 {% block content %}
-<section class="stats-grid">
-  {{ ui.stat_card("Total Events", summary.total, "All audit rows currently stored.", "info") }}
-  {{ ui.stat_card("Events in 24h", summary.recent_24h, "Recent operator and system activity.", "success" if summary.is_live else "warning") }}
-  {{ ui.stat_card("Critical Indicators", summary.critical, "Actions with failure, deny, or error markers.", "danger" if summary.critical else "success") }}
-  {{ ui.stat_card("Top Actor", summary.top_actor.actor_username if summary.top_actor else '-', (summary.top_actor.count ~ " events") if summary.top_actor else "No activity yet", "info") }}
+<section class="hero-grid">
+  <article class="surface hero-panel">
+    <div class="hero-panel__title-row">
+      <div>
+        <div class="surface__eyebrow">Forensics View</div>
+        <div class="surface__title">Authenticated activity and system traceability</div>
+        <p class="hero-panel__lead">Use this surface to reconstruct who triggered scans, who changed switch state, and which admin operations shaped the current inventory and workflow routing.</p>
+      </div>
+      {{ ui.badge('Audit', 'info', summary.total ~ ' events') }}
+    </div>
+    <div class="hero-panel__metrics">
+      {{ ui.mini_stat("Total Events", summary.total, "All audit rows currently stored.", "info") }}
+      {{ ui.mini_stat("Events in 24h", summary.recent_24h, "Recent operator and system activity.", "success" if summary.is_live else "warning") }}
+      {{ ui.mini_stat("Critical Indicators", summary.critical, "Actions with failure, deny, or error markers.", "danger" if summary.critical else "success") }}
+      {{ ui.mini_stat("Top Actor", summary.top_actor.actor_username if summary.top_actor else '-', (summary.top_actor.count ~ " events") if summary.top_actor else "No activity yet", "neutral") }}
+    </div>
+  </article>
+
+  <aside class="surface rail-panel">
+    <div>
+      <div class="surface__eyebrow">Audit Posture</div>
+      <div class="surface__title">Stream health</div>
+      <div class="surface__meta">The audit log is only useful if it stays recent, searchable, and rich enough to explain outcomes.</div>
+    </div>
+    <div class="signal-stack">
+      {{ ui.signal_chip('Last 24h activity', summary.recent_24h ~ ' events', 'success' if summary.is_live else 'warning') }}
+      {{ ui.signal_chip('Critical markers', summary.critical ~ ' events', 'danger' if summary.critical else 'success') }}
+      {{ ui.signal_chip('Selected event', ('#' ~ selected_event.id) if selected_event else 'None', 'info') }}
+    </div>
+  </aside>
 </section>
 
 <section class="section-grid section-grid--wide">
   <article class="surface">
     <div class="surface__header">
       <div>
-        <div class="surface__title">Audit Stream</div>
-        <div class="surface__meta">Search actor, action, resource, or embedded detail content.</div>
+        <div class="surface__eyebrow">Audit Stream</div>
+        <div class="surface__title">Searchable event history</div>
+        <div class="surface__meta">Search actor, action, resource, or embedded detail content to narrow this stream.</div>
       </div>
     </div>
 
-    <form method="get" class="toolbar toolbar--filters">
-      <input type="search" name="q" value="{{ query }}" placeholder="Search actor, action, resource, or details">
-      <button class="button button-secondary" type="submit">Apply</button>
+    <form method="get" class="toolbar-card">
+      <div class="toolbar toolbar--filters" style="flex: 1 1 560px;">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search actor, action, resource, or details">
+        <button class="button button-secondary" type="submit">Apply</button>
+      </div>
+      <div class="toolbar-card__meta">
+        <div class="metric-pill">
+          <span class="metric-pill__label">Visible Events</span>
+          <span class="metric-pill__value">{{ events|length }}</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-pill__label">Query</span>
+          <span class="metric-pill__value">{{ query or 'None' }}</span>
+        </div>
+      </div>
     </form>
 
     {% if events %}
@@ -37,8 +75,7 @@
             <th>Actor</th>
             <th>Action</th>
             <th>Outcome</th>
-            <th>Resource</th>
-            <th>Summary</th>
+            <th>Target</th>
             <th></th>
           </tr>
         </thead>
@@ -47,10 +84,19 @@
           <tr>
             <td>{{ humanize_timestamp(event.created_at) }}</td>
             <td>{{ event.actor_username }}</td>
-            <td>{{ event.action }}</td>
+            <td>
+              <div class="table-cell-stack">
+                <strong>{{ event.action }}</strong>
+                <span class="table-cell-meta">{{ event.summary }}</span>
+              </div>
+            </td>
             <td>{{ ui.badge(event.outcome, 'success' if event.outcome in ['success', 'queued'] else ('warning' if event.outcome in ['blocked', 'validation_error', 'discarded', 'info'] else 'danger')) }}</td>
-            <td>{{ event.resource_type }}</td>
-            <td>{{ event.summary }}</td>
+            <td>
+              <div class="table-cell-stack">
+                <strong>{{ event.target_label }}</strong>
+                <span class="table-cell-meta">{{ event.resource_type }}</span>
+              </div>
+            </td>
             <td><a class="text-link" href="{{ url_for('audit.index', q=query, event_id=event.id) }}">View</a></td>
           </tr>
           {% endfor %}
@@ -65,22 +111,24 @@
   <aside class="surface rail-panel">
     <div class="surface__header">
       <div>
-        <div class="surface__title">Event Detail</div>
+        <div class="surface__eyebrow">Selected Event</div>
+        <div class="surface__title">Structured detail</div>
         <div class="surface__meta">Focused view of the selected audit entry.</div>
       </div>
     </div>
     {% if selected_event %}
+    <div class="signal-stack">
+      {{ ui.signal_chip('Outcome', selected_event.outcome, 'success' if selected_event.outcome in ['success', 'queued'] else ('warning' if selected_event.outcome in ['blocked', 'validation_error', 'discarded', 'info'] else 'danger')) }}
+      {{ ui.signal_chip('Actor', selected_event.actor_username, 'info') }}
+      {{ ui.signal_chip('Resource', selected_event.resource_type, 'neutral') }}
+    </div>
     <dl class="definition-list">
       <div><dt>Event ID</dt><dd>#{{ selected_event.id }}</dd></div>
-      <div><dt>Actor</dt><dd>{{ selected_event.actor_username }}</dd></div>
       <div><dt>Action</dt><dd>{{ selected_event.action }}</dd></div>
-      <div><dt>Outcome</dt><dd>{{ selected_event.outcome }}</dd></div>
-      <div><dt>Resource</dt><dd>{{ selected_event.resource_type }}</dd></div>
       <div><dt>Target</dt><dd>{{ selected_event.resource_id or '-' }}</dd></div>
       <div><dt>Summary</dt><dd>{{ selected_event.summary }}</dd></div>
       <div><dt>Observed At</dt><dd>{{ humanize_timestamp(selected_event.created_at) }}</dd></div>
       <div><dt>Remote IP</dt><dd>{{ selected_event.remote_addr or '-' }}</dd></div>
-      <div><dt>Payload</dt><dd>{{ selected_event.details|length }} fields</dd></div>
     </dl>
     <pre class="code-block">{{ selected_event.details | tojson(indent=2) }}</pre>
     {% else %}
