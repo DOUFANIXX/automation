@@ -38,3 +38,19 @@ Chosen because switch inventory is part of product configuration, not just trans
 ## 6. Keep scan targets in config, not code
 
 Chosen to remove operational assumptions from service modules and keep the scan layer reusable and testable.
+
+## 7. Keep the Stitch design source in-repo
+
+Chosen because:
+
+- the refactor explicitly used Stitch exports as the UI handoff source of truth
+- the implementation should stay traceable back to its approved design reference
+- preserving screenshots plus generated code makes future UX iteration easier without reopening discovery work
+
+## 8. Use workspace-local temp paths for tests
+
+Chosen because:
+
+- constrained local environments may not allow writes to the system temp directory
+- CI and local development both benefit from deterministic temp-path behavior
+- this fixes the unittest reliability issue without weakening app behavior

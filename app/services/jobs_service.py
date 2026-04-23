@@ -50,7 +50,7 @@ def list_recent_jobs(limit: int = 20) -> list[dict]:
         """,
         (limit,),
     ).fetchall()
-    return [dict(row) for row in rows]
+    return [_enrich_job(dict(row)) for row in rows]
 
 
 def latest_successful_run(vendor: str) -> dict | None:
@@ -64,7 +64,7 @@ def latest_successful_run(vendor: str) -> dict | None:
         """,
         (vendor,),
     ).fetchone()
-    return dict(row) if row else None
+    return _enrich_job(dict(row)) if row else None
 
 
 def is_scan_running(vendor: str) -> bool:
@@ -90,3 +90,63 @@ def should_schedule(vendor: str, interval_minutes: int) -> bool:
     if finished_at is None:
         return True
     return utcnow() - finished_at >= timedelta(minutes=interval_minutes)
+
+
+def summarize_jobs(stale_threshold_minutes: int) -> dict:
+    jobs = list_recent_jobs(limit=50)
+    queued = sum(1 for job in jobs if job["status"] == "queued")
+    running = sum(1 for job in jobs if job["status"] == "running")
+    failed = sum(1 for job in jobs if job["status"] == "failed")
+
+    vendors = []
+    for vendor in ("cambium", "ubiquiti"):
+        latest = latest_successful_run(vendor)
+        finished_at = latest["finished_at"] if latest else latest["created_at"] if latest else None
+        parsed = parse_timestamp(finished_at)
+        is_stale = parsed is None or utcnow() - parsed > timedelta(minutes=stale_threshold_minutes)
+        meta = latest.get("meta", {}) if latest else {}
+        vendors.append(
+            {
+                "vendor": vendor,
+                "last_success": finished_at,
+                "is_stale": is_stale,
+                "processed": meta.get("processed", 0),
+                "failed_targets": meta.get("failed_targets", 0),
+            }
+        )
+
+    return {
+        "total": len(jobs),
+        "queued": queued,
+        "running": running,
+        "failed": failed,
+        "vendors": vendors,
+    }
+
+
+def _enrich_job(job: dict) -> dict:
+    meta = _load_meta(job.get("meta_json"))
+    job["meta"] = meta
+    job["duration_seconds"] = _duration_seconds(job.get("started_at"), job.get("finished_at"))
+    job["processed"] = meta.get("processed")
+    job["failed_targets"] = meta.get("failed_targets", 0)
+    job["successful_targets"] = meta.get("successful_targets")
+    job["failure_samples"] = meta.get("failure_samples", [])
+    return job
+
+
+def _load_meta(raw: str | None) -> dict:
+    if not raw:
+        return {}
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return {}
+
+
+def _duration_seconds(started_at: str | None, finished_at: str | None) -> int | None:
+    started = parse_timestamp(started_at)
+    finished = parse_timestamp(finished_at)
+    if started is None or finished is None:
+        return None
+    return max(0, int((finished - started).total_seconds()))

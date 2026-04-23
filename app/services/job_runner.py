@@ -25,6 +25,13 @@ class JobManager:
                 existing = jobs_service.list_recent_jobs(limit=1)
                 return False, existing[0]["id"] if existing else 0
             job_id = jobs_service.create_job("scan", vendor, trigger_source, requested_by)
+            self.app.logger.info(
+                "Queued scan job #%s for vendor=%s trigger=%s requested_by=%s",
+                job_id,
+                vendor,
+                trigger_source,
+                requested_by or "system",
+            )
 
         self.executor.submit(self._run_scan_job, job_id, vendor)
         return True, job_id
@@ -36,31 +43,76 @@ class JobManager:
         with self.app.app_context():
             jobs_service.mark_job_running(job_id)
             targets = load_targets(self.app.config["SCAN_TARGETS_FILE"]).get(vendor, [])
+            self.app.logger.info(
+                "Starting scan job #%s for vendor=%s target_count=%s",
+                job_id,
+                vendor,
+                len(targets),
+            )
             try:
                 if vendor == "cambium":
-                    devices = run_cambium_scan(self.app.config, targets)
+                    scan_result = run_cambium_scan(self.app.config, targets)
                 else:
-                    devices = run_ubiquiti_scan(self.app.config, targets)
-                processed = upsert_devices(vendor, devices)
+                    scan_result = run_ubiquiti_scan(self.app.config, targets)
+                processed = upsert_devices(vendor, scan_result.devices)
+                meta = {
+                    "processed": processed,
+                    "targets": len(targets),
+                    "successful_targets": scan_result.successful_targets,
+                    "failed_targets": len(scan_result.failed_targets),
+                    "failure_samples": scan_result.failed_targets[: self.app.config["JOB_FAILURE_SAMPLE_LIMIT"]],
+                }
                 jobs_service.mark_job_finished(
                     job_id,
                     status="success",
-                    message=f"{vendor.title()} scan completed successfully.",
-                    meta={"processed": processed, "targets": len(targets)},
+                    message=_success_message(vendor, processed, scan_result.failed_targets),
+                    meta=meta,
+                )
+                self.app.logger.info(
+                    "Completed scan job #%s for vendor=%s processed=%s successful_targets=%s failed_targets=%s",
+                    job_id,
+                    vendor,
+                    processed,
+                    scan_result.successful_targets,
+                    len(scan_result.failed_targets),
                 )
                 audit_service.log_event(
                     action="scan.completed",
                     resource_type="job",
                     resource_id=str(job_id),
-                    details={"vendor": vendor, "processed": processed, "targets": len(targets)},
+                    details={
+                        "vendor": vendor,
+                        "processed": processed,
+                        "targets": len(targets),
+                        "successful_targets": scan_result.successful_targets,
+                        "failed_targets": len(scan_result.failed_targets),
+                        "summary": _success_message(vendor, processed, scan_result.failed_targets),
+                        "outcome": "success",
+                    },
                 )
             except Exception as exc:
                 current_app.logger.exception("Background scan failed for %s", vendor)
+                failure_message = _failure_message(vendor, exc)
                 jobs_service.mark_job_finished(
                     job_id,
                     status="failed",
-                    message=str(exc),
-                    meta={"targets": len(targets)},
+                    message=failure_message,
+                    meta={
+                        "targets": len(targets),
+                        "error_class": exc.__class__.__name__,
+                    },
+                )
+                audit_service.log_event(
+                    action="scan.failed",
+                    resource_type="job",
+                    resource_id=str(job_id),
+                    details={
+                        "vendor": vendor,
+                        "targets": len(targets),
+                        "outcome": "failed",
+                        "summary": failure_message,
+                        "error_class": exc.__class__.__name__,
+                    },
                 )
         with self.lock:
             self.running_vendors.discard(vendor)
@@ -96,6 +148,19 @@ def scan_readiness(app, vendor: str) -> dict:
         "targets": len(targets),
         "credentials_configured": credentials_configured,
     }
+
+
+def _success_message(vendor: str, processed: int, failed_targets: list[dict]) -> str:
+    if failed_targets:
+        return (
+            f"{vendor.title()} scan finished with partial coverage: {processed} rows imported and "
+            f"{len(failed_targets)} target failures."
+        )
+    return f"{vendor.title()} scan completed successfully with {processed} imported rows."
+
+
+def _failure_message(vendor: str, exc: Exception) -> str:
+    return f"{vendor.title()} scan failed before import completed: {exc}"
 
 
 class SchedulerThread(threading.Thread):

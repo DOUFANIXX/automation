@@ -72,6 +72,7 @@ Secrets must never be committed.
 - `config/` - tracked seed/config files
 - `docs/` - architecture and decision notes
 - `instance/` - runtime database, logs, secrets, and generated bootstrap files
+- `stitch/` - committed design reference, exported screens, and Stitch-generated UI handoff code
 - `tests/` - basic automated coverage
 
 ## Tests
@@ -80,9 +81,15 @@ Secrets must never be committed.
 python -m unittest discover -s tests
 ```
 
+The tests use a workspace-local `.tmp-tests/` area so they run reliably in constrained environments where the system temp directory is not writable.
+
 ## Production notes
 
 - Runs with `waitress` from `run.py`
 - Flask debug mode is not used
 - Reverse proxy and TLS termination should be handled upstream
+- `GET /healthz` is the liveness check
+- `GET /readyz` validates database and required tracked config files for readiness
+- Logs write to `instance/logs/noc-console.log` with request-aware context and rotating files
+- Set `LOG_LEVEL`, `SESSION_COOKIE_SECURE=true`, `PREFERRED_URL_SCHEME=https`, and `TRUST_PROXY=true` for internal production deployment behind the proxy
 - See `SECURITY_NOTES.md` and `docs/ARCHITECTURE.md`

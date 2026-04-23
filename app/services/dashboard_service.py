@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from datetime import timedelta
 
 from app.models.schemas import DashboardCard
@@ -19,13 +18,16 @@ def build_dashboard(app) -> dict:
         finished_at = latest["finished_at"] if latest else None
         parsed = parse_timestamp(finished_at)
         stale = parsed is None or utcnow() - parsed > timedelta(minutes=app.config["STALE_SCAN_THRESHOLD_MINUTES"])
-        meta = json.loads(latest["meta_json"]) if latest and latest["meta_json"] else {}
+        meta = latest.get("meta", {}) if latest else {}
+        detail = f"Last success: {humanize_timestamp(finished_at)} | Last import: {meta.get('processed', 0)} rows"
+        if meta.get("failed_targets"):
+            detail += f" | Target failures: {meta['failed_targets']}"
         cards.append(
             DashboardCard(
                 label=f"{vendor.title()} inventory",
                 value=str(counts.get(vendor, 0)),
                 status="stale" if stale else "healthy",
-                detail=f"Last success: {humanize_timestamp(finished_at)} | Last import: {meta.get('processed', 0)} rows",
+                detail=detail,
             )
         )
 

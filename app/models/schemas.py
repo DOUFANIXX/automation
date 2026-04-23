@@ -25,3 +25,11 @@ class DashboardCard:
     value: str
     status: str
     detail: str
+
+
+@dataclass
+class ScanExecutionResult:
+    devices: list[dict] = field(default_factory=list)
+    attempted_targets: int = 0
+    successful_targets: int = 0
+    failed_targets: list[dict] = field(default_factory=list)

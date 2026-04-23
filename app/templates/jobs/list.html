@@ -7,44 +7,115 @@
 {% block page_subtitle %}<p class="page-subtitle">Queued, running, and completed background scan executions.</p>{% endblock %}
 
 {% block content %}
-<section class="stats-grid">
-  {{ ui.stat_card("Recent Jobs", jobs|length, "Latest background executions loaded into this view.", "info") }}
+<section class="hero-grid">
+  <article class="surface hero-panel">
+    <div class="hero-panel__title-row">
+      <div>
+        <div class="surface__eyebrow">Execution Queue</div>
+        <div class="surface__title">Scan runs, outcomes, and vendor freshness</div>
+        <p class="hero-panel__lead">This surface turns the lightweight in-process executor into something operators can actually trust: clear queue state, last-success visibility, and enough failure detail to know whether to retry, inspect config, or check infrastructure.</p>
+      </div>
+      {{ ui.badge('Jobs', 'info', summary.total ~ ' recent runs') }}
+    </div>
+    <div class="hero-panel__metrics">
+      {{ ui.mini_stat("Recent Jobs", summary.total, "Latest background executions loaded into this view.", "info") }}
+      {{ ui.mini_stat("Queued", summary.queued, "Jobs waiting for a worker slot.", "warning" if summary.queued else "neutral") }}
+      {{ ui.mini_stat("Running", summary.running, "Jobs actively executing right now.", "info" if summary.running else "neutral") }}
+      {{ ui.mini_stat("Failed", summary.failed, "Runs that ended before import completed.", "danger" if summary.failed else "success") }}
+    </div>
+  </article>
+
+  <aside class="surface rail-panel">
+    <div>
+      <div class="surface__eyebrow">Vendor Freshness</div>
+      <div class="surface__title">Last successful scans</div>
+      <div class="surface__meta">Stale vendors deserve attention before operators trust inventory data for troubleshooting or change preparation.</div>
+    </div>
+    <div class="signal-stack">
+      {% for vendor in summary.vendors %}
+      {{ ui.signal_chip(vendor.vendor|title, humanize_timestamp(vendor.last_success), 'danger' if vendor.is_stale else 'success') }}
+      {% endfor %}
+    </div>
+  </aside>
 </section>
 
 <section class="surface">
   <div class="surface__header">
     <div>
-      <div class="surface__title">Recent Jobs</div>
-      <div class="surface__meta">Queued, running, and completed scan executions.</div>
+      <div class="surface__eyebrow">Recent Jobs</div>
+      <div class="surface__title">Run history</div>
+      <div class="surface__meta">Queued, running, and completed scan executions with import counts and failure hints.</div>
     </div>
   </div>
   <div class="table-wrap">
     <table class="table dense-table">
       <thead>
         <tr>
-          <th>ID</th>
-          <th>Type</th>
-          <th>Vendor</th>
+          <th>Job</th>
           <th>Status</th>
-          <th>Trigger</th>
-          <th>Created</th>
-          <th>Started</th>
-          <th>Finished</th>
-          <th>Message</th>
+          <th>Vendor</th>
+          <th>Schedule</th>
+          <th>Processing</th>
+          <th>Timing</th>
+          <th>Outcome</th>
         </tr>
       </thead>
       <tbody>
         {% for job in jobs %}
         <tr>
-          <td>#{{ job.id }}</td>
-          <td>{{ job.job_type }}</td>
-          <td>{{ job.vendor or '-' }}</td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>#{{ job.id }}</strong>
+              <span class="table-cell-meta">{{ job.job_type }} via {{ job.trigger_source }}</span>
+            </div>
+          </td>
           <td>{{ ui.badge(job.status, 'warning' if job.status in ['queued', 'running'] else ('success' if job.status == 'success' else 'danger')) }}</td>
-          <td>{{ job.trigger_source }}</td>
-          <td>{{ humanize_timestamp(job.created_at) }}</td>
-          <td>{{ humanize_timestamp(job.started_at) }}</td>
-          <td>{{ humanize_timestamp(job.finished_at) }}</td>
-          <td>{{ job.message or '-' }}</td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{{ job.vendor or '-' }}</strong>
+              <span class="table-cell-meta">
+                {% if job.successful_targets is not none %}
+                {{ job.successful_targets }} successful target{{ '' if job.successful_targets == 1 else 's' }}
+                {% else %}
+                Target-level detail unavailable
+                {% endif %}
+              </span>
+            </div>
+          </td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{{ humanize_timestamp(job.created_at) }}</strong>
+              <span class="table-cell-meta">Started {{ humanize_timestamp(job.started_at) }}{% if job.finished_at %} | Finished {{ humanize_timestamp(job.finished_at) }}{% endif %}</span>
+            </div>
+          </td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{{ job.processed if job.processed is not none else '-' }} row{{ '' if job.processed == 1 else 's' if job.processed is not none else '' }}</strong>
+              <span class="table-cell-meta">
+                {% if job.failed_targets %}
+                {{ job.failed_targets }} failed target{{ '' if job.failed_targets == 1 else 's' }}
+                {% else %}
+                No target failures recorded
+                {% endif %}
+              </span>
+            </div>
+          </td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{% if job.duration_seconds is not none %}{{ job.duration_seconds }} sec{% else %}-{% endif %}</strong>
+              <span class="table-cell-meta">{{ 'In progress' if job.status == 'running' else 'Awaiting worker' if job.status == 'queued' else 'Completed run' }}</span>
+            </div>
+          </td>
+          <td>
+            <div class="table-cell-stack">
+              <strong>{{ job.message or '-' }}</strong>
+              {% if job.failure_samples %}
+              <span class="table-cell-meta">Example failure: {{ job.failure_samples[0].target }} - {{ job.failure_samples[0].error }}</span>
+              {% else %}
+              <span class="table-cell-meta">No sampled target failures stored for this run.</span>
+              {% endif %}
+            </div>
+          </td>
         </tr>
         {% endfor %}
       </tbody>

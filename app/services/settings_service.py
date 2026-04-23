@@ -9,6 +9,7 @@ def build_settings_snapshot(app) -> dict:
     runtime = [
         {"label": "Host", "value": config["HOST"]},
         {"label": "Port", "value": str(config["PORT"])},
+        {"label": "Log Level", "value": config["LOG_LEVEL"]},
         {"label": "Preferred Scheme", "value": config["PREFERRED_URL_SCHEME"]},
         {"label": "Proxy Trust", "value": "Enabled" if config["TRUST_PROXY"] else "Disabled"},
         {"label": "Cookie SameSite", "value": config["SESSION_COOKIE_SAMESITE"]},

@@ -12,6 +12,9 @@ venv/
 htmlcov/
 *.sqlite3
 *.log
+.tmp-tests/
+.tmp-test-run/
+.tmp-render-check/
 dist/
 build/
 .DS_Store

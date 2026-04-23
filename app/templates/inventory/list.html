@@ -29,7 +29,7 @@
     </div>
     <div class="hero-panel__metrics">
       {{ ui.mini_stat("Tracked Devices", total, "Vendor inventory rows currently stored.", "info") }}
-      {{ ui.mini_stat("Last Successful Scan", humanize_timestamp(latest_run.finished_at if latest_run else None), "Latest completed " ~ vendor ~ " import.", "success" if latest_run else "warning") }}
+      {{ ui.mini_stat("Last Successful Scan", humanize_timestamp(latest_run.finished_at if latest_run else None), ("Latest completed " ~ vendor ~ " import." ~ (" Target failures: " ~ latest_run.meta.failed_targets if latest_run and latest_run.meta.failed_targets else "")), "success" if latest_run else "warning") }}
       {{ ui.mini_stat("Distinct Sectors", sectors|length, "Sector values visible in the current dataset.", "neutral") }}
       {{ ui.mini_stat("Device Types", device_types|length, "Unique device models present in the current view.", "neutral") }}
     </div>
@@ -61,6 +61,9 @@
 {% endif %}
 {% if current_user.role in ['operator', 'admin'] and not scan_state.ready %}
 {{ ui.banner("Manual scan unavailable", scan_state.reason, "warning") }}
+{% endif %}
+{% if latest_run and latest_run.meta.failed_targets %}
+{{ ui.banner("Last successful scan had target failures", latest_run.meta.failed_targets ~ " target failures were recorded in the last successful " ~ vendor ~ " run. Check the jobs page for sampled failure detail.", "warning") }}
 {% endif %}
 
 <section class="surface">

@@ -80,6 +80,8 @@ The app uses:
 - an in-process `ThreadPoolExecutor`
 - a `jobs` table for visibility
 - a scheduler thread for periodic scan triggers
+- target-level success/failure samples in stored job metadata
+- request-aware structured logging around job queue/start/finish/failure
 
 This is intentionally lightweight. It is appropriate for an internal deployment with modest concurrency.
 
@@ -89,6 +91,16 @@ This is intentionally lightweight. It is appropriate for an internal deployment 
 - role-aware route protection
 - CSRF enforced on POST routes
 - audited operator/admin actions
+- request-scoped log context without exposing secrets
+
+## Health and readiness
+
+- `/healthz` provides a lightweight liveness response
+- `/readyz` verifies database access and tracked config-file presence for production readiness probes
+
+## Design source
+
+The `stitch/` directory is committed as the design handoff source of truth for the shared shell and page-level UX direction. It remains in the repo intentionally so future implementation work can trace back to the approved design reference.
 
 ## Known tradeoffs
 

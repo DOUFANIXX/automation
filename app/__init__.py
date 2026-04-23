@@ -8,6 +8,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.db import init_app as init_db_app, init_db
 from app.routes import admin, audit, auth, dashboard, health, inventory, jobs, settings, switches
+from app.services import audit_service
 from app.services.job_runner import JobManager, SchedulerThread
 from app.services.logging_service import configure_logging
 from app.services.shell_service import build_shell_context
@@ -55,6 +56,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     @app.before_request
     def load_current_user():
         ensure_csrf_token()
+        g.request_id = secrets.token_hex(6)
         user_id = session.get("user_id")
         g.user = get_user_by_id(user_id)
         request.environ["current_user_id"] = g.user["id"] if g.user else None
@@ -107,7 +109,13 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.errorhandler(500)
     def server_error(error):
-        return render_template("error.html", title="Server Error", message="An internal error occurred."), 500
+        reference = getattr(g, "request_id", secrets.token_hex(6))
+        app.logger.exception("Unhandled server error reference=%s", reference)
+        return render_template(
+            "error.html",
+            title="Server Error",
+            message=f"An internal error occurred. Reference: {reference}",
+        ), 500
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(dashboard.bp)

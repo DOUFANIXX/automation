@@ -3,6 +3,8 @@ from __future__ import annotations
 import time
 from datetime import datetime
 
+from app.models.schemas import ScanExecutionResult
+
 
 def _scrape_device(page, ip: str, username: str, password: str) -> list[dict]:
     page.goto(f"http://{ip}/", timeout=10000)
@@ -49,13 +51,15 @@ def _scrape_device(page, ip: str, username: str, password: str) -> list[dict]:
     return results
 
 
-def run_scan(config: dict, targets: list[str]) -> list[dict]:
+def run_scan(config: dict, targets: list[str]) -> ScanExecutionResult:
     if not config["UBIQUITI_USERNAME"] or not config["UBIQUITI_PASSWORD"]:
         raise RuntimeError("Ubiquiti credentials are not configured.")
 
     from playwright.sync_api import sync_playwright
 
     all_results = []
+    failed_targets: list[dict] = []
+    successful_targets = 0
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=config["PLAYWRIGHT_HEADLESS"])
         try:
@@ -71,10 +75,17 @@ def run_scan(config: dict, targets: list[str]) -> list[dict]:
                             password=config["UBIQUITI_PASSWORD"],
                         )
                     )
-                except Exception:
+                    successful_targets += 1
+                except Exception as exc:
+                    failed_targets.append({"target": ip, "error": str(exc)})
                     continue
                 finally:
                     page.goto("about:blank")
         finally:
             browser.close()
-    return all_results
+    return ScanExecutionResult(
+        devices=all_results,
+        attempted_targets=len(targets),
+        successful_targets=successful_targets,
+        failed_targets=failed_targets,
+    )

@@ -12,6 +12,9 @@
 - audit logging
 - switch inventory admin surface
 - docs and basic tests
+- request-aware rotating logs
+- readiness endpoint and production serving guidance
+- tracked Stitch design source in-repo
 
 ## Next milestone
 

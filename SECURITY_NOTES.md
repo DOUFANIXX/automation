@@ -29,6 +29,8 @@ Those secrets have been removed from source and replaced with environment-based 
   - sign-in / sign-out activity
 - Added a generated local secret-key fallback stored under `instance/secret_key.txt`
 - Added proxy- and cookie-related environment toggles for production deployments
+- Added request-aware rotating application logs with no secret rendering
+- Added `/readyz` so production probes can verify database and tracked config availability
 
 ## Remaining operational cautions
 
@@ -46,3 +48,4 @@ Those secrets have been removed from source and replaced with environment-based 
 - Add stronger session controls and optional MFA
 - Add structured central log shipping
 - Add more granular RBAC if multiple operator groups exist
+- Put retention and access controls around `instance/logs/`

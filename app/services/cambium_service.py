@@ -4,6 +4,8 @@ import asyncio
 import logging
 from datetime import datetime
 
+from app.models.schemas import ScanExecutionResult
+
 
 logger = logging.getLogger(__name__)
 
@@ -115,7 +117,7 @@ async def _scrape_device(browser, ip: str, username: str, password: str, semapho
             await context.close()
 
 
-async def _run_async_scan(targets: list[str], username: str, password: str, headless: bool) -> list[dict]:
+async def _run_async_scan(targets: list[str], username: str, password: str, headless: bool) -> ScanExecutionResult:
     if not username or not password:
         raise RuntimeError("Cambium credentials are not configured.")
 
@@ -130,16 +132,25 @@ async def _run_async_scan(targets: list[str], username: str, password: str, head
         finally:
             await browser.close()
 
-    flattened = []
-    for result in results:
+    flattened: list[dict] = []
+    failed_targets: list[dict] = []
+    successful_targets = 0
+    for ip, result in zip(targets, results):
         if isinstance(result, Exception):
-            logger.warning("Cambium scan task failed: %s", result)
+            logger.warning("Cambium scan task failed for %s: %s", ip, result)
+            failed_targets.append({"target": ip, "error": str(result)})
             continue
+        successful_targets += 1
         flattened.extend(result)
-    return flattened
+    return ScanExecutionResult(
+        devices=flattened,
+        attempted_targets=len(targets),
+        successful_targets=successful_targets,
+        failed_targets=failed_targets,
+    )
 
 
-def run_scan(config: dict, targets: list[str]) -> list[dict]:
+def run_scan(config: dict, targets: list[str]) -> ScanExecutionResult:
     return asyncio.run(
         _run_async_scan(
             targets=targets,
