@@ -10,6 +10,16 @@ This repository now runs as a unified internal Flask application for network ope
 - Background scan jobs
 - Operational visibility and audit logging
 
+## Handoff / Deployment Docs
+
+- [FINAL_HANDOFF.md](FINAL_HANDOFF.md) - complete architecture, milestone recap, security changes, feature set, risks, and Phase 2 roadmap
+- [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) - step-by-step internal pilot deployment checklist
+- [PILOT_TEST_PLAN.md](PILOT_TEST_PLAN.md) - pilot validation plan for scans, switch workflows, audit trail, jobs, and readiness checks
+
+## Quick Start for Internal Pilot
+
+Start with [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md), then use [PILOT_TEST_PLAN.md](PILOT_TEST_PLAN.md) to validate the deployment before broader operator rollout.
+
 ## What changed
 
 The original repository was a collection of disconnected Flask utilities and local launch scripts. It has been refactored into:
